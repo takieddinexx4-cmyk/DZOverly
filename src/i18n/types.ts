@@ -1,0 +1,98 @@
+export type Language = 'ar' | 'en' | 'fr';
+
+export interface Translations {
+  common: {
+    brandName: string;
+    copy: string;
+    copied: string;
+    reset: string;
+    resetDone: string;
+    test: string;
+    testSent: string;
+    settings: string;
+    save: string;
+    saved: string;
+    cancel: string;
+    close: string;
+    connect: string;
+    disconnect: string;
+    connecting: string;
+    connected: string;
+    disconnected: string;
+    usernamePlaceholder: string;
+    newBadge: string;
+    privacy: string;
+    terms: string;
+    support: string;
+    signInGoogle: string;
+    localAccount: string;
+    signOut: string;
+    exportBackup: string;
+    importBackup: string;
+    backupExported: string;
+    backupImported: string;
+    backupError: string;
+    enterUsernameFirst: string;
+    viewers: string;
+    likes: string;
+    followers: string;
+    diamonds: string;
+    comingSoonNote: string;
+    menu: string;
+  };
+  nav: {
+    account: string;
+    liveRoom: string;
+    overlays: string;
+    latestEvents: string;
+    statistics: string;
+    top: string;
+    goals: string;
+    actions: string;
+    streamlabs: string;
+    tts: string;
+    comments: string;
+    botChat: string;
+    musicPlayer: string;
+    supporters: string;
+    socialMedia: string;
+    challenges: string;
+    linkScenes: string;
+  };
+  widgetSettings: {
+    title: string;
+    accentColor: string;
+    fontSize: string;
+    duration: string;
+    showAvatar: string;
+    soundEnabled: string;
+    animationStyle: string;
+    customLabel: string;
+    autoSaved: string;
+  };
+  plans: {
+    free: { name: string; period: string; badge: string; desc: string };
+    monthly: { name: string; period: string; badge: string; desc: string };
+    quarterly: { name: string; period: string; badge: string; desc: string };
+    yearly: { name: string; period: string; badge: string; desc: string };
+  };
+  pageDescriptions: {
+    account: string;
+    liveRoom: string;
+    overlays: string;
+    latestEvents: string;
+    statistics: string;
+    top: string;
+    goals: string;
+    actions: string;
+    streamlabs: string;
+    tts: string;
+    comments: string;
+    botChat: string;
+    musicPlayer: string;
+    supporters: string;
+    socialMedia: string;
+    challenges: string;
+    linkScenes: string;
+  };
+}

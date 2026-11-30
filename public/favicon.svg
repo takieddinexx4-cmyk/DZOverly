@@ -1,0 +1,14 @@
+<svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dz-fav" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2A3B" />
+      <stop offset="52%" stop-color="#E50914" />
+      <stop offset="100%" stop-color="#8F040C" />
+    </linearGradient>
+  </defs>
+  <rect width="120" height="84" rx="18" fill="#070709" />
+  <path d="M8 14 L68 6 L57 16 L18 20 Z" fill="url(#dz-fav)" />
+  <path d="M16 22 H46 C59 22 66 31 63 46 C60 61 49 70 34 70 H7 L16 22 Z M26 32 L21 60 H35 C44 60 50 55 52 46 C54 37 49 32 41 32 H26 Z" fill="url(#dz-fav)" />
+  <path d="M64 22 H114 L111 33 L78 59 H106 L103 70 H52 L55 59 L88 33 H61 L64 22 Z" fill="url(#dz-fav)" />
+  <path d="M50 74 L105 74 L97 80 L44 80 Z" fill="url(#dz-fav)" />
+</svg>
