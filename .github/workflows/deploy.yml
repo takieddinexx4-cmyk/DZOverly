@@ -51,6 +51,11 @@ jobs:
           npm install
           npm run build
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dzoverlay-cpanel
+          path: dist/
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
