@@ -285,3 +285,78 @@ test('SYNTHETIC bridge: streamEnd goes offline; drop reconnects with backoff', a
     await app.close();
   }
 });
+
+test('SYNTHETIC bridge BASE_PATH=/widget: prefixed and bare HTTP + Socket.IO paths, events across both', async () => {
+  const { normalizeBasePath, resolveBasePaths, stripBasePath } = require('../local-bridge/index.js');
+  assert.equal(normalizeBasePath('/widget/'), '/widget');
+  assert.equal(normalizeBasePath('widget'), '/widget');
+  assert.equal(normalizeBasePath('/'), '');
+  assert.equal(normalizeBasePath('/bad path!'), '');
+  assert.deepEqual(resolveBasePaths({}), ['/widget']);
+  assert.deepEqual(resolveBasePaths({ BASE_PATH: '/widget' }), ['/widget']);
+  assert.equal(stripBasePath('/widget/health', ['/widget']), '/health');
+  assert.equal(stripBasePath('/widget', ['/widget']), '/');
+  assert.equal(stripBasePath('/health', ['/widget']), '/health');
+  assert.equal(stripBasePath('/widgetry/health', ['/widget']), '/widgetry/health');
+
+  const { app, created } = makeApp({ widget_user: ['ok'] }, { BASE_PATH: '/widget' });
+  const addr = await app.listen(0, '127.0.0.1');
+  const base = `http://127.0.0.1:${addr.port}`;
+  // Client A via the prefixed socket path (as https://dzoverly.online/widget
+  // resolves to), client B via the bare default path.
+  const sockA = ioClient(base, { path: '/widget/socket.io/', transports: ['websocket'] });
+  const sockB = ioClient(base, { transports: ['websocket'] });
+  try {
+    for (const p of ['/widget/health', '/health', '/widget', '/widget/status', '/status',
+      '/widget/api/connection', '/api/connection', '/widget/api/diagnostics']) {
+      const r = await fetch(`${base}${p}`);
+      assert.equal(r.status, 200, p);
+      const body = await r.json();
+      assert.equal(body.ok !== false, true, p);
+      if (p.endsWith('/health') || p === '/widget') {
+        assert.equal(body.ok, true, p);
+        assert.deepEqual(body.basePaths, ['/widget'], p);
+      }
+    }
+    const eventsA = [];
+    const eventsB = [];
+    sockA.on('stream_event', (e) => eventsA.push(e));
+    sockB.on('stream_event', (e) => eventsB.push(e));
+    assert.equal(await until(() => sockA.connected && sockB.connected), true);
+    const ackA = await sockA.emitWithAck('connect_tiktok', { username: 'widget_user' });
+    assert.equal(ackA.ok, true);
+    const ackB = await sockB.emitWithAck('join_room', { username: 'widget_user' });
+    assert.equal(ackB.ok, true);
+    assert.equal(await until(() => app.bridge.getStatus().state === 'TIKTOK_CONNECTED'), true);
+    assert.equal(created.length, 1); // one shared TikTok connection
+    // SYNTHETIC fake-connector event must reach clients on BOTH paths.
+    created[0].emit('follow', { common: { msgId: 'w1' }, user: { userId: '7', uniqueId: 'fan_widget' } });
+    assert.equal(await until(() => eventsA.length >= 1 && eventsB.length >= 1), true);
+    assert.equal(eventsA[0].username, 'fan_widget');
+    assert.equal(eventsB[0].id, eventsA[0].id);
+    // Prefixed REST disconnect works too.
+    const r = await fetch(`${base}/widget/api/disconnect`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ username: 'widget_user' }),
+    });
+    assert.equal(r.status, 200);
+    assert.equal(app.bridge.getStatus().isLive, false);
+  } finally {
+    sockA.close();
+    sockB.close();
+    await app.close();
+  }
+
+  // Default mode (no BASE_PATH): bare routes work, /widget prefix too.
+  const plain = makeApp({});
+  const addr2 = await plain.app.listen(0, '127.0.0.1');
+  try {
+    for (const p of ['/health', '/widget/health']) {
+      const r = await fetch(`http://127.0.0.1:${addr2.port}${p}`);
+      assert.equal(r.status, 200, p);
+      assert.equal((await r.json()).ok, true, p);
+    }
+  } finally {
+    await plain.app.close();
+  }
+});

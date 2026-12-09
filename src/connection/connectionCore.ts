@@ -131,6 +131,22 @@ export function normalizeBridgeUrl(input: string | null | undefined): string | n
   }
 }
 
+/**
+ * Split a bridge URL into the Socket.IO target: origin + socket path.
+ * A bridge under a path on the main domain
+ * (https://dzoverly.online/widget) must connect to the origin with
+ * path '/widget/socket.io/' — passing the full URL to io() would make
+ * socket.io-client treat '/widget' as a NAMESPACE and never connect.
+ * A bare bridge URL keeps the default '/socket.io/'.
+ */
+export function bridgeSocketTarget(bridgeUrl: string): { origin: string; path: string } {
+  const normalized = normalizeBridgeUrl(bridgeUrl);
+  if (!normalized) return { origin: bridgeUrl, path: '/socket.io/' };
+  const u = new URL(normalized);
+  const base = u.pathname.replace(/\/+$/, '');
+  return { origin: u.origin, path: `${base}/socket.io/` };
+}
+
 export function isLocalBridgeUrl(url: string): boolean {
   try {
     const h = new URL(url).hostname.toLowerCase();

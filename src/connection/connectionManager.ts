@@ -1,6 +1,7 @@
 import { io, type Socket } from 'socket.io-client';
 import {
   aggregateRealStats,
+  bridgeSocketTarget,
   cleanUsername,
   initialSnapshot,
   isBusyState,
@@ -281,7 +282,11 @@ class ConnectionManager {
     }
     this.socket?.removeAllListeners();
     this.socket?.disconnect();
-    const socket = io(bridgeUrl, {
+    // Bridge under a path (https://dzoverly.online/widget): connect to
+    // the origin with path /widget/socket.io/, not as a namespace.
+    const target = bridgeSocketTarget(bridgeUrl);
+    const socket = io(target.origin, {
+      path: target.path,
       transports: ['websocket', 'polling'],
       reconnection: true,
       reconnectionAttempts: Infinity,

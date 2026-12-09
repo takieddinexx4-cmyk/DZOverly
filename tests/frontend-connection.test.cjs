@@ -7,7 +7,7 @@ const {
   OBS_LINK_KINDS,
 } = require('../.test-build/utils/obsUrl.js');
 const {
-  cleanUsername, validateUsername, normalizeBridgeUrl, resolveBridge,
+  cleanUsername, validateUsername, normalizeBridgeUrl, bridgeSocketTarget, resolveBridge,
   mixedContentWarning, initialSnapshot, reduceConnection, isTikTokConnected,
   separateEvents, aggregateRealStats, CONNECTION_STATES,
 } = require('../.test-build/connection/connectionCore.js');
@@ -195,4 +195,19 @@ test('simulated separation: stats and leaderboard use real events only', () => {
   const board = aggregateLeaderboard([real, sim], 'all', 'giftValue', 2000);
   assert.equal(board.length, 1);
   assert.equal(board[0].giftValue, 10);
+});
+
+test('bridge under a path (dzoverly.online/widget): socket target split, OBS link preserves it', () => {
+  assert.deepEqual(bridgeSocketTarget('https://dzoverly.online/widget'),
+    { origin: 'https://dzoverly.online', path: '/widget/socket.io/' });
+  assert.deepEqual(bridgeSocketTarget('https://dzoverly.online/widget/'),
+    { origin: 'https://dzoverly.online', path: '/widget/socket.io/' });
+  assert.deepEqual(bridgeSocketTarget('http://localhost:4000'),
+    { origin: 'http://localhost:4000', path: '/socket.io/' });
+  assert.equal(normalizeBridgeUrl('https://dzoverly.online/widget/'), 'https://dzoverly.online/widget');
+  setExplicitBridgeUrlForLinks('https://dzoverly.online/widget');
+  const url = buildObsWidgetUrl('like', UID, 'streamer_1', undefined, { baseUrl: BASE });
+  assert.equal(parseObsUrl(url).bridgeUrl, 'https://dzoverly.online/widget');
+  assert.equal(validateObsUrl(url).ok, true);
+  setExplicitBridgeUrlForLinks(null);
 });

@@ -45,9 +45,19 @@
  * after the connector confirms the room connection. The bridge forwards
  * only values TikTok supplied and never generates simulated events.
  *
+ * Base path: with BASE_PATH=/widget the bridge runs under a path on the
+ * main domain (https://dzoverly.online/widget — cPanel Setup Node.js App
+ * with Application URL dzoverly.online + path "widget", no subdomain and
+ * no extra SSL certificate needed). LiteSpeed/Passenger may forward the
+ * full prefixed path or strip the prefix, so every route is accepted
+ * BOTH prefixed and bare, and Socket.IO listens on /widget/socket.io/
+ * AND /socket.io/ with events broadcast across both. /widget is always
+ * an accepted prefix, even without BASE_PATH set.
+ *
  * Config via env (see .env.example): PORT (numeric, or a unix-socket path
- * for Passenger), HOST, ALLOWED_ORIGINS, TRUST_PROXY, room/client/rate
- * limits, TIKTOK_SIGN_API_KEY, reconnect/heartbeat tuning. No secrets in
+ * for Passenger), HOST, BASE_PATH, ALLOWED_ORIGINS, TRUST_PROXY,
+ * room/client/rate limits, TIKTOK_SIGN_API_KEY, reconnect/heartbeat
+ * tuning. No secrets in
  * code. CORS is an allowlist (defaults: https://dzoverly.online + www +
  * localhost any port for development; ALLOWED_ORIGINS adds more), never `*`.
  */
@@ -83,6 +93,36 @@ function resolveListenTarget(env = process.env) {
     if (port <= 65535) return { port, host, unixSocket: null };
   }
   return { port: null, host: null, unixSocket: raw };
+}
+
+/**
+ * Normalize BASE_PATH: '/widget/' -> '/widget', 'widget' -> '/widget',
+ * '/' or invalid -> ''. Only plain path segments are accepted.
+ */
+function normalizeBasePath(raw) {
+  const v = String(raw || '').trim().replace(/\/+$/, '');
+  if (!v) return '';
+  const withSlash = v.startsWith('/') ? v : `/${v}`;
+  return /^\/[A-Za-z0-9._~-]+(\/[A-Za-z0-9._~-]+)*$/.test(withSlash) ? withSlash : '';
+}
+
+/**
+ * Accepted URL prefixes: the configured BASE_PATH plus '/widget' always
+ * (the cPanel main-domain path deployment), so prefixed and bare routes
+ * both work whether or not the proxy strips the prefix.
+ */
+function resolveBasePaths(env = process.env) {
+  const configured = normalizeBasePath(env.BASE_PATH);
+  return [...new Set([configured, '/widget'].filter(Boolean))];
+}
+
+/** Strip an accepted base-path prefix: '/widget/health' -> '/health'. */
+function stripBasePath(path, basePaths) {
+  for (const base of basePaths) {
+    if (path === base) return '/';
+    if (path.startsWith(`${base}/`)) return path.slice(base.length);
+  }
+  return path;
 }
 
 function parseAllowedOrigins(env) {
@@ -146,6 +186,7 @@ function defaultConnectorFactory(env) {
 const LEGACY_AUDIENCE = '__legacy_never_joined__';
 
 function createBridgeServer({ env = process.env, connectorFactory, logger = console } = {}) {
+  const basePaths = resolveBasePaths(env);
   const extraOrigins = parseAllowedOrigins(env);
   const trustProxy = boolEnv(env, 'TRUST_PROXY');
   const startedAt = Date.now();
@@ -172,14 +213,21 @@ function createBridgeServer({ env = process.env, connectorFactory, logger = cons
     return reqLike?.socket?.remoteAddress || reqLike?.connection?.remoteAddress || 'unknown';
   };
 
-  let io = null;
+  // One Socket.IO server per accepted path (bare /socket.io/ plus each
+  // base-path prefix, e.g. /widget/socket.io/) on the same HTTP server.
+  // Rooms/status/events are shared: every emit goes to all of them, so a
+  // client on either path receives the same stream.
+  let ios = [];
+  const totalSocketClients = () => ios.reduce((n, s) => n + s.engine.clientsCount, 0);
   // Emit to the room's members only. Legacy compat: while exactly one
   // room exists, sockets that never joined any room (old local client)
   // also receive it; with 2+ rooms isolation is strict.
-  const audience = (room) => {
-    let target = io.to(roomName(room.key));
-    if (manager.rooms.size === 1) target = target.to(LEGACY_AUDIENCE);
-    return target;
+  const emitToRoom = (room, event, payload) => {
+    for (const io of ios) {
+      let target = io.to(roomName(room.key));
+      if (manager.rooms.size === 1) target = target.to(LEGACY_AUDIENCE);
+      target.emit(event, payload);
+    }
   };
   const legacyStatusPayload = (status) => ({
     status: status.legacyStatus,
@@ -207,14 +255,12 @@ function createBridgeServer({ env = process.env, connectorFactory, logger = cons
       heartbeatMs: intEnv(env, 'HEARTBEAT_MS', 15000),
     },
     onStatus: (room, status) => {
-      if (!io) return;
-      audience(room).emit('connection_status', status);
-      audience(room).emit('bridge_status', legacyStatusPayload(status));
+      emitToRoom(room, 'connection_status', status);
+      emitToRoom(room, 'bridge_status', legacyStatusPayload(status));
     },
     onEvent: (room, ev) => {
-      if (!io) return;
-      audience(room).emit('stream_event', ev);
-      audience(room).emit('tiktok_event', ev); // legacy name; dedupe by ev.id
+      emitToRoom(room, 'stream_event', ev);
+      emitToRoom(room, 'tiktok_event', ev); // legacy name; dedupe by ev.id
     },
   });
 
@@ -262,7 +308,9 @@ function createBridgeServer({ env = process.env, connectorFactory, logger = cons
     const origin = req.headers.origin;
     try {
       const url = new URL(req.url || '/', 'http://localhost');
-      const path = url.pathname.replace(/\/+$/, '') || '/';
+      // Accept prefixed (/widget/health) and bare (/health) alike: the
+      // cPanel proxy may forward either form.
+      const path = stripBasePath(url.pathname.replace(/\/+$/, '') || '/', basePaths);
       const usernameParam = url.searchParams.get('username') || undefined;
       if (req.method === 'OPTIONS') {
         if (origin && !originAllowed(origin, extraOrigins)) {
@@ -283,7 +331,7 @@ function createBridgeServer({ env = process.env, connectorFactory, logger = cons
       if (req.method === 'GET' && (path === '/health' || path === '/')) {
         const s = manager.getStatus();
         return sendJson(req, res, 200, {
-          ok: true, service: 'dzoverlay-bridge',
+          ok: true, service: 'dzoverlay-bridge', basePaths,
           state: s.state, status: s.legacyStatus, isLive: s.isLive,
           username: s.username, rooms: manager.roomsSummary(),
           roomCount: manager.rooms.size,
@@ -386,29 +434,32 @@ function createBridgeServer({ env = process.env, connectorFactory, logger = cons
     }
   });
 
-  io = new Server(server, {
+  const socketPaths = ['/socket.io/', ...basePaths.map((b) => `${b}/socket.io/`)];
+  ios = socketPaths.map((path) => new Server(server, {
+    path,
     cors: {
       origin: (origin, cb) => cb(null, originAllowed(origin, extraOrigins)),
       methods: ['GET', 'POST'],
     },
     maxHttpBufferSize: 16384,
-  });
+  }));
+  const io = ios[0]; // bare-path server, exposed for compatibility
 
   const socketsPerIp = new Map();
-  io.use((socket, next) => {
+  for (const srv of ios) srv.use((socket, next) => {
     const ip = clientIp(socket.request);
     socket.data.ip = ip;
     if (!socketConnectLimiter.check(ip)) return next(new Error('rate limit exceeded'));
-    if (io.engine.clientsCount >= limits.maxSocketClients) return next(new Error('server full'));
+    if (totalSocketClients() >= limits.maxSocketClients) return next(new Error('server full'));
     if ((socketsPerIp.get(ip) || 0) >= limits.maxSocketsPerIp) return next(new Error('too many connections from this address'));
     return next();
   });
 
   function evictMembers(memberIds, username, status) {
-    if (!io || !memberIds?.length) return;
+    if (!memberIds?.length) return;
     const key = validateUsername(username).toLowerCase();
     for (const id of memberIds) {
-      const s = io.sockets.sockets.get(id);
+      const s = ios.map((srv) => srv.sockets.sockets.get(id)).find(Boolean);
       if (!s) continue;
       s.data.rooms?.delete(key);
       s.leave(roomName(key));
@@ -417,13 +468,13 @@ function createBridgeServer({ env = process.env, connectorFactory, logger = cons
     }
   }
 
-  io.on('connection', (socket) => {
+  const onSocketConnection = (socket) => {
     const ip = socket.data.ip || 'unknown';
     socketsPerIp.set(ip, (socketsPerIp.get(ip) || 0) + 1);
     socket.data.rooms = new Map(); // key -> username
     socket.data.everJoined = false;
     socket.join(LEGACY_AUDIENCE);
-    manager.setTotalSocketClients(io.engine.clientsCount);
+    manager.setTotalSocketClients(totalSocketClients());
     const initial = manager.getStatus();
     // With 2+ rooms the aggregate must not claim another room's live
     // state for this client; it gets its room status on join.
@@ -524,13 +575,16 @@ function createBridgeServer({ env = process.env, connectorFactory, logger = cons
       for (const username of joined) {
         manager.leaveRoom(socket.id, username, { explicit: false }).catch(() => {});
       }
-      setImmediate(() => manager.setTotalSocketClients(io.engine.clientsCount));
+      setImmediate(() => manager.setTotalSocketClients(totalSocketClients()));
     });
-  });
+  };
+  for (const srv of ios) srv.on('connection', onSocketConnection);
 
   return {
     server,
     io,
+    ios,
+    basePaths,
     manager,
     bridge: manager, // legacy single-bridge facade (see lib/rooms.js)
     limits,
@@ -561,7 +615,12 @@ function createBridgeServer({ env = process.env, connectorFactory, logger = cons
     },
     async close() {
       await manager.close();
-      await new Promise((resolve) => io.close(() => resolve()));
+      // Each Socket.IO server's close() also closes the shared HTTP
+      // server; closing them in sequence is safe (later closes no-op
+      // once the server is down), then ensure the HTTP server is down.
+      for (const srv of ios) {
+        await new Promise((resolve) => { try { srv.close(() => resolve()); } catch { resolve(); } });
+      }
       if (server.listening) await new Promise((resolve) => server.close(() => resolve()));
     },
   };
@@ -589,4 +648,7 @@ function start(env = process.env) {
 
 if (require.main === module) start();
 
-module.exports = { createBridgeServer, start, originAllowed, RateLimiter, resolveListenTarget };
+module.exports = {
+  createBridgeServer, start, originAllowed, RateLimiter, resolveListenTarget,
+  normalizeBasePath, resolveBasePaths, stripBasePath,
+};
