@@ -1,12 +1,22 @@
 name: Unzip, Build and Deploy
 
+# Upload a new project ZIP to the repository root on main and this workflow
+# does everything else inside GitHub:
+#   1. extracts the newest ZIP,
+#   2. commits + pushes the extracted files back to main (so render.yaml,
+#      local-bridge/, src/, ... are visible in the repository root),
+#   3. builds the site and deploys it to GitHub Pages.
+# The ZIP itself is left untouched. Re-running with the same ZIP extracts
+# identical files, produces no changes, and therefore makes no commit;
+# the extraction commit also carries [skip ci], so no loop is possible.
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -17,6 +27,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,34 +40,85 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           zips=(*.zip)
-          if [ ${#zips[@]} -gt 0 ]; then
-            newest=$(for f in "${zips[@]}"; do
-              printf '%s\t%s\n' "$(git log -1 --format=%ct -- "$f")" "$f"
-            done | sort -rn | sed -n '1p' | cut -f2-)
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "No zip file. Using the files already in the repository."
+            exit 0
+          fi
 
-            tmp=$(mktemp -d)
-            unzip -q "$newest" -d "$tmp" || [ $? -eq 1 ]
-            rm -rf "$tmp/__MACOSX" "$tmp/.git" "$tmp/.github"
+          # Pick the most recently committed zip
+          newest=$(for f in "${zips[@]}"; do
+            printf '%s\t%s\n' "$(git log -1 --format=%ct -- "$f")" "$f"
+          done | sort -rn | sed -n '1p' | cut -f2-)
+          echo "Extracting $newest"
 
-            src="$tmp"
-            if [ ! -f "$src/package.json" ]; then
-              for d in "$tmp"/*/; do
-                if [ -f "${d}package.json" ]; then src="${d%/}"; fi
-              done
-            fi
+          tmp=$(mktemp -d)
+          unzip -q "$newest" -d "$tmp" || [ $? -eq 1 ]
+          rm -rf "$tmp/__MACOSX"
 
-            for d in src public local-bridge; do
-              if [ -d "$src/$d" ]; then rm -rf "./$d"; fi
+          # Accept files at the zip root or inside one wrapping folder
+          src="$tmp"
+          if [ ! -f "$src/package.json" ]; then
+            for d in "$tmp"/*/; do
+              if [ -f "${d}package.json" ]; then src="${d%/}"; fi
             done
+          fi
+          if [ ! -f "$src/package.json" ]; then
+            echo "::error::package.json was not found inside $newest"
+            exit 1
+          fi
 
-            cp -a "$src"/. .
+          # Never take these from inside the zip:
+          # - .git / .github (the workflow in the repository stays in
+          #   charge; GITHUB_TOKEN cannot push workflow files anyway)
+          # - node_modules / dist (build output, also in .gitignore)
+          # - nested zip files
+          rm -rf "$src/.git" "$src/.github"
+          find "$src" -type d \( -name node_modules -o -name dist \) -prune -exec rm -rf {} +
+          find "$src" -maxdepth 1 -name '*.zip' -delete
+
+          # Replace old source folders so files deleted from the project
+          # do not linger in the repository.
+          for d in src public local-bridge server scripts docs tests design-assets; do
+            if [ -d "$src/$d" ]; then rm -rf "./$d"; fi
+          done
+
+          # Copy the extracted project over the repository root.
+          # The uploaded ZIP itself is not touched.
+          cp -a "$src"/. .
+
+      - name: Commit extracted files to main
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # .gitignore already excludes dist/, node_modules/ and *.zip,
+          # so the ZIP and build output are never part of this commit.
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Extracted files are identical to the repository. No commit needed."
+            exit 0
+          fi
+          git commit -m "Extract project from zip [skip ci]"
+          git push origin HEAD:main
+
+      - name: Check for project
+        id: check
+        run: |
+          if [ -f package.json ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.ready == 'true'
         with:
           node-version: 20
 
       - name: Install and build
+        if: steps.check.outputs.ready == 'true'
         env:
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
           VITE_BRIDGE_URL: ${{ vars.VITE_BRIDGE_URL }}
@@ -64,16 +127,19 @@ jobs:
           npm run build
 
       - uses: actions/upload-artifact@v4
+        if: steps.check.outputs.ready == 'true'
         with:
           name: dzoverlay-cpanel
           path: dist/
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.ready == 'true'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.ready == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
