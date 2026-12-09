@@ -8,3 +8,4 @@ local-bridge/node_modules
 .test-build/
 server/node_modules/
 server/dist/
+*.tsbuildinfo

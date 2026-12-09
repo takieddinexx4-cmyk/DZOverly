@@ -19,7 +19,7 @@ import { Language, translations } from '../../i18n';
 import { useToast } from '../ui/ToastProvider';
 import { useGoogleAuth } from '../../hooks/useGoogleAuth';
 import { connectionManager } from '../../connection/connectionManager';
-import { isBusyState, validateUsername } from '../../connection/connectionCore';
+import { isBusyState, localizeConnectionDetail, validateUsername } from '../../connection/connectionCore';
 import { Loader2 } from 'lucide-react';
 
 interface TopBarProps {
@@ -86,7 +86,8 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
     } else if (isBusyState(snap.state)) {
       showToast(language === 'ar' ? `جارٍ الاتصال… ${snap.state}` : language === 'fr' ? `Connexion… ${snap.state}` : `Connecting… ${snap.state}`, 'success');
     } else {
-      showToast(`${snap.state}${snap.detail ? ` — ${snap.detail}` : ''}`, 'error');
+      const detail = localizeConnectionDetail(snap, language);
+      showToast(`${snap.state}${detail ? ` — ${detail}` : ''}`, 'error');
     }
   };
 
@@ -99,7 +100,7 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
     showToast(
       snap.state === 'TIKTOK_CONNECTED'
         ? language === 'ar' ? 'أُعيد الاتصال بـ TikTok' : language === 'fr' ? 'Reconnecté à TikTok' : 'Reconnected to TikTok'
-        : `${snap.state}${snap.detail ? ` — ${snap.detail}` : ''}`,
+        : `${snap.state}${localizeConnectionDetail(snap, language) ? ` — ${localizeConnectionDetail(snap, language)}` : ''}`,
       snap.state === 'TIKTOK_CONNECTED' || isBusyState(snap.state) ? 'success' : 'error',
     );
   };
@@ -240,7 +241,7 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
             type="button"
             onClick={handleToggleConnection}
             disabled={connectBusy || busyState}
-            title={connection.detail ?? connection.state}
+            title={localizeConnectionDetail(connection, language) ?? connection.state}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 disabled:opacity-60 ${
               connectionStatus === 'connected'
                 ? 'bg-[#23232A] hover:bg-red-950/60 border border-[#EF4444]/40 text-[#EF4444]'

@@ -6,7 +6,6 @@ import {
   isBusyState,
   isTikTokConnected,
   legacyStatusToState,
-  mixedContentWarning,
   normalizeBridgeUrl,
   reduceConnection,
   resolveBridge,
@@ -234,19 +233,16 @@ class ConnectionManager {
       bridgeExplicit: bridge.explicit,
     });
 
-    const mixed = mixedContentWarning(
-      typeof window !== 'undefined' ? window.location.protocol : null,
-      bridge.url,
-    );
     const health = await checkBridgeHealth(bridge.url);
     if (this.connectingKey !== key) return this.snapshot; // superseded / disconnected
     if (!health.ok) {
       this.connectingKey = null;
+      // Short technical detail only; the UI renders the concise
+      // localized BRIDGE_OFFLINE explanation (see localizeConnectionDetail).
       this.dispatch({
         type: 'bridge_health_failed',
         message:
-          `Bridge offline at ${bridge.url} (GET /health ${health.status || 'unreachable'}${health.error ? `: ${health.error}` : ''}). ` +
-          `Start the local bridge, then reconnect.${mixed ? ` ${mixed}` : ''}`,
+          `Bridge offline at ${bridge.url} (GET /health ${health.status || 'unreachable'}${health.error ? `: ${health.error}` : ''}).`,
       });
       if (opts.autoRetry && !this.disposed) this.scheduleRetry();
       return this.snapshot;

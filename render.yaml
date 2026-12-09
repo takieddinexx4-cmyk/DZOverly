@@ -1,0 +1,37 @@
+# DZOverlay bridge on Render (permanent HTTPS service).
+# Render terminates TLS and forwards to the bridge on $PORT; the bridge
+# itself speaks HTTP/WebSocket. Root dir is the bridge folder only.
+services:
+  - type: web
+    name: dzoverlay-bridge
+    runtime: node
+    rootDir: local-bridge
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      # Behind Render's proxy: rate limits key on X-Forwarded-For.
+      - key: TRUST_PROXY
+        value: "1"
+      # Extra CORS origins on top of the built-in defaults
+      # (https://dzoverly.online, www, localhost for development).
+      - key: ALLOWED_ORIGINS
+        value: https://dzoverly.online,https://www.dzoverly.online
+      # Abuse limits (tune to the plan; one TikTok connection per room).
+      - key: MAX_ROOMS
+        value: "25"
+      - key: MAX_CLIENTS_PER_ROOM
+        value: "50"
+      - key: MAX_SOCKET_CLIENTS
+        value: "500"
+      # Optional sign-service key for tiktok-live-connector (unofficial).
+      # Set the real value in the Render dashboard; never commit it.
+      - key: TIKTOK_SIGN_API_KEY
+        sync: false

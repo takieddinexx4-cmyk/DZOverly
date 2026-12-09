@@ -1,18 +1,1 @@
-{
-  "dependencies": {
-    "socket.io": "^4.8.1",
-    "tiktok-live-connector": "^2.5.0"
-  },
-  "description": "DZOverlay local TikTok LIVE bridge (port 4000): real follow/like/gift/join/share/chat events to OBS widgets over Socket.IO + REST status/connect endpoints. Username only, no TikTok password. Unofficial tiktok-live-connector.",
-  "engines": {
-    "node": ">=20"
-  },
-  "main": "index.js",
-  "name": "dzoverlay-local-bridge",
-  "private": true,
-  "scripts": {
-    "start": "node index.js",
-    "test": "node --test ../tests/backend-bridge.test.cjs"
-  },
-  "version": "1.0.0"
-}
+{"dependencies":{"socket.io":"^4.8.4","tiktok-live-connector":"2.5.0"},"description":"DZOverlay TikTok LIVE bridge: local on port 4000 or hosted as a permanent HTTPS service (Render/Docker/cPanel Passenger). One Socket.IO room + one shared TikTok connection per username; real follow/like/gift/join/share/chat events to OBS widgets. Username only, no TikTok password. Unofficial tiktok-live-connector.","engines":{"node":">=20"},"main":"index.js","name":"dzoverlay-bridge","private":true,"scripts":{"start":"node index.js","start:cpanel":"node app.js","test":"node --test ../tests/backend-bridge.test.cjs"},"version":"1.1.0"}

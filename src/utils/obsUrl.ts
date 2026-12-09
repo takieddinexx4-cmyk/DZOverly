@@ -285,7 +285,7 @@ export interface ObsUrlValidation {
 /** Validate a link: route exists, uid/username present & sane, bridge sane. */
 export function validateObsUrl(
   url: string,
-  opts: { requireUsername?: boolean; requireUid?: boolean; pageProtocol?: string } = {},
+  opts: { requireUsername?: boolean; requireUid?: boolean; pageProtocol?: string; language?: string } = {},
 ): ObsUrlValidation {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -317,9 +317,15 @@ export function validateObsUrl(
   }
   if (parsed.params.bridge && !parsed.bridgeUrl) errors.push('Invalid bridge URL in link.');
   if (!parsed.bridgeUrl) {
-    warnings.push('No bridge= in link: on a public origin the overlay will not auto-connect to localhost. Configure the bridge in settings and re-copy the link.');
+    warnings.push(
+      opts.language === 'ar'
+        ? 'لا bridge= في الرابط: لن يتصل تلقائيًا بـ localhost من موقع عام. اضبط عنوان جسر مستضاف HTTPS في الإعدادات ثم انسخ الرابط مجددًا.'
+        : opts.language === 'fr'
+          ? "Aucun bridge= dans le lien : pas de connexion automatique à localhost depuis un site public. Définissez l'adresse HTTPS d'un pont hébergé dans les réglages puis recopiez le lien."
+          : 'No bridge= in link: on a public origin the overlay will not auto-connect to localhost. Configure the bridge in settings and re-copy the link.',
+    );
   } else {
-    const mixed = mixedContentWarning(opts.pageProtocol ?? (typeof window !== 'undefined' ? window.location.protocol : undefined), parsed.bridgeUrl);
+    const mixed = mixedContentWarning(opts.pageProtocol ?? (typeof window !== 'undefined' ? window.location.protocol : undefined), parsed.bridgeUrl, opts.language);
     if (mixed) warnings.push(mixed);
   }
   return { ok: errors.length === 0, errors, warnings, parsed };
@@ -343,11 +349,16 @@ export interface ObsUrlTestResult extends ObsUrlValidation {
  * GET {bridge}/health. This proves reachability only — never that
  * TikTok is connected or live.
  */
-export async function testObsUrl(url: string, timeoutMs = 3500): Promise<ObsUrlTestResult> {
-  const validation = validateObsUrl(url);
+export async function testObsUrl(url: string, timeoutMs = 3500, language?: string): Promise<ObsUrlTestResult> {
+  const validation = validateObsUrl(url, { language });
   const bridgeUrl = validation.parsed?.bridgeUrl ?? null;
   if (!bridgeUrl) {
-    return { ...validation, bridgeChecked: false, bridgeOk: null, bridgeDetail: 'No bridge= in link to probe.' };
+    return {
+      ...validation, bridgeChecked: false, bridgeOk: null,
+      bridgeDetail: language === 'ar'
+        ? 'لا bridge= في الرابط لفحصه.'
+        : language === 'fr' ? 'Aucun bridge= à tester.' : 'No bridge= in link to probe.',
+    };
   }
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : undefined;
@@ -364,7 +375,11 @@ export async function testObsUrl(url: string, timeoutMs = 3500): Promise<ObsUrlT
       ...validation,
       bridgeChecked: true,
       bridgeOk: false,
-      bridgeDetail: `GET ${bridgeUrl}/health failed: ${e instanceof Error ? e.message : String(e)}`,
+      bridgeDetail: language === 'ar'
+        ? `فشل GET ${bridgeUrl}/health: ${e instanceof Error ? e.message : String(e)}`
+        : language === 'fr'
+          ? `Échec GET ${bridgeUrl}/health : ${e instanceof Error ? e.message : String(e)}`
+          : `GET ${bridgeUrl}/health failed: ${e instanceof Error ? e.message : String(e)}`,
     };
   } finally {
     if (timer) clearTimeout(timer);

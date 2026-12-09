@@ -193,15 +193,81 @@ export function resolveBridge(opts: {
   };
 }
 
+/**
+ * Concise BRIDGE_OFFLINE explanation for the UI. For a localhost bridge
+ * it must say plainly that localhost is the visitor's own device (not
+ * the site's server) and that no bridge is running on it, then point to
+ * the two fixes: a hosted HTTPS bridge address in settings, or running
+ * the local bridge. Arabic is the primary UI language; en/fr mirror it.
+ */
+export function bridgeOfflineMessage(
+  language: string | null | undefined,
+  bridgeUrl?: string | null,
+): string {
+  const local = !bridgeUrl || isLocalBridgeUrl(bridgeUrl);
+  if (language === 'ar') {
+    return local
+      ? 'الجسر غير متاح: localhost يعني جهازك أنت، ولا جسر يعمل عليه الآن. اضبط عنوان جسر مستضاف HTTPS في الإعدادات، أو شغّل الجسر المحلي ثم أعد المحاولة.'
+      : `الجسر غير متاح عند ${bridgeUrl}. تحقق من تشغيله، أو اضبط عنوان جسر مستضاف HTTPS في الإعدادات.`;
+  }
+  if (language === 'fr') {
+    return local
+      ? "Pont injoignable : localhost désigne votre propre appareil, où aucun pont ne tourne. Définissez l'adresse HTTPS d'un pont hébergé dans les réglages, ou démarrez le pont local puis réessayez."
+      : `Pont injoignable à ${bridgeUrl}. Vérifiez qu'il tourne, ou définissez l'adresse HTTPS d'un pont hébergé dans les réglages.`;
+  }
+  return local
+    ? 'Bridge offline: localhost means your own device, and no bridge is running on it. Set a hosted HTTPS bridge address in settings, or start the local bridge and retry.'
+    : `Bridge offline at ${bridgeUrl}. Check that it is running, or set a hosted HTTPS bridge address in settings.`;
+}
+
+/** Concise "no bridge configured on a public origin" explanation. */
+export function bridgeNotConfiguredMessage(language: string | null | undefined): string {
+  if (language === 'ar') {
+    return 'لم يُضبط جسر: localhost يعني جهازك أنت، فلن يتصل الموقع العام به تلقائيًا. اضبط عنوان جسر مستضاف HTTPS في الإعدادات (سيُحمل في روابط OBS)، أو شغّل الجسر المحلي واضغط اتصال.';
+  }
+  if (language === 'fr') {
+    return "Aucun pont configuré : localhost désigne votre propre appareil, le site public ne s'y connecte donc pas automatiquement. Définissez l'adresse HTTPS d'un pont hébergé dans les réglages (elle sera incluse dans les liens OBS), ou démarrez le pont local et cliquez Connecter.";
+  }
+  return 'Bridge not configured: set the bridge URL in settings (it is then carried in OBS links as bridge=…) or press Connect in the dashboard. A public page does not auto-connect to localhost.';
+}
+
+/**
+ * Localize a snapshot detail for display. BRIDGE_OFFLINE and the
+ * not-configured block always render as the concise localized message
+ * above — never as a long English paragraph in the Arabic UI. Other
+ * details (bridge-reported messages, socket reasons) pass through.
+ */
+export function localizeConnectionDetail(
+  snap: Pick<ConnectionSnapshot, 'state' | 'detail' | 'bridgeUrl'>,
+  language: string | null | undefined,
+): string | null {
+  if (snap.state === 'BRIDGE_OFFLINE') return bridgeOfflineMessage(language, snap.bridgeUrl);
+  if (snap.detail?.startsWith('Bridge not configured:')) return bridgeNotConfiguredMessage(language);
+  if (snap.detail?.startsWith('Bridge offline at ')) return bridgeOfflineMessage(language, snap.bridgeUrl);
+  return snap.detail;
+}
+
 /** https page + http non-localhost bridge = mixed content the browser blocks. */
-export function mixedContentWarning(pageProtocol: string | null | undefined, bridgeUrl: string): string | null {
+export function mixedContentWarning(
+  pageProtocol: string | null | undefined,
+  bridgeUrl: string,
+  language?: string | null,
+): string | null {
   if (pageProtocol !== 'https:') return null;
   try {
     const u = new URL(bridgeUrl);
     if (u.protocol === 'https:') return null;
     if (isLocalBridgeUrl(bridgeUrl)) {
+      if (language === 'ar') {
+        return 'تنبيه: صفحة HTTPS إلى جسر localhost قد يحجبها المتصفح أو OBS؛ الأفضل عنوان جسر مستضاف HTTPS.';
+      }
+      if (language === 'fr') {
+        return "Attention : une page HTTPS vers un pont localhost peut être bloquée par le navigateur ou OBS ; préférez l'adresse HTTPS d'un pont hébergé.";
+      }
       return 'HTTPS page → http://localhost bridge: allowed as potentially-trustworthy in some browsers, but Private Network Access / mixed-content policies may still block it in OBS or TikTok Studio. If events do not arrive, serve the overlay over http locally or put the bridge behind HTTPS.';
     }
+    if (language === 'ar') return 'محتوى مختلط: صفحة HTTPS لا تتصل بجسر http؛ استخدم عنوان جسر HTTPS.';
+    if (language === 'fr') return "Contenu mixte : une page HTTPS ne peut pas appeler un pont http ; utilisez une adresse de pont HTTPS.";
     return 'Mixed content: an HTTPS page cannot call an http:// bridge on a non-localhost host. Use an https:// bridge URL.';
   } catch {
     return null;

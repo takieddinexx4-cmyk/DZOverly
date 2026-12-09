@@ -47,7 +47,7 @@ export const ObsLinkActions: React.FC<{
   };
 
   const handleValidate = () => {
-    const v = validateObsUrl(url);
+    const v = validateObsUrl(url, { language });
     if (!v.ok) {
       showToast(L(`رابط غير صالح: ${v.errors.join(' ')}`, `Invalid link: ${v.errors.join(' ')}`, `Lien invalide : ${v.errors.join(' ')}`), 'error');
     } else if (v.warnings.length) {
@@ -59,7 +59,7 @@ export const ObsLinkActions: React.FC<{
 
   const handleTest = async () => {
     setBusy('test');
-    const r = await testObsUrl(url);
+    const r = await testObsUrl(url, 3500, language);
     setBusy(null);
     if (!r.ok) {
       showToast(L(`اختبار الرابط فشل: ${r.errors.join(' ')}`, `Link test failed: ${r.errors.join(' ')}`, `Test du lien échoué : ${r.errors.join(' ')}`), 'error');
@@ -73,7 +73,7 @@ export const ObsLinkActions: React.FC<{
   };
 
   const handleOpen = () => {
-    const v = validateObsUrl(url, { requireUsername: false });
+    const v = validateObsUrl(url, { requireUsername: false, language });
     if (!v.ok) {
       showToast(L(`لا يمكن فتح معاينة: ${v.errors.join(' ')}`, `Cannot open preview: ${v.errors.join(' ')}`, `Aperçu impossible : ${v.errors.join(' ')}`), 'error');
       return;
@@ -86,7 +86,7 @@ export const ObsLinkActions: React.FC<{
   const handleCheckConnection = async () => {
     setBusy('conn');
     const snap = connectionManager.getSnapshot();
-    const target = validateObsUrl(url).parsed?.bridgeUrl ?? bridgeUrlSetting ?? null;
+    const target = validateObsUrl(url).parsed?.bridgeUrl ?? (bridgeUrlSetting || null);
     if (snap.state === 'TIKTOK_CONNECTED') {
       setBusy(null);
       showToast(L(`TikTok متصل (@${snap.username}) — آخر حدث: ${snap.lastEventType ?? 'لا شيء بعد'}`, `TikTok connected (@${snap.username}) — last event: ${snap.lastEventType ?? 'none yet'}`, `TikTok connecté (@${snap.username}) — dernier événement : ${snap.lastEventType ?? 'aucun'}`), 'success');
@@ -95,7 +95,7 @@ export const ObsLinkActions: React.FC<{
     if (!target) {
       setBusy(null);
       showToast(
-        L(`الحالة: ${snap.state}. لا جسر مضبوط صراحة — اضبطه في الإعدادات أو اضغط اتصال.`, `State: ${snap.state}. No bridge explicitly configured — set it in settings or press Connect.`, `État : ${snap.state}. Aucun pont configuré — définissez-le ou cliquez Connecter.`),
+        L(`الحالة: ${snap.state}. لا جسر مضبوط: localhost يعني جهازك أنت. اضبط عنوان جسر مستضاف HTTPS في الإعدادات، أو شغّل الجسر المحلي واضغط اتصال.`, `State: ${snap.state}. No bridge explicitly configured — set it in settings or press Connect.`, `État : ${snap.state}. Aucun pont configuré : localhost désigne votre appareil. Définissez l'adresse HTTPS d'un pont hébergé, ou démarrez le pont local et cliquez Connecter.`),
         'error',
       );
       return;

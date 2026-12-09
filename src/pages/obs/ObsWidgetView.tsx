@@ -9,6 +9,7 @@ import { BroadcastEventPayload } from '../../utils/broadcast';
 import { playAlertSound } from '../../utils/soundFx';
 import { speakWithWebTTS } from '../../utils/ttsEngine';
 import { useAppStore } from '../../store/useAppStore';
+import { localizeConnectionDetail } from '../../connection/connectionCore';
 import {
   LikeOverlayVisual,
   TotalFollowersVisual,
@@ -27,6 +28,7 @@ export const ObsWidgetView: React.FC<{ forcedType?: string }> = ({ forcedType })
   const voiceParam = searchParams.get('voice') || 'default';
   const genderParam = (searchParams.get('gender') as 'male' | 'female') || 'male';
   const widgets = useAppStore((s) => s.widgets);
+  const language = useAppStore((s) => s.language);
 
   const [lastEvent, setLastEvent] = useState<BroadcastEventPayload | null>(null);
   const [counter, setCounter] = useState(0);
@@ -391,7 +393,9 @@ export const ObsWidgetView: React.FC<{ forcedType?: string }> = ({ forcedType })
           <span className="rounded-full border border-white/15 bg-black/70 px-3 py-1 text-[11px] text-zinc-300 text-center">
             {!username
               ? 'Waiting — no TikTok username in link (user=…)'
-              : `Waiting for live events — ${bridgeStatus?.state ?? 'DISCONNECTED'}`}
+              : bridgeStatus && (bridgeStatus.state === 'BRIDGE_OFFLINE' || bridgeStatus.detail?.startsWith('Bridge not configured:'))
+                ? localizeConnectionDetail(bridgeStatus.snapshot, language)
+                : `Waiting for live events — ${bridgeStatus?.state ?? 'DISCONNECTED'}`}
           </span>
         </div>
       )}

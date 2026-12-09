@@ -8,7 +8,9 @@ import { useToast } from '../components/ui/ToastProvider';
 import { connectionManager, fetchBridgeEndpoint } from '../connection/connectionManager';
 import {
   DEFAULT_BRIDGE_URL,
+  bridgeOfflineMessage,
   initialSnapshot,
+  localizeConnectionDetail,
   mixedContentWarning,
   normalizeBridgeUrl,
   reduceConnection,
@@ -77,7 +79,7 @@ export const DiagnosticsPage: React.FC = () => {
       label: L('الجسر /health', 'Bridge /health', 'Pont /health'),
       detail: health.ok
         ? `GET ${bridge}/health → ${health.status} in ${health.latencyMs}ms`
-        : `GET ${bridge}/health → ${health.status || 'unreachable'}${health.error ? ` (${health.error})` : ''}. ${L('شغّل الجسر المحلي ثم أعد الفحص.', 'Start the local bridge and re-run.', 'Démarrez le pont local puis relancez.')}`,
+        : `GET ${bridge}/health → ${health.status || 'unreachable'}${health.error ? ` (${health.error})` : ''}. ${bridgeOfflineMessage(language, bridge)}`,
     });
     const status = await fetchBridgeEndpoint(bridge, '/status');
     push({
@@ -118,7 +120,7 @@ export const DiagnosticsPage: React.FC = () => {
         ? L(`TIKTOK_CONNECTED @${snap.username}`, `TIKTOK_CONNECTED @${snap.username}`, `TIKTOK_CONNECTED @${snap.username}`)
         : snap.state === 'TIKTOK_OFFLINE'
           ? L('الجسر متصل لكن الغرفة ليست مباشرة (TIKTOK_OFFLINE).', 'Bridge connected but the room is not live (TIKTOK_OFFLINE).', "Pont connecté mais la salle n'est pas en direct (TIKTOK_OFFLINE).")
-          : `${snap.state}${snap.detail ? ` — ${snap.detail}` : ''}`,
+          : `${snap.state}${localizeConnectionDetail(snap, language) ? ` — ${localizeConnectionDetail(snap, language)}` : ''}`,
     });
 
     // 7. Username
@@ -216,7 +218,7 @@ export const DiagnosticsPage: React.FC = () => {
     });
 
     // 14. OBS URL
-    const urlTest = await testObsUrl(sampleUrl);
+    const urlTest = await testObsUrl(sampleUrl, 3500, language);
     push({
       id: 'obs-url', kind: 'real',
       status: urlTest.ok && urlTest.bridgeOk !== false ? 'pass' : 'fail',
@@ -230,8 +232,11 @@ export const DiagnosticsPage: React.FC = () => {
     });
 
     // 15. TikTok Studio compatibility (cannot be proven from here)
-    const studioValidation = validateObsUrl(sampleUrl, { requireUsername: false });
-    const mixed = mixedContentWarning(window.location.protocol, bridge);
+    const studioValidation = validateObsUrl(sampleUrl, { requireUsername: false, language });
+    // Mixed-content warning only for the explicitly configured bridge
+    // that the sample link actually carries — not the localhost default.
+    const explicitBridge = normalizeBridgeUrl(bridgeUrl);
+    const mixed = explicitBridge ? mixedContentWarning(window.location.protocol, explicitBridge, language) : null;
     push({
       id: 'tiktok-studio', kind: 'na', status: 'na',
       label: L('توافق TikTok LIVE Studio', 'TikTok LIVE Studio compatibility', 'Compatibilité TikTok LIVE Studio'),

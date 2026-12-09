@@ -6,6 +6,7 @@ import { connectionManager } from '../../connection/connectionManager';
 import {
   cleanUsername,
   isBusyState,
+  localizeConnectionDetail,
   mixedContentWarning,
   normalizeBridgeUrl,
   validateUsername,
@@ -35,10 +36,17 @@ export const ConnectionPanel: React.FC<{ compact?: boolean }> = ({ compact = fal
 
   const busyState = isBusyState(connection.state);
   const connected = connection.state === 'TIKTOK_CONNECTED';
-  const mixed = mixedContentWarning(
-    typeof window !== 'undefined' ? window.location.protocol : null,
-    normalizeBridgeUrl(bridgeInput) ?? connection.bridgeUrl,
-  );
+  // Mixed-content warning only for an explicitly entered/saved bridge —
+  // never for the implicit localhost default on a public origin.
+  const explicitBridgeInput = normalizeBridgeUrl(bridgeInput);
+  const mixed = explicitBridgeInput
+    ? mixedContentWarning(
+        typeof window !== 'undefined' ? window.location.protocol : null,
+        explicitBridgeInput,
+        language,
+      )
+    : null;
+  const localizedDetail = localizeConnectionDetail(connection, language);
 
   const reportResult = (verb: string) => {
     const s = connectionManager.getSnapshot();
@@ -49,7 +57,8 @@ export const ConnectionPanel: React.FC<{ compact?: boolean }> = ({ compact = fal
     } else if (isBusyState(s.state)) {
       showToast(L(`جارٍ الاتصال… الحالة: ${s.state} (لم يُؤكَّد TikTok بعد)`, `Connecting… state: ${s.state} (TikTok not confirmed yet)`, `Connexion… état : ${s.state} (TikTok non confirmé)`), 'success');
     } else {
-      showToast(L(`الحالة: ${s.state}${s.detail ? ` — ${s.detail}` : ''}`, `State: ${s.state}${s.detail ? ` — ${s.detail}` : ''}`, `État : ${s.state}${s.detail ? ` — ${s.detail}` : ''}`), 'error');
+      const detail = localizeConnectionDetail(s, language);
+      showToast(L(`الحالة: ${s.state}${detail ? ` — ${detail}` : ''}`, `State: ${s.state}${detail ? ` — ${detail}` : ''}`, `État : ${s.state}${detail ? ` — ${detail}` : ''}`), 'error');
     }
   };
 
@@ -177,7 +186,7 @@ export const ConnectionPanel: React.FC<{ compact?: boolean }> = ({ compact = fal
           dir="ltr"
           value={bridgeInput}
           onChange={(e) => setBridgeInput(e.target.value)}
-          placeholder="http://localhost:4000"
+          placeholder="https://bridge.example.com"
           aria-label={L('عنوان الجسر', 'Bridge URL', 'URL du pont')}
           className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-[#18181E] border border-[#1F1F26] text-xs font-mono text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-[#E50914]"
         />
@@ -186,12 +195,12 @@ export const ConnectionPanel: React.FC<{ compact?: boolean }> = ({ compact = fal
         </button>
         <span className="text-[11px] text-zinc-500">
           {bridgeUrl
-            ? L('مضبوط صراحة — يُحمل في روابط OBS', 'Explicitly set — carried in OBS links', 'Défini — inclus dans les liens OBS')
-            : L('غير مضبوط — الافتراضي localhost:4000 عند ضغط اتصال فقط', 'Not set — localhost:4000 default only on Connect click', 'Non défini — localhost:4000 seulement au clic')}
+            ? L('مضبوط صراحة — يُحمل في روابط OBS كـ bridge=', 'Explicitly set — carried in OBS links as bridge=', 'Défini — inclus dans les liens OBS comme bridge=')
+            : L('غير مضبوط — لن يُحمل في روابط OBS؛ localhost يعني جهازك أنت', 'Not set — not carried in OBS links; localhost means your own device', 'Non défini — absent des liens OBS ; localhost désigne votre appareil')}
         </span>
       </div>
       {mixed && <p className="text-[11px] leading-relaxed text-amber-300">{mixed}</p>}
-      {connection.detail && <p className="text-[11px] leading-relaxed text-zinc-400">{connection.detail}</p>}
+      {localizedDetail && <p className="text-[11px] leading-relaxed text-zinc-400">{localizedDetail}</p>}
 
       {!compact && (
         <>
@@ -216,7 +225,11 @@ export const ConnectionPanel: React.FC<{ compact?: boolean }> = ({ compact = fal
           {connection.errors.length > 0 && (
             <div className="rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/5 px-2.5 py-2 text-[11px] text-red-200 space-y-0.5">
               {connection.errors.slice(-3).map((e, i) => (
-                <div key={i} dir="auto">{new Date(e.at).toLocaleTimeString()} — {e.message}</div>
+                <div key={i} dir="auto">
+                  {new Date(e.at).toLocaleTimeString()} — {e.message.startsWith('Bridge offline at ') || e.message.startsWith('Bridge not configured:')
+                    ? localizeConnectionDetail({ state: e.message.startsWith('Bridge offline at ') ? 'BRIDGE_OFFLINE' : 'DISCONNECTED', detail: e.message, bridgeUrl: connection.bridgeUrl }, language)
+                    : e.message}
+                </div>
               ))}
             </div>
           )}

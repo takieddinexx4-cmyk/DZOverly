@@ -8,6 +8,7 @@ import { useLiveBridge, type LiveBridgeStatus } from '../../hooks/useLiveBridge'
 import { BroadcastEventPayload } from '../../utils/broadcast';
 import { playAlertSound } from '../../utils/soundFx';
 import { LeaderboardStore } from '../../engine/leaderboard';
+import { localizeConnectionDetail } from '../../connection/connectionCore';
 
 /**
  * OBS library widget: transparent, independent URL, driven by normalized
@@ -21,6 +22,7 @@ export const ObsLibraryWidgetView: React.FC = () => {
   const [searchParams] = useSearchParams();
   const username = (searchParams.get('user') || '').replace(/^@+/, '');
   const librarySettings = useAppStore((s) => s.librarySettings);
+  const language = useAppStore((s) => s.language);
   const found = WIDGET_REGISTRY.find((w) => w.id === widgetId);
   // Old purged ids must not silently render a different widget.
   const widget = found ?? WIDGET_REGISTRY[0];
@@ -269,7 +271,9 @@ export const ObsLibraryWidgetView: React.FC = () => {
           <span className="rounded-full border border-white/15 bg-black/70 px-3 py-1 text-[11px] text-zinc-300 text-center">
             {!username
               ? 'Waiting — no TikTok username in link (user=…)'
-              : `Waiting for live events — ${bridgeStatus?.state ?? 'DISCONNECTED'}${bridgeStatus?.detail ? `: ${bridgeStatus.detail}` : ''}`}
+              : bridgeStatus && (bridgeStatus.state === 'BRIDGE_OFFLINE' || bridgeStatus.detail?.startsWith('Bridge not configured:'))
+                ? localizeConnectionDetail(bridgeStatus.snapshot, language)
+                : `Waiting for live events — ${bridgeStatus?.state ?? 'DISCONNECTED'}${bridgeStatus?.detail ? `: ${bridgeStatus.detail}` : ''}`}
           </span>
         </div>
       )}

@@ -1,3 +1,10 @@
+import {
+  DEFAULT_BRIDGE_URL,
+  isLocalOrigin,
+  normalizeBridgeUrl,
+} from '../connection/connectionCore';
+import { getExplicitBridgeUrlForLinks } from './obsUrl';
+
 export interface VoicePersona {
   id: string;
   name: string;
@@ -256,9 +263,21 @@ function getCandidateServerEndpoints(): string[] {
       endpoints.push('https://dzoverly.online/api/tts.php');
     }
   }
-  // 3. Local bridge voice server.
-  const bridgeBase = 'http://localhost:4000';
-  endpoints.push(`${bridgeBase}/tts`);
+  // 3. Bridge voice server — only when a bridge was configured
+  // explicitly (saved settings, mirrored for OBS links, or a bridge=
+  // param in this OBS link) or the page itself is on a local origin.
+  // A public origin (e.g. https://dzoverly.online) must never probe
+  // localhost:4000 automatically: that is the visitor's own device.
+  if (typeof window !== 'undefined') {
+    const hash = window.location.hash;
+    const q = hash.indexOf('?');
+    const fromLink = q >= 0
+      ? normalizeBridgeUrl(new URLSearchParams(hash.slice(q + 1)).get('bridge'))
+      : null;
+    const explicit = fromLink ?? getExplicitBridgeUrlForLinks();
+    if (explicit) endpoints.push(`${explicit}/tts`);
+    else if (isLocalOrigin(window.location.origin)) endpoints.push(`${DEFAULT_BRIDGE_URL}/tts`);
+  }
   return endpoints;
 }
 
@@ -348,7 +367,7 @@ async function fetchValidatedServerAudio(
       const audioUrl = URL.createObjectURL(blob);
       return {
         ok: true,
-        provider: res.headers.get('x-tts-provider') || (ep.includes('localhost') ? 'local-bridge' : 'cpanel-php-server'),
+        provider: res.headers.get('x-tts-provider') || (ep.includes('localhost') || ep.includes('127.0.0.1') ? 'local-bridge' : ep.endsWith('/tts') ? 'bridge-tts' : 'cpanel-php-server'),
         bytes: blob.size,
         latencyMs: Math.round(performance.now() - start),
         audioUrl,

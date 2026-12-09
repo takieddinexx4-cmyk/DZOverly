@@ -8,6 +8,7 @@ import {
   type ConnectionState,
 } from '../connection/connectionCore';
 import type { BroadcastEventPayload } from '../utils/broadcast';
+import { useAppStore } from '../store/useAppStore';
 
 /**
  * Live event source backed by the central Connection Manager: one shared
@@ -91,6 +92,9 @@ export function useLiveBridge(
   statusRef.current = onStatus;
   const bridgeOpt = opts?.bridgeUrl;
   const autoConnect = opts?.autoConnect ?? true;
+  // Explicitly saved bridge (settings) — reactive, so saving a hosted
+  // HTTPS bridge re-targets auto-connection without a reload.
+  const settingsBridgeUrl = useAppStore((s) => s.bridgeUrl);
 
   useEffect(() => {
     if (!enabled) {
@@ -101,10 +105,14 @@ export function useLiveBridge(
     const unsubSnap = connectionManager.subscribe((s) => statusRef.current?.(toLiveBridgeStatus(s)));
     let release: (() => void) | null = null;
     if (autoConnect && tiktokUsername) {
-      const bridgeUrl = normalizeBridgeUrl(bridgeOpt) ?? bridgeFromLocation();
+      // Priority: caller → OBS link bridge= → explicitly saved settings
+      // bridge. With none of these, resolveBridge blocks the localhost
+      // default on a public origin (local origin keeps the default).
+      const fromLink = normalizeBridgeUrl(bridgeOpt) ?? bridgeFromLocation();
+      const bridgeUrl = fromLink ?? normalizeBridgeUrl(settingsBridgeUrl);
       release = connectionManager.acquire(tiktokUsername, {
         bridgeUrl,
-        bridgeSource: bridgeUrl ? 'obs-param' : undefined,
+        bridgeSource: fromLink ? 'obs-param' : bridgeUrl ? 'settings' : undefined,
         autoRetry: true,
       });
     }
@@ -113,5 +121,5 @@ export function useLiveBridge(
       unsubSnap();
       release?.();
     };
-  }, [tiktokUsername, enabled, bridgeOpt, autoConnect]);
+  }, [tiktokUsername, enabled, bridgeOpt, autoConnect, settingsBridgeUrl]);
 }

@@ -33,6 +33,8 @@ class Bridge {
     offlineRetryMs = 30000,
     heartbeatMs = 15000,
     dedupeCapacity = 5000,
+    supportersByStreamer = null,
+    supportersCapacity = 20,
   } = {}) {
     if (typeof connectorFactory !== 'function') throw new Error('connectorFactory required');
     this.connectorFactory = connectorFactory;
@@ -72,7 +74,10 @@ class Bridge {
     this.generation = 0; // kills races between connect/disconnect/account change
     this.retryTimer = null;
     this.seenEventIds = new Set();
-    this.supportersByStreamer = new Map(); // username -> Supporters (historical, process-life)
+    // username -> Supporters (historical, process-life). The room manager
+    // shares one map across rooms/recreations; standalone use gets its own.
+    this.supportersByStreamer = supportersByStreamer || new Map();
+    this.supportersCapacity = supportersCapacity;
     this.heartbeatTimer = null;
     if (heartbeatMs > 0) {
       this.heartbeatTimer = setInterval(() => {
@@ -88,7 +93,7 @@ class Bridge {
     if (!key) return null;
     let s = this.supportersByStreamer.get(key);
     if (!s) {
-      if (this.supportersByStreamer.size >= 20) {
+      if (this.supportersByStreamer.size >= this.supportersCapacity) {
         this.supportersByStreamer.delete(this.supportersByStreamer.keys().next().value);
       }
       s = new Supporters();
@@ -208,8 +213,11 @@ class Bridge {
       e.code = 'INVALID_USERNAME';
       throw e;
     }
+    // Already running (incl. offline polling / rate-limit backoff): a
+    // repeated connect for the same account must never spawn a second
+    // TikTok connection or reset the backoff. reconnect() forces fresh.
     if (username === this.username
-      && ['CONNECTING', 'TIKTOK_CONNECTED', 'RECONNECTING'].includes(this.state)) {
+      && ['CONNECTING', 'TIKTOK_CONNECTED', 'RECONNECTING', 'TIKTOK_OFFLINE', 'RATE_LIMITED'].includes(this.state)) {
       this.emitStatus();
       return this.getStatus();
     }
