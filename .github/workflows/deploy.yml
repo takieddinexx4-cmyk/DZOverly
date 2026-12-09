@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Extract project zip
         shell: bash
@@ -27,16 +29,25 @@ jobs:
           shopt -s nullglob
           zips=(*.zip)
           if [ ${#zips[@]} -gt 0 ]; then
-            newest="${zips[0]}"
+            newest=$(for f in "${zips[@]}"; do
+              printf '%s\t%s\n' "$(git log -1 --format=%ct -- "$f")" "$f"
+            done | sort -rn | sed -n '1p' | cut -f2-)
+
             tmp=$(mktemp -d)
             unzip -q "$newest" -d "$tmp" || [ $? -eq 1 ]
             rm -rf "$tmp/__MACOSX" "$tmp/.git" "$tmp/.github"
+
             src="$tmp"
             if [ ! -f "$src/package.json" ]; then
               for d in "$tmp"/*/; do
                 if [ -f "${d}package.json" ]; then src="${d%/}"; fi
               done
             fi
+
+            for d in src public local-bridge; do
+              if [ -d "$src/$d" ]; then rm -rf "./$d"; fi
+            done
+
             cp -a "$src"/. .
           fi
 
@@ -47,8 +58,9 @@ jobs:
       - name: Install and build
         env:
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+          VITE_BRIDGE_URL: ${{ vars.VITE_BRIDGE_URL }}
         run: |
-          npm install
+          npm ci || npm install
           npm run build
 
       - uses: actions/upload-artifact@v4
