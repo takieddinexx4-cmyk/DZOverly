@@ -1,48 +1,51 @@
+import React from 'react';
 import {
-  User,
-  Radio,
-  Layers,
-  History,
-  BarChart3,
-  Crown,
-  Target,
-  Zap,
-  Gift,
-  Volume2,
-  MessageSquare,
-  Bot,
-  Music,
-  Trophy,
-  Share2,
-  Gamepad2,
-  LayoutGrid,
-  LucideIcon,
-} from 'lucide-react';
+  DZAccountIcon,
+  DZLiveRoomIcon,
+  DZOverlaysIcon,
+  DZLibraryIcon,
+  DZEventsIcon,
+  DZStatsIcon,
+  DZTopIcon,
+  DZGoalsIcon,
+  DZActionsIcon,
+  DZStreamlabsIcon,
+  DZTTSIcon,
+  DZCommentsIcon,
+  DZBotChatIcon,
+  DZMusicIcon,
+  DZSupportersIcon,
+  DZSocialIcon,
+  DZChallengesIcon,
+  DZLinkScenesIcon,
+} from '../icons/DZIconSet';
 import { Translations } from '../../i18n';
+import { Activity } from 'lucide-react';
 
 export interface NavItemConfig {
   id: keyof Translations['nav'];
   path: string;
-  icon: LucideIcon;
-  isNew?: boolean;
+  icon: React.ComponentType<{ className?: string }>;
 }
 
 export const NAV_ITEMS: NavItemConfig[] = [
-  { id: 'account', path: '/account', icon: User },
-  { id: 'liveRoom', path: '/live-room', icon: Radio, isNew: true },
-  { id: 'overlays', path: '/overlays', icon: Layers },
-  { id: 'latestEvents', path: '/events', icon: History },
-  { id: 'statistics', path: '/stats', icon: BarChart3 },
-  { id: 'top', path: '/top', icon: Crown },
-  { id: 'goals', path: '/goals', icon: Target },
-  { id: 'actions', path: '/actions', icon: Zap },
-  { id: 'streamlabs', path: '/streamlabs', icon: Gift },
-  { id: 'tts', path: '/tts', icon: Volume2 },
-  { id: 'comments', path: '/comments', icon: MessageSquare },
-  { id: 'botChat', path: '/bot-chat', icon: Bot },
-  { id: 'musicPlayer', path: '/music', icon: Music },
-  { id: 'supporters', path: '/supporters', icon: Trophy },
-  { id: 'socialMedia', path: '/social', icon: Share2 },
-  { id: 'challenges', path: '/challenges', icon: Gamepad2 },
-  { id: 'linkScenes', path: '/link-scenes', icon: LayoutGrid },
+  { id: 'account', path: '/account', icon: DZAccountIcon },
+  { id: 'liveRoom', path: '/live-room', icon: DZLiveRoomIcon },
+  { id: 'overlays', path: '/overlays', icon: DZOverlaysIcon },
+  { id: 'widgetLibrary', path: '/widget-library', icon: DZLibraryIcon },
+  { id: 'latestEvents', path: '/events', icon: DZEventsIcon },
+  { id: 'statistics', path: '/stats', icon: DZStatsIcon },
+  { id: 'top', path: '/top', icon: DZTopIcon },
+  { id: 'goals', path: '/goals', icon: DZGoalsIcon },
+  { id: 'actions', path: '/actions', icon: DZActionsIcon },
+  { id: 'streamlabs', path: '/streamlabs', icon: DZStreamlabsIcon },
+  { id: 'tts', path: '/tts', icon: DZTTSIcon },
+  { id: 'comments', path: '/comments', icon: DZCommentsIcon },
+  { id: 'botChat', path: '/bot-chat', icon: DZBotChatIcon },
+  { id: 'musicPlayer', path: '/music', icon: DZMusicIcon },
+  { id: 'supporters', path: '/supporters', icon: DZSupportersIcon },
+  { id: 'socialMedia', path: '/social', icon: DZSocialIcon },
+  { id: 'challenges', path: '/challenges', icon: DZChallengesIcon },
+  { id: 'linkScenes', path: '/link-scenes', icon: DZLinkScenesIcon },
+  { id: 'diagnostics', path: '/diagnostics', icon: Activity },
 ];

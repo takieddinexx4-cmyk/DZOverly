@@ -1,0 +1,28 @@
+{
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  },
+  "description": "DZOverlay backend: Socket.IO + REST for normalized stream events and leaderboards",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/index.js",
+  "name": "dzooverlay-server",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc && node dist/index.js",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "type": "commonjs",
+  "version": "0.1.0",
+  "optionalDependencies": {
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,601 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz13-gaming-hud",
+  "designName": "DZ-13 Gaming HUD",
+  "sourceArtwork": "src/assets/dz13-gaming-hud-frame.webp (1600x640 transparent WebP, flood-fill alpha from black bg + dark headphone-arch interior erased; original generated glossy 3D cyberpunk cat-ear gaming headphones left with neon purple cat ears, ear cups with circuit disc and mic boom, empty neon-ring avatar slot, wide angular dark violet glass HUD banner right with neon purple/magenta edges and cyan circuit traces, three completely empty dark glass plates; no text/people/logos baked in)",
+  "baseArtwork": "src/assets/dz13-gaming-hud-base.webp (cat-ear + ear-cup polygons erased; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Cyberpunk purple cat-ear headphones gaming HUD: streamer identity banner with empty avatar ring and three empty glass plates (name / game / status)",
+    "materials": [
+      "glossy black headphone shell",
+      "neon purple cat-ear light tubes",
+      "dark violet HUD glass",
+      "magenta/violet neon edge lighting",
+      "cyan circuit traces and nodes",
+      "leather ear cushions"
+    ],
+    "geometry": "Frame 1600x640 (aspect 2.50) rendered at 64% width centred = approx 1.21x DZ-01 height (harmonized footprint). Headphones x1.5%-28.5%, cat ears y5%-33% (left ear centre 7.5%x19%, right ear 23.5%x19%), left ear cup x2%-14.5% y50%-86%, right ear cup circuit disc centre 23.8%x72.7%. Avatar slot: neon oval ring x26%-43%, y21%-77%, centre 34.4%x49%; dynamic circular avatar rendered at 15.6% of frame width inside the ring. Banner x26%-98.3%, y10%-88%. Empty plates: name plate x45%-92.2% y23.5%-43% (centre y33.3%), game plate x45%-68.4% y48.5%-76.5% (centre 56.7%x62.5%), status plate x69.7%-92.2% y48.5%-76.5% (centre 81%x62.5%). Text zones inset 2% from plate edges.",
+    "lighting": "Neon energy is born at the right ear-cup circuit disc, travels the measured banner outline (top edge -> right chamfer -> bottom circuit rail -> around the avatar ring) and returns; cat ears glow in sequence on the same beat the ear cups pulse, like music through the headphones.",
+    "colors": {
+      "primary": "#A855F7",
+      "secondary": "#2E1065",
+      "accent": "#F0ABFC",
+      "magenta": "#E879F9",
+      "cyan": "#22D3EE",
+      "deep": "#150826"
+    },
+    "avatarSlot": {
+      "centerPct": [
+        34.4,
+        49
+      ],
+      "renderDiameterPctWidth": 15.6,
+      "note": "streamer's own configured identity only: initial letter of configured streamer name/handle (no viewer/event avatar ever substituted, no random generated avatar); empty ring with gamepad glyph when nothing configured in live mode"
+    },
+    "textZone": {
+      "namePlateXPct": [
+        47,
+        90.2
+      ],
+      "namePlateYPct": [
+        25.5,
+        41
+      ],
+      "gamePlateXPct": [
+        47,
+        66.4
+      ],
+      "statusPlateXPct": [
+        71.7,
+        90.2
+      ],
+      "lowerPlateYPct": [
+        50.5,
+        74.5
+      ],
+      "note": "name = settings.title (configured streamer name, fallback @username handle), game = settings.gameTitle, status = settings.streamStatus; all type proportional to frame width, long Arabic/Latin values shrink to fit their plate"
+    },
+    "decorativeElements": [
+      "neon cat ears",
+      "ear-cup circuit disc",
+      "cyan circuit traces/nodes",
+      "corner brackets",
+      "mic boom",
+      "avatar neon ring"
+    ],
+    "stationaryElements": [
+      "HUD glass banner and three empty plates",
+      "headband",
+      "avatar ring (dynamic identity above)",
+      "mic boom"
+    ],
+    "movementOpportunities": [
+      "ear cups pulse to one beat like bass through headphones",
+      "cat ears glow in sequence on the same rhythm",
+      "neon circuit energy travels the measured banner outline and avatar ring",
+      "circuit nodes glint as energy passes"
+    ]
+  },
+  "animationPersonality": "One harmonized 2.4s gaming beat: left cat ear glows, right cat ear answers, then both ear cups pulse together like bass, while neon circuit energy travels the measured banner outline and around the avatar ring (one circuit per two beats) and circuit nodes glint in sequence. Real events hit harder on the same beat: gift = bass drop scaled by real gift value, follow/subscribe = ear sequence + energy circuit, like = soft cup pulse. No competing decorative motions; every element shares the 2.4s rhythm.",
+  "movableElements": [
+    {
+      "id": "leftCatEar",
+      "label": "Left neon cat ear",
+      "polygonPct": [
+        [
+          3.5,
+          28
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12.5,
+          20
+        ],
+        [
+          9,
+          27
+        ],
+        [
+          5.5,
+          30
+        ]
+      ],
+      "transformOriginPct": [
+        7.5,
+        24
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.02,
+        "durationSec": 2.4,
+        "delaySec": 0,
+        "brightnessPeak": 1.32
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.3,
+        "scale": 1.05,
+        "durationSec": 0.9,
+        "delaySec": 0,
+        "brightnessPeak": 1.5
+      }
+    },
+    {
+      "id": "rightCatEar",
+      "label": "Right neon cat ear",
+      "polygonPct": [
+        [
+          18,
+          20
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          26,
+          5.5
+        ],
+        [
+          28.5,
+          12
+        ],
+        [
+          27.5,
+          27
+        ],
+        [
+          24,
+          33
+        ],
+        [
+          20,
+          28
+        ]
+      ],
+      "transformOriginPct": [
+        23.5,
+        26
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.02,
+        "durationSec": 2.4,
+        "delaySec": 0.6,
+        "brightnessPeak": 1.32
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.3,
+        "scale": 1.05,
+        "durationSec": 0.9,
+        "delaySec": 0.15,
+        "brightnessPeak": 1.5
+      }
+    },
+    {
+      "id": "leftEarCup",
+      "label": "Left ear cup",
+      "polygonPct": [
+        [
+          2,
+          58
+        ],
+        [
+          6,
+          50
+        ],
+        [
+          11,
+          50
+        ],
+        [
+          14.5,
+          60
+        ],
+        [
+          13.5,
+          80
+        ],
+        [
+          8,
+          86
+        ],
+        [
+          3,
+          80
+        ]
+      ],
+      "transformOriginPct": [
+        8,
+        68
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.035,
+        "durationSec": 2.4,
+        "delaySec": 1.2,
+        "brightnessPeak": 1.18
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.07,
+        "durationSec": 0.9,
+        "delaySec": 0.3,
+        "brightnessPeak": 1.4
+      }
+    },
+    {
+      "id": "rightEarCup",
+      "label": "Right ear cup circuit disc",
+      "polygonPct": [
+        [
+          20,
+          62
+        ],
+        [
+          24.5,
+          60
+        ],
+        [
+          27.5,
+          66
+        ],
+        [
+          27,
+          78
+        ],
+        [
+          24,
+          86
+        ],
+        [
+          20.5,
+          84
+        ],
+        [
+          19,
+          74
+        ]
+      ],
+      "transformOriginPct": [
+        23.8,
+        72.7
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.045,
+        "durationSec": 2.4,
+        "delaySec": 1.2,
+        "brightnessPeak": 1.25
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.09,
+        "durationSec": 0.9,
+        "delaySec": 0.3,
+        "brightnessPeak": 1.48
+      }
+    }
+  ],
+  "idleAnimation": [
+    {
+      "note": "cat ears glow in sequence (left -> right) then both ear cups pulse together, one 2.4s gaming beat",
+      "element": "catEars+earCups",
+      "movement": "glow sequence + bass pulse",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 2400,
+      "easing": "easeInOut",
+      "glowIntensity": 88,
+      "particleBehavior": "purple sparkles when particles on",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    {
+      "note": "neon circuit energy travels measured banner outline + avatar ring, one circuit per two beats",
+      "element": "framePath",
+      "movement": "light dash along banner outline",
+      "direction": "clockwise",
+      "speed": "slow",
+      "durationMs": 4800,
+      "easing": "linear",
+      "glowIntensity": 88,
+      "particleBehavior": "none",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    {
+      "note": "circuit nodes glint in sequence as energy passes, same 2.4s beat",
+      "element": "circuitNodes",
+      "movement": "glint cascade",
+      "direction": "clockwise",
+      "speed": "medium",
+      "durationMs": 2400,
+      "easing": "easeInOut",
+      "glowIntensity": 80,
+      "particleBehavior": "few sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  ],
+  "reactions": {
+    "follow": {
+      "note": "real new follow: cat-ear glow sequence + energy circuit, identity plates unchanged",
+      "element": "catEars+framePath",
+      "movement": "glow sequence + circuit",
+      "direction": "clockwise",
+      "speed": "medium",
+      "durationMs": 1100,
+      "easing": "easeInOut",
+      "glowIntensity": 96,
+      "particleBehavior": "sparkle burst",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "like": {
+      "note": "soft ear-cup pulse only",
+      "element": "earCups",
+      "movement": "pulse",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 900,
+      "easing": "easeInOut",
+      "glowIntensity": 65,
+      "particleBehavior": "few sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "subscription": {
+      "note": "premium: full ear sequence + bass pulse + energy circuit",
+      "element": "catEars+earCups+framePath",
+      "movement": "sequence+pulse+circuit",
+      "direction": "clockwise",
+      "speed": "medium",
+      "durationMs": 1300,
+      "easing": "easeInOut",
+      "glowIntensity": 99,
+      "particleBehavior": "sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "gift": {
+      "note": "bass drop: ear cups pulse harder scaled by real gift value only; plates unchanged",
+      "element": "earCups+catEars",
+      "movement": "bass pulse",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 1100,
+      "easing": "easeInOut",
+      "glowIntensity": 90,
+      "particleBehavior": "sparkles scaled by level",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  },
+  "giftLevels": {
+    "applies": true,
+    "note": "bass-pulse amplitude only, from real giftCoins; never changes configured name/game/status",
+    "levels": [
+      {
+        "level": 1,
+        "name": "small",
+        "minCoins": 0,
+        "amplitude": 0.7,
+        "durationMultiplier": 1,
+        "coinParticles": 4,
+        "waves": 1
+      },
+      {
+        "level": 2,
+        "name": "medium",
+        "minCoins": 10,
+        "amplitude": 0.85,
+        "durationMultiplier": 1.1,
+        "coinParticles": 6,
+        "waves": 1
+      },
+      {
+        "level": 3,
+        "name": "large",
+        "minCoins": 100,
+        "amplitude": 1,
+        "durationMultiplier": 1.25,
+        "coinParticles": 8,
+        "waves": 1
+      },
+      {
+        "level": 4,
+        "name": "premium",
+        "minCoins": 1000,
+        "amplitude": 1.15,
+        "durationMultiplier": 1.5,
+        "coinParticles": 12,
+        "waves": 2
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minCoins": 10000,
+        "amplitude": 1.3,
+        "durationMultiplier": 1.8,
+        "coinParticles": 16,
+        "waves": 2
+      }
+    ]
+  },
+  "leaderboardTransitions": {
+    "plan": "No leaderboard; configured streamer identity is held, real events only pulse the headphones/banner without flicker or remount.",
+    "enterRanking": {
+      "note": "identity held; event pulse in place",
+      "element": "earCups",
+      "movement": "pulse",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 1100,
+      "easing": "easeInOut",
+      "glowIntensity": 90,
+      "particleBehavior": "sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "champion": {
+      "note": "beat + circuit keep HUD alive",
+      "element": "catEars+framePath",
+      "movement": "glow sequence + circuit",
+      "direction": "clockwise",
+      "speed": "medium",
+      "durationMs": 2400,
+      "easing": "easeInOut",
+      "glowIntensity": 88,
+      "particleBehavior": "few sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  },
+  "premium": {
+    "note": "subscription ear sequence + circuit",
+    "element": "catEars+framePath",
+    "movement": "sequence+circuit",
+    "direction": "clockwise",
+    "speed": "medium",
+    "durationMs": 1300,
+    "easing": "easeInOut",
+    "glowIntensity": 99,
+    "particleBehavior": "sparkles",
+    "startState": "idle",
+    "endState": "idle"
+  },
+  "legendary": {
+    "note": "legendary gift bass drop burst",
+    "element": "earCups+catEars",
+    "movement": "burst",
+    "direction": "outward",
+    "speed": "medium",
+    "durationMs": 1600,
+    "easing": "easeInOut",
+    "glowIntensity": 100,
+    "particleBehavior": "sparkle confetti",
+    "startState": "idle",
+    "endState": "idle"
+  },
+  "priority": [
+    "legendaryGift",
+    "premiumGift",
+    "subscription",
+    "gift",
+    "follow",
+    "like",
+    "idle"
+  ],
+  "requiredSeparatedAssets": [
+    "left/right neon cat ears (masked duplicate layers)",
+    "left/right ear cups (masked duplicate layers)",
+    "dynamic name/game/status/avatar-initial layers (never baked in)"
+  ],
+  "implementation": "Masked duplicate artwork layers clipped to measured cat-ear/ear-cup polygons; configured streamer name (settings.title, fallback @username), game (settings.gameTitle) and status (settings.streamStatus) travel as name=/game=/status=/handle= in the OBS URL (?user= is the streamer's own TikTok handle fallback); avatar ring shows the configured streamer's initial only, never a viewer/event avatar; live mode with nothing configured shows empty plates/ring and invents nothing; non-live preview unconfigured shows labelled SIMULATED Arabic identity; real events only pulse/glow (gift amplitude from real giftCoins); transform/opacity/filter only.",
+  "performance": "GPU transform/opacity/filter; no timers; paused/reduced-motion/idle=none = still with identity visible; target 60fps.",
+  "gems": [
+    {
+      "id": "leftEar",
+      "xPct": 7.5,
+      "yPct": 19,
+      "sizeEm": 1.3,
+      "delaySec": 0
+    },
+    {
+      "id": "rightEar",
+      "xPct": 23.5,
+      "yPct": 19,
+      "sizeEm": 1.3,
+      "delaySec": 0.6
+    },
+    {
+      "id": "earCupDisc",
+      "xPct": 23.8,
+      "yPct": 72.7,
+      "sizeEm": 1.5,
+      "delaySec": 1.2
+    },
+    {
+      "id": "avatarNode",
+      "xPct": 32,
+      "yPct": 80,
+      "sizeEm": 1.0,
+      "delaySec": 1.5
+    },
+    {
+      "id": "topRightCircuit",
+      "xPct": 93,
+      "yPct": 19,
+      "sizeEm": 1.1,
+      "delaySec": 1.8
+    },
+    {
+      "id": "bottomRail",
+      "xPct": 52,
+      "yPct": 85,
+      "sizeEm": 1.0,
+      "delaySec": 2.1
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 40",
+    "d": "M45,6.8 H88 L96.8,11.5 V29 L91,35.2 H45 C36,35.2 27.5,28.8 27.5,19.6 C27.5,10.8 36,6.8 45,6.8 Z",
+    "description": "Energy travels the measured banner outline: top edge, right chamfer, bottom circuit rail, then around the avatar oval ring back to the top edge.",
+    "idleDurationSec": 4.8,
+    "eventDurationSec": 1.2,
+    "strokeWidthEm": 0.32
+  },
+  "gamingRhythm": {
+    "durationSec": 2.4,
+    "note": "one harmonized 2.4s beat: left ear glow (0s) -> right ear glow (0.6s) -> ear cups pulse together (1.2s) -> circuit nodes; energy circuit = two beats (4.8s)"
+  },
+  "hud": {
+    "avatarCenterPct": [
+      34.4,
+      49
+    ],
+    "avatarDiameterPctWidth": 15.6,
+    "namePlateXPct": [
+      47,
+      90.2
+    ],
+    "nameCenterYPct": 33.3,
+    "gamePlateXPct": [
+      47,
+      66.4
+    ],
+    "statusPlateXPct": [
+      71.7,
+      90.2
+    ],
+    "lowerCenterYPct": 62.5,
+    "note": "measured geometry consumed by GamingHud.tsx; name/game/status are dynamic configured layers"
+  }
+}

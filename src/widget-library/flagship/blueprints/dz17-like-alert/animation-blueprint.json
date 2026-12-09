@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz17-like-alert",
+  "designName": "DZ-17 Like Alert",
+  "sourceArtwork": "src/assets/dz17-like-alert-frame.webp (1600x600 transparent WebP, flood-fill alpha from black bg + avatar interior erased; original generated glossy 3D like-alert frame: empty dark glass banner with glowing red neon heart-dip top edge, lush red/pink roses left/bottom/right wreath, floating neon hearts, empty circular avatar ring with neon pink-red rim right; no text/people/logos baked in)",
+  "baseArtwork": "src/assets/dz17-like-alert-base.webp (rose/neon polygons erased; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Like alert / تنبيه الإعجاب — a like sender is celebrated inside a red-rose neon-heart frame",
+    "materials": [
+      "glossy red/pink rose petals with dewdrops",
+      "glowing red neon tube",
+      "dark tinted glass banner",
+      "green leaves",
+      "floating neon hearts"
+    ],
+    "geometry": "Measured on 1600x600 frame (pixel scans): artwork bbox x1.2-98.1% y2.3-99%; empty dark glass banner neon top y21-22%, bottom y77-78%, glass x~26-68%, text zone x29-63% centre y49.5%; neon heart dip x17-38% y14-26%; empty avatar ring centre (79.1,48.8), inner diameter ~22.5% of frame width (x1085-1448, y112-470 px), display 21.8%; left roses x2-27% y16-92%; bottom roses x23-42% y62-98%; right wreath roses top x82-98% y3-46%, bottom x76-97% y68-98%.",
+    "lighting": "Red neon glow along heart-dip top edge, bottom edge and avatar ring; roses glow left -> bottom -> right wreath; hearts sparkle as they rise.",
+    "colors": {
+      "primary": "#F43F5E",
+      "deep": "#4C0519",
+      "accent": "#FECDD3",
+      "red": "#E11D48"
+    },
+    "avatarSlot": {
+      "centerPct": [
+        79.1,
+        48.8
+      ],
+      "innerDiameterPctWidth": 22.5,
+      "displayDiameterPctWidth": 21.8
+    },
+    "textZone": {
+      "xPct": [
+        29,
+        63
+      ],
+      "centerYPct": 49.5,
+      "glassYPct": [
+        22,
+        77
+      ]
+    },
+    "decorativeElements": [
+      "red/pink roses",
+      "neon heart-dip edge",
+      "floating neon hearts",
+      "dewdrops",
+      "pink sparkles"
+    ],
+    "stationaryElements": [
+      "dark glass banner plate",
+      "neon edge base",
+      "avatar ring inner rim"
+    ],
+    "movementOpportunities": [
+      "heartbeat pulse of neon heart edge + avatar ring",
+      "roses glow in sequence left->bottom->right wreath",
+      "hearts rise from rose clusters",
+      "neon energy travels top edge into avatar ring",
+      "heart sparkles activate rose->neon->avatar"
+    ]
+  },
+  "animationPersonality": "One harmonized 2.4s heartbeat rhythm: neon heart edge + avatar ring double-thump pulse on the beat, roses glow in sequence left (0s) -> bottom (+0.6s) -> top-right wreath (+1.2s) -> bottom-right wreath (+1.8s), small hearts rise from the roses on the same beat, and neon energy travels the measured top neon edge into the avatar ring, around it, and back along the bottom neon edge (full circuit = two beats, 4.8s). Like event = heartbeat wave ending at the avatar; accumulated/coalesced like count raises intensity progressively (likeLevels), never inventing a count.",
+  "movableElements": [
+    {
+      "id": "leftRoses",
+      "label": "Left red/pink rose cluster",
+      "polygonPct": [
+        [
+          2,
+          30
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          27,
+          55
+        ],
+        [
+          22,
+          85
+        ],
+        [
+          12,
+          92
+        ],
+        [
+          3,
+          80
+        ]
+      ],
+      "transformOriginPct": [
+        15,
+        55
+      ],
+      "idle": {
+        "rotateDeg": 0.6,
+        "xPct": 0,
+        "yPct": -0.2,
+        "scale": 1.015,
+        "durationSec": 2.4,
+        "delaySec": 0,
+        "brightnessPeak": 1.32
+      },
+      "event": {
+        "rotateDeg": 1.2,
+        "xPct": 0,
+        "yPct": -0.4,
+        "scale": 1.03,
+        "durationSec": 1.2,
+        "delaySec": 0.0,
+        "brightnessPeak": 1.58
+      }
+    },
+    {
+      "id": "bottomRoses",
+      "label": "Bottom pink/red roses",
+      "polygonPct": [
+        [
+          23,
+          72
+        ],
+        [
+          28,
+          62
+        ],
+        [
+          37,
+          64
+        ],
+        [
+          42,
+          76
+        ],
+        [
+          40,
+          94
+        ],
+        [
+          30,
+          98
+        ],
+        [
+          23,
+          90
+        ]
+      ],
+      "transformOriginPct": [
+        32,
+        82
+      ],
+      "idle": {
+        "rotateDeg": 0.6,
+        "xPct": 0,
+        "yPct": -0.2,
+        "scale": 1.015,
+        "durationSec": 2.4,
+        "delaySec": 0.6,
+        "brightnessPeak": 1.32
+      },
+      "event": {
+        "rotateDeg": 1.2,
+        "xPct": 0,
+        "yPct": -0.4,
+        "scale": 1.03,
+        "durationSec": 1.2,
+        "delaySec": 0.3,
+        "brightnessPeak": 1.58
+      }
+    },
+    {
+      "id": "neonHeartDip",
+      "label": "Neon heart-dip top edge",
+      "polygonPct": [
+        [
+          17,
+          20
+        ],
+        [
+          22,
+          14
+        ],
+        [
+          28,
+          15
+        ],
+        [
+          33,
+          20
+        ],
+        [
+          38,
+          19
+        ],
+        [
+          38,
+          25
+        ],
+        [
+          24,
+          26
+        ],
+        [
+          17,
+          25
+        ]
+      ],
+      "transformOriginPct": [
+        27,
+        20
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.15,
+        "scale": 1.008,
+        "durationSec": 2.4,
+        "delaySec": 0.3,
+        "brightnessPeak": 1.45
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.3,
+        "scale": 1.02,
+        "durationSec": 1.2,
+        "delaySec": 0.15,
+        "brightnessPeak": 1.8
+      }
+    },
+    {
+      "id": "topRightRoses",
+      "label": "Top-right rose wreath at avatar ring",
+      "polygonPct": [
+        [
+          82,
+          16
+        ],
+        [
+          88,
+          4
+        ],
+        [
+          96,
+          6
+        ],
+        [
+          98,
+          24
+        ],
+        [
+          95,
+          44
+        ],
+        [
+          89,
+          40
+        ],
+        [
+          84,
+          28
+        ]
+      ],
+      "transformOriginPct": [
+        90,
+        22
+      ],
+      "idle": {
+        "rotateDeg": -0.6,
+        "xPct": 0,
+        "yPct": -0.2,
+        "scale": 1.015,
+        "durationSec": 2.4,
+        "delaySec": 1.2,
+        "brightnessPeak": 1.32
+      },
+      "event": {
+        "rotateDeg": -1.2,
+        "xPct": 0,
+        "yPct": -0.4,
+        "scale": 1.03,
+        "durationSec": 1.2,
+        "delaySec": 0.6,
+        "brightnessPeak": 1.58
+      }
+    },
+    {
+      "id": "bottomRightRoses",
+      "label": "Bottom-right rose wreath at avatar ring",
+      "polygonPct": [
+        [
+          76,
+          78
+        ],
+        [
+          83,
+          68
+        ],
+        [
+          93,
+          70
+        ],
+        [
+          97,
+          84
+        ],
+        [
+          93,
+          97
+        ],
+        [
+          82,
+          97
+        ],
+        [
+          76,
+          90
+        ]
+      ],
+      "transformOriginPct": [
+        86,
+        84
+      ],
+      "idle": {
+        "rotateDeg": -0.5,
+        "xPct": 0,
+        "yPct": -0.2,
+        "scale": 1.015,
+        "durationSec": 2.4,
+        "delaySec": 1.8,
+        "brightnessPeak": 1.32
+      },
+      "event": {
+        "rotateDeg": -1.0,
+        "xPct": 0,
+        "yPct": -0.4,
+        "scale": 1.03,
+        "durationSec": 1.2,
+        "delaySec": 0.9,
+        "brightnessPeak": 1.58
+      }
+    }
+  ],
+  "idleAnimation": {
+    "effects": [
+      {
+        "name": "Heartbeat pulse",
+        "detail": "Neon heart edge and avatar ring double-thump (scale/glow) on the 2.4s beat."
+      },
+      {
+        "name": "Rose glow sequence",
+        "detail": "Left roses glow at 0s, bottom +0.6s, top-right wreath +1.2s, bottom-right +1.8s, same 2.4s beat."
+      },
+      {
+        "name": "Rising hearts",
+        "detail": "Small neon hearts rise from the rose clusters and fade, staggered on the 2.4s beat."
+      },
+      {
+        "name": "Neon energy to avatar",
+        "detail": "Energy travels measured top neon edge into the avatar ring, around it, back along bottom neon edge; 4.8s = two beats."
+      },
+      {
+        "name": "Breathing red glow",
+        "detail": "Outer glow breathes on the 2.4s beat; heart sparkles; avatar ring pulse."
+      }
+    ]
+  },
+  "reactions": {
+    "like": {
+      "sequence": [
+        "heartbeat thump",
+        "roses glow in sequence",
+        "hearts rise",
+        "neon energy travels into avatar ring",
+        "return to idle"
+      ],
+      "intensity": "by likeLevels (real accumulated/coalesced like count)"
+    },
+    "follow": {
+      "sequence": [
+        "small rose/neon pulse"
+      ],
+      "intensity": 0.5
+    },
+    "subscription": {
+      "sequence": [
+        "stronger heartbeat wave, double neon circuit"
+      ],
+      "intensity": 1.2
+    },
+    "gift": {
+      "sequence": [
+        "gift-level scaled rose celebration"
+      ],
+      "intensity": "by giftLevels"
+    }
+  },
+  "giftLevels": {
+    "configurable": true,
+    "valueSource": "Real giftCoins from event provider only; missing value = level 1. Never invent values.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "small",
+        "minCoins": 0,
+        "amplitude": 1,
+        "durationMultiplier": 1,
+        "coinParticles": 6,
+        "waves": 1
+      },
+      {
+        "level": 2,
+        "name": "medium",
+        "minCoins": 10,
+        "amplitude": 1.12,
+        "durationMultiplier": 1.1,
+        "coinParticles": 10,
+        "waves": 1
+      },
+      {
+        "level": 3,
+        "name": "large",
+        "minCoins": 100,
+        "amplitude": 1.25,
+        "durationMultiplier": 1.25,
+        "coinParticles": 14,
+        "waves": 1
+      },
+      {
+        "level": 4,
+        "name": "premium",
+        "minCoins": 1000,
+        "amplitude": 1.35,
+        "durationMultiplier": 1.45,
+        "coinParticles": 20,
+        "waves": 2
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minCoins": 10000,
+        "amplitude": 1.45,
+        "durationMultiplier": 1.7,
+        "coinParticles": 28,
+        "waves": 2
+      }
+    ]
+  },
+  "leaderboardTransitions": {
+    "plan": "Not a leaderboard; like energy travels roses->neon heart->avatar. Ranking widgets keep their own blueprints."
+  },
+  "premium": "Subscription: double neon circuit, full rose-glow cascade, stronger heartbeat.",
+  "legendary": "Level-5 gift or 1000+ accumulated likes: cinematic multi-stage heartbeat/glow, longest duration, double neon circulation.",
+  "priority": {
+    "order": [
+      "legendary/major gifts",
+      "premium gifts/subscriptions",
+      "standard gifts",
+      "followers",
+      "likes",
+      "idle"
+    ],
+    "queue": "Existing engine EventManager prioritizes/coalesces; widget renders current event reaction."
+  },
+  "requiredSeparatedAssets": {
+    "ideal": [
+      "four rose clusters",
+      "neon heart-dip segment",
+      "banner+neon edges+ring base"
+    ],
+    "substitute": "Flattened artwork: base alpha erased at element polygons; masked original duplicates about cluster origins (scripts/make-animation-layers.py)."
+  },
+  "implementation": "Masked duplicate artwork layers clipped to measured rose/neon polygons about cluster origins; rising heart spans; SVG neon energy path following measured top/bottom neon edges + avatar ring; real like sender avatar/name/@username + Arabic like line + real like count are dynamic layers; transform/opacity/filter only.",
+  "performance": "GPU transform/opacity/filter; no timers; paused/reduced-motion/idle=none = still with identity visible; target 60fps.",
+  "gems": [
+    {
+      "id": "leftRose",
+      "xPct": 15,
+      "yPct": 42,
+      "sizeEm": 1.3,
+      "delaySec": 0
+    },
+    {
+      "id": "neonHeart",
+      "xPct": 27,
+      "yPct": 19,
+      "sizeEm": 1.2,
+      "delaySec": 0.3
+    },
+    {
+      "id": "bottomRose",
+      "xPct": 32,
+      "yPct": 80,
+      "sizeEm": 1.2,
+      "delaySec": 0.6
+    },
+    {
+      "id": "topRightRose",
+      "xPct": 90,
+      "yPct": 20,
+      "sizeEm": 1.2,
+      "delaySec": 1.2
+    },
+    {
+      "id": "avatarRing",
+      "xPct": 79.1,
+      "yPct": 24,
+      "sizeEm": 1.3,
+      "delaySec": 1.5
+    },
+    {
+      "id": "bottomRightRose",
+      "xPct": 86,
+      "yPct": 84,
+      "sizeEm": 1.2,
+      "delaySec": 1.8
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 37.5",
+    "d": "M24,8.2 Q27.5,5.6 31,7.6 Q34,9.2 38,8.1 L72,8.1 A11.2,11.2 0 1 1 90.3,18.3 A11.2,11.2 0 1 1 67.9,18.3 Q67.9,29.1 58,29.1 L26,29.1",
+    "description": "Neon energy travels the measured heart-dip top neon edge (y~8.1) into the avatar ring (centre 79.1,18.3 r11.2), around the full ring, and back along the bottom neon edge (y29.1).",
+    "idleDurationSec": 4.8,
+    "eventDurationSec": 1.6,
+    "strokeWidthEm": 0.32
+  },
+  "likeRhythm": {
+    "durationSec": 2.4,
+    "note": "one harmonized 2.4s heartbeat rhythm: left roses glow (0s) -> neon heart thump (0.3s) -> bottom roses (0.6s) -> top-right wreath (1.2s) -> avatar ring pulse (1.5s) -> bottom-right wreath (1.8s); hearts rise on the beat; neon circuit = two beats (4.8s)"
+  },
+  "likeLevels": {
+    "valueSource": "Real like amount from the (coalesced) like event only; missing count = level 1 and no count badge shown. Never invent counts.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "single",
+        "minLikes": 0,
+        "amplitude": 0.85,
+        "waves": 1,
+        "hearts": 4
+      },
+      {
+        "level": 2,
+        "name": "warm",
+        "minLikes": 10,
+        "amplitude": 1.0,
+        "waves": 1,
+        "hearts": 6
+      },
+      {
+        "level": 3,
+        "name": "hot",
+        "minLikes": 50,
+        "amplitude": 1.15,
+        "waves": 1,
+        "hearts": 8
+      },
+      {
+        "level": 4,
+        "name": "blazing",
+        "minLikes": 200,
+        "amplitude": 1.3,
+        "waves": 2,
+        "hearts": 10
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minLikes": 1000,
+        "amplitude": 1.45,
+        "waves": 2,
+        "hearts": 12
+      }
+    ]
+  },
+  "sender": {
+    "avatarCenterPct": [
+      79.1,
+      48.8
+    ],
+    "avatarDiameterPctWidth": 21.8,
+    "textZoneXPct": [
+      29,
+      63
+    ],
+    "textCenterYPct": 49.5,
+    "note": "measured geometry consumed by LikeAlert.tsx; like sender avatar/name/@username/count are dynamic real layers"
+  }
+}

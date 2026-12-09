@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz08-heart-me",
+  "designName": "DZ-08 Heart Me Goal",
+  "sourceArtwork": "src/assets/dz08-heart-me-frame.webp (1600x513 flattened transparent WebP, flood-fill alpha from black bg, heart interior alpha-erased so the dynamic fill shows through the crystal outline; original generated pink crystal heart + roses + empty banner + 3 empty contributor rings/plates; no text/people/logos)",
+  "baseArtwork": "src/assets/dz08-heart-me-base.webp (movable polygons erased; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Pink Love Heart Me goal: faceted rose-pink crystal heart vessel with roses that fills with real likes/subscriptions, beside an empty glass banner and three crystal contributor rings",
+    "materials": [
+      "faceted pink crystal",
+      "rose-gold filigree",
+      "pink roses and leaves",
+      "dark plum glass",
+      "pink neon rim light"
+    ],
+    "geometry": "Heart interior (alpha-erased vessel) x6.1%-30.5%, y18%-75.9%, centre 18.3%x47%; percent merged inside heart centre. Empty banner glass x45.7%-90.9%, y16%-36.5%, optical centre 68.3%x26.3%. Three contributor rings centres x49.3%/67.8%/86.4%, y67.8%, inner diameter 10.2% of width; name plates same x centres, y91.3%, width ~11%. Frame 1600x513 rendered at 74% width centred = approx 1.12x DZ-01 height (harmonized footprint).",
+    "lighting": "Rose-pink neon flows from the heart vessel rightward across the banner rim to the contributor rings; fill glows from inside the heart.",
+    "colors": {
+      "primary": "#EC4899",
+      "deep": "#500724",
+      "accent": "#FBCFE8",
+      "roseGold": "#F9A8D4"
+    },
+    "avatarSlot": {
+      "note": "3 contributor slots, real leaderboard (likeCount) avatars only, initials fallback, empty = waiting",
+      "centersPct": [
+        [
+          49.3,
+          67.8
+        ],
+        [
+          67.8,
+          67.8
+        ],
+        [
+          86.4,
+          67.8
+        ]
+      ],
+      "diameterPctWidth": 10.2,
+      "plateCentersYPct": 91.3
+    },
+    "textZone": {
+      "bannerXPct": [
+        45.7,
+        90.9
+      ],
+      "bannerCenterPct": [
+        68.3,
+        26.3
+      ],
+      "heartCenterPct": [
+        18.3,
+        47
+      ],
+      "heartInteriorXPct": [
+        6.1,
+        30.5
+      ],
+      "heartInteriorYPct": [
+        18,
+        75.9
+      ]
+    },
+    "decorativeElements": [
+      "crystal heart outline",
+      "pink roses top-right and bottom-left of heart",
+      "banner heart gem ornament",
+      "rose gems on banner corners",
+      "crystal contributor rings"
+    ],
+    "stationaryElements": [
+      "banner glass",
+      "contributor rings and name plates (avatars/names dynamic above)",
+      "heart fill vessel shape (fill level dynamic behind outline)"
+    ],
+    "movementOpportunities": [
+      "heartbeat pulse of the whole crystal heart synced with fill surface wave and inner glow",
+      "fill level rises with real like/subscription progress vs target",
+      "energy path heart -> banner -> contributor rings",
+      "gem cascade on the heartbeat",
+      "contributor entrant rise and champion celebration",
+      "goal-complete heart burst"
+    ]
+  },
+  "animationPersonality": "One heartbeat rhythm 1.6s: crystal heart outline pulses about its centre (lub), fill surface sloshes and inner glow breathes in sync, gems cascade heart->banner->rings on the same beat; no competing motions. Fill level itself is data, not decoration: it only moves when real like/subscription progress changes.",
+  "heartbeat": {
+    "durationSec": 1.6,
+    "fillWaveSec": 3.2,
+    "note": "heart element idle, fill wave, inner glow and gem delays all derive from this beat"
+  },
+  "heartFill": {
+    "zonePct": {
+      "left": 4.8,
+      "top": 14.5,
+      "width": 27.2,
+      "height": 65
+    },
+    "note": "dynamic SVG heart-clipped fill behind the alpha-erased heart interior; crystal outline artwork masks the edges; level = real progress/target clamped 0-100 for fill, count/percent show real value"
+  },
+  "movableElements": [
+    {
+      "id": "heartCluster",
+      "label": "Pink crystal heart outline with roses",
+      "polygonPct": [
+        [
+          1,
+          38
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          24,
+          7
+        ],
+        [
+          30,
+          4
+        ],
+        [
+          36,
+          10
+        ],
+        [
+          37,
+          22
+        ],
+        [
+          34,
+          42
+        ],
+        [
+          30,
+          62
+        ],
+        [
+          24,
+          80
+        ],
+        [
+          18.3,
+          92
+        ],
+        [
+          12,
+          82
+        ],
+        [
+          5,
+          66
+        ],
+        [
+          1.5,
+          52
+        ]
+      ],
+      "transformOriginPct": [
+        18.3,
+        47
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.018,
+        "durationSec": 1.6,
+        "delaySec": 0,
+        "brightnessPeak": 1.18
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.6,
+        "scale": 1.045,
+        "durationSec": 0.9,
+        "delaySec": 0,
+        "brightnessPeak": 1.45
+      }
+    },
+    {
+      "id": "bannerHeartGem",
+      "label": "Banner top heart gem ornament",
+      "polygonPct": [
+        [
+          63.5,
+          10
+        ],
+        [
+          66,
+          3
+        ],
+        [
+          68.3,
+          1
+        ],
+        [
+          70.6,
+          3
+        ],
+        [
+          73,
+          10
+        ],
+        [
+          70,
+          13
+        ],
+        [
+          66.6,
+          13
+        ]
+      ],
+      "transformOriginPct": [
+        68.3,
+        8
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.8,
+        "scale": 1.03,
+        "durationSec": 1.6,
+        "delaySec": 0.4,
+        "brightnessPeak": 1.25
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -1.4,
+        "scale": 1.07,
+        "durationSec": 0.9,
+        "delaySec": 0.12,
+        "brightnessPeak": 1.5
+      }
+    }
+  ],
+  "idleAnimation": [
+    {
+      "note": "heartbeat pulse of crystal heart phase 0 of 1.6s beat",
+      "element": "heartCluster",
+      "movement": "scale pulse about heart centre + brightness",
+      "direction": "outward",
+      "speed": "heartbeat",
+      "durationMs": 1600,
+      "easing": "easeInOut",
+      "glowIntensity": 85,
+      "particleBehavior": "tiny hearts rise inside vessel when particles on",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    {
+      "note": "fill surface wave sloshes over 2 beats, inner glow breathes on beat",
+      "element": "heartFill",
+      "movement": "wave translate + glow opacity",
+      "direction": "side-to-side",
+      "speed": "slow",
+      "durationMs": 3200,
+      "easing": "easeInOut",
+      "glowIntensity": 80,
+      "particleBehavior": "none",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    {
+      "note": "energy travels heart->banner->rings, gems cascade on beat",
+      "element": "framePath+gems",
+      "movement": "light dash along measured geometry",
+      "direction": "left-to-right",
+      "speed": "heartbeat",
+      "durationMs": 1600,
+      "easing": "linear",
+      "glowIntensity": 85,
+      "particleBehavior": "gem sparkles in sequence",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  ],
+  "reactions": {
+    "follow": {
+      "note": "soft gem shimmer; fill unchanged (follows do not fill the heart)",
+      "element": "gems",
+      "movement": "shimmer",
+      "direction": "left-to-right",
+      "speed": "medium",
+      "durationMs": 900,
+      "easing": "easeOut",
+      "glowIntensity": 60,
+      "particleBehavior": "few sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "like": {
+      "note": "accumulated real likes add to session progress; fill/count/percent animate to new real value, heartbeat strengthens briefly, contributor likeCount ranking updates",
+      "element": "heartFill+heartCluster",
+      "movement": "fill rise + heartbeat pulse",
+      "direction": "up",
+      "speed": "medium",
+      "durationMs": 900,
+      "easing": "easeOut",
+      "glowIntensity": 100,
+      "particleBehavior": "small hearts rise from vessel",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "subscription": {
+      "note": "premium Heart Me subscription: +1 heart progress, double energy wave, stronger heartbeat, heart burst",
+      "element": "heartCluster",
+      "movement": "pulse + double wave",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 1400,
+      "easing": "easeOut",
+      "glowIntensity": 100,
+      "particleBehavior": "heart burst",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "gift": {
+      "note": "gifts do not fill the Heart Me goal; rose gem shimmer only, progress unchanged, gift levels scale shimmer from real value only",
+      "element": "gems",
+      "movement": "shimmer",
+      "direction": "left-to-right",
+      "speed": "medium",
+      "durationMs": 1000,
+      "easing": "easeOut",
+      "glowIntensity": 70,
+      "particleBehavior": "sparkles scaled by level",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  },
+  "giftLevels": {
+    "applies": true,
+    "note": "shimmer amplitude only; gifts never add Heart Me progress",
+    "levels": [
+      {
+        "level": 1,
+        "name": "small",
+        "minCoins": 0,
+        "amplitude": 0.7,
+        "durationMultiplier": 1,
+        "coinParticles": 4,
+        "waves": 1
+      },
+      {
+        "level": 2,
+        "name": "medium",
+        "minCoins": 10,
+        "amplitude": 0.85,
+        "durationMultiplier": 1.1,
+        "coinParticles": 6,
+        "waves": 1
+      },
+      {
+        "level": 3,
+        "name": "large",
+        "minCoins": 100,
+        "amplitude": 1,
+        "durationMultiplier": 1.25,
+        "coinParticles": 8,
+        "waves": 1
+      },
+      {
+        "level": 4,
+        "name": "premium",
+        "minCoins": 1000,
+        "amplitude": 1.15,
+        "durationMultiplier": 1.5,
+        "coinParticles": 12,
+        "waves": 2
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minCoins": 10000,
+        "amplitude": 1.3,
+        "durationMultiplier": 1.8,
+        "coinParticles": 16,
+        "waves": 2
+      }
+    ]
+  },
+  "leaderboardTransitions": {
+    "plan": "Top-3 contributors by real likeCount: entrant avatar rises into its ring, rank changes cross-fade/slide, new #1 fires a small heart burst at the first ring; empty slots show waiting state, never invented people.",
+    "enterRanking": {
+      "note": "contributor entrant rise into ring",
+      "element": "contributorSlots",
+      "movement": "rise + fade",
+      "direction": "up",
+      "speed": "medium",
+      "durationMs": 550,
+      "easing": "easeOut",
+      "glowIntensity": 80,
+      "particleBehavior": "sparkle",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "champion": {
+      "note": "new #1 contributor heart burst",
+      "element": "contributorSlots",
+      "movement": "burst",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 1200,
+      "easing": "easeOut",
+      "glowIntensity": 100,
+      "particleBehavior": "hearts",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  },
+  "premium": {
+    "note": "subscription double wave + heartbeat",
+    "element": "heartCluster",
+    "movement": "pulse",
+    "direction": "outward",
+    "speed": "medium",
+    "durationMs": 1400,
+    "easing": "easeOut",
+    "glowIntensity": 100,
+    "particleBehavior": "hearts",
+    "startState": "idle",
+    "endState": "idle"
+  },
+  "legendary": {
+    "note": "goal reached: heart burst, percent turns gold, double wave",
+    "element": "heartCluster",
+    "movement": "burst + pulse",
+    "direction": "outward",
+    "speed": "medium",
+    "durationMs": 1600,
+    "easing": "easeOut",
+    "glowIntensity": 100,
+    "particleBehavior": "heart confetti",
+    "startState": "idle",
+    "endState": "idle"
+  },
+  "priority": [
+    "legendaryGift",
+    "premiumGift",
+    "subscription",
+    "gift",
+    "follow",
+    "like",
+    "idle"
+  ],
+  "requiredSeparatedAssets": [
+    "crystal heart cluster",
+    "banner heart gem ornament (masked duplicate layers substitute for flattened artwork)"
+  ],
+  "implementation": "Masked duplicate artwork layers clipped to measured polygons about origins; dynamic SVG heart-clipped fill behind alpha-erased heart interior (zone left4.8% top14.5% w27.2% h65%); progress = settings.value (starting hearts/likes) + real session like amount + 1 per subscription/member vs settings.target, percent computed, never invented; contributors = real leaderboard likeCount top-3; SVG energy path heart->banner->rings; transform/opacity/filter only.",
+  "performance": "GPU transform/opacity/filter; cleanup on unmount; reduced-motion/idle=none/paused = still; target 60fps.",
+  "gems": [
+    {
+      "id": "heartTopGem",
+      "xPct": 18.3,
+      "yPct": 15,
+      "sizeEm": 1.7,
+      "delaySec": 0
+    },
+    {
+      "id": "bannerHeartGem",
+      "xPct": 68.3,
+      "yPct": 6,
+      "sizeEm": 1.8,
+      "delaySec": 0.4
+    },
+    {
+      "id": "bannerLeftGem",
+      "xPct": 42.5,
+      "yPct": 27,
+      "sizeEm": 1.5,
+      "delaySec": 0.8
+    },
+    {
+      "id": "ring1Gem",
+      "xPct": 49.3,
+      "yPct": 50,
+      "sizeEm": 1.4,
+      "delaySec": 0.8
+    },
+    {
+      "id": "ring2Gem",
+      "xPct": 67.8,
+      "yPct": 50,
+      "sizeEm": 1.4,
+      "delaySec": 1.0
+    },
+    {
+      "id": "ring3Gem",
+      "xPct": 86.4,
+      "yPct": 50,
+      "sizeEm": 1.4,
+      "delaySec": 1.2
+    },
+    {
+      "id": "heartBottomGem",
+      "xPct": 18.3,
+      "yPct": 93,
+      "sizeEm": 1.4,
+      "delaySec": 0.2
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 32.06",
+    "description": "Energy born at heart top dip, travels banner top rim left-to-right, then down across contributor ring tops.",
+    "d": "M18.3,5.5 C30,3.5 40,4.5 46,5.2 L90,5.2 C94,5.2 94.5,8 92,10.5 M46,16.5 C55,15.2 78,15.2 86.4,16.5",
+    "idleDurationSec": 3.2,
+    "eventDurationSec": 1.1,
+    "strokeWidthEm": 0.3
+  }
+}

@@ -1,4 +1,5 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Menu,
   Eye,
@@ -10,11 +11,16 @@ import {
   Upload,
   LogIn,
   LogOut,
-  UserCheck,
+  Cloud,
+  RefreshCw,
 } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { Language, translations } from '../../i18n';
 import { useToast } from '../ui/ToastProvider';
+import { useGoogleAuth } from '../../hooks/useGoogleAuth';
+import { connectionManager } from '../../connection/connectionManager';
+import { isBusyState, validateUsername } from '../../connection/connectionCore';
+import { Loader2 } from 'lucide-react';
 
 interface TopBarProps {
   onOpenMobileMenu: () => void;
@@ -27,96 +33,115 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
     tiktokUsername,
     setTiktokUsername,
     connectionStatus,
-    setConnectionStatus,
+    connection,
+    bridgeUrl,
     liveStats,
     account,
-    setAccount,
+    googleAccessToken,
+    cloudSyncStatus,
     exportAllData,
     importAllData,
   } = useAppStore();
 
   const t = translations[language];
   const { showToast } = useToast();
+  const navigate = useNavigate();
+  const { signInWithGoogle, signOutGoogle, syncToCloud } = useGoogleAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [usernameInput, setUsernameInput] = useState(tiktokUsername);
+  useEffect(() => { if (tiktokUsername && !usernameInput) setUsernameInput(tiktokUsername); }, [tiktokUsername]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const handleToggleConnection = () => {
-    const clean = usernameInput.replace(/^@+/, '').trim();
-    if (connectionStatus === 'connected') {
-      setConnectionStatus('disconnected');
+  const [connectBusy, setConnectBusy] = useState(false);
+  const busyState = isBusyState(connection.state);
+  const tiktokConnected = connection.state === 'TIKTOK_CONNECTED';
+
+  // Real connect: health check → Socket.IO → connect_tiktok → wait for
+  // connection_status. "Connected" only on TIKTOK_CONNECTED.
+  const handleToggleConnection = async () => {
+    if (connectBusy || busyState) return;
+    if (tiktokConnected || connection.state !== 'DISCONNECTED') {
+      setConnectBusy(true);
+      await connectionManager.disconnect({ notifyBridge: true });
+      setConnectBusy(false);
+      showToast(language === 'ar' ? 'قُطع الاتصال' : language === 'fr' ? 'Déconnecté' : 'Disconnected', 'success');
       return;
     }
-    if (!clean) {
+    const check = validateUsername(usernameInput);
+    if (!check.ok) {
       showToast(t.common.enterUsernameFirst, 'error');
       return;
     }
-    setTiktokUsername(clean);
-    setConnectionStatus('connecting');
-    setTimeout(() => {
-      setConnectionStatus('connected');
-      showToast(`${t.common.connected}: @${clean}`, 'success');
-    }, 600);
+    setConnectBusy(true);
+    setTiktokUsername(check.username);
+    setUsernameInput(check.username);
+    await connectionManager.connect(check.username, {
+      bridgeUrl: bridgeUrl || null,
+      bridgeSource: 'settings',
+      userInitiated: true,
+    });
+    setConnectBusy(false);
+    const snap = connectionManager.getSnapshot();
+    if (snap.state === 'TIKTOK_CONNECTED') {
+      showToast(language === 'ar' ? `متصل بـ TikTok (@${snap.username})` : language === 'fr' ? `Connecté à TikTok (@${snap.username})` : `Connected to TikTok (@${snap.username})`, 'success');
+    } else if (isBusyState(snap.state)) {
+      showToast(language === 'ar' ? `جارٍ الاتصال… ${snap.state}` : language === 'fr' ? `Connexion… ${snap.state}` : `Connecting… ${snap.state}`, 'success');
+    } else {
+      showToast(`${snap.state}${snap.detail ? ` — ${snap.detail}` : ''}`, 'error');
+    }
   };
 
-  const handleGoogleAuth = () => {
+  const handleReconnect = async () => {
+    if (connectBusy) return;
+    setConnectBusy(true);
+    await connectionManager.reconnect();
+    setConnectBusy(false);
+    const snap = connectionManager.getSnapshot();
+    showToast(
+      snap.state === 'TIKTOK_CONNECTED'
+        ? language === 'ar' ? 'أُعيد الاتصال بـ TikTok' : language === 'fr' ? 'Reconnecté à TikTok' : 'Reconnected to TikTok'
+        : `${snap.state}${snap.detail ? ` — ${snap.detail}` : ''}`,
+      snap.state === 'TIKTOK_CONNECTED' || isBusyState(snap.state) ? 'success' : 'error',
+    );
+  };
+
+  const handleGoogleButton = () => {
     if (account.isGoogleAuth) {
-      setAccount({
-        isGoogleAuth: false,
-        name: 'DZ Streamer',
-        email: 'local@dzoverlay.app',
-        avatar: '',
-      });
+      signOutGoogle();
       return;
     }
+    signInWithGoogle(() => {
+      showToast(
+        language === 'ar'
+          ? 'أضف Google Client ID في صفحة الحساب لتفعيل الدخول'
+          : language === 'fr'
+            ? 'Ajoutez votre Google Client ID dans le Compte pour activer la connexion'
+            : 'Add your Google Client ID in Account to enable sign-in',
+        'error'
+      );
+      navigate('/account');
+    });
+  };
 
-    const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
-    const win = window as unknown as {
-      google?: {
-        accounts?: {
-          oauth2?: {
-            initTokenClient: (cfg: {
-              client_id: string;
-              scope: string;
-              callback: (resp: { access_token?: string }) => void;
-            }) => { requestAccessToken: () => void };
-          };
-        };
-      };
-    };
-
-    if (clientId && win.google?.accounts?.oauth2) {
-      const client = win.google.accounts.oauth2.initTokenClient({
-        client_id: clientId,
-        scope: 'profile email',
-        callback: async (resp) => {
-          if (resp.access_token) {
-            try {
-              const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-                headers: { Authorization: `Bearer ${resp.access_token}` },
-              });
-              const profile = await res.json();
-              setAccount({
-                isGoogleAuth: true,
-                name: profile.name || 'Google User',
-                email: profile.email || '',
-                avatar: profile.picture || '',
-              });
-            } catch {
-              setAccount({ isGoogleAuth: true, name: 'Google Streamer' });
-            }
-          }
-        },
-      });
-      client.requestAccessToken();
-    } else {
-      // Automatic local account mode when VITE_GOOGLE_CLIENT_ID is not configured
-      setAccount({
-        isGoogleAuth: true,
-        name: tiktokUsername ? `@${tiktokUsername}` : 'DZ Creator (Local)',
-        email: 'creator@dzoverlay.local',
-      });
-      showToast(t.common.localAccount, 'success');
+  const handleManualSync = async () => {
+    if (!googleAccessToken) {
+      signInWithGoogle(() => navigate('/account'));
+      return;
     }
+    const ok = await syncToCloud();
+    showToast(
+      ok
+        ? language === 'ar'
+          ? 'تمت مزامنة الإعدادات مع Google Drive'
+          : language === 'fr'
+            ? 'Paramètres synchronisés avec Google Drive'
+            : 'Settings synced to Google Drive'
+        : language === 'ar'
+          ? 'تعذّرت المزامنة'
+          : language === 'fr'
+            ? 'Échec de la synchronisation'
+            : 'Sync failed',
+      ok ? 'success' : 'error'
+    );
   };
 
   const handleExport = () => {
@@ -195,13 +220,13 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
                   : 'text-[#EF4444] font-medium'
               }
             >
-              {t.common[connectionStatus]}
+              {connection.state === 'TIKTOK_CONNECTED' ? t.common.connected : busyState ? t.common.connecting : connection.state}
             </span>
           </div>
         </div>
 
         {/* Center: @username + Connect/Disconnect */}
-        <div className="flex items-center gap-2 flex-1 max-w-md min-w-[210px]">
+        <div className="flex items-center gap-2 flex-1 max-w-md min-w-[200px]">
           <input
             type="text"
             dir="ltr"
@@ -214,13 +239,20 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
           <button
             type="button"
             onClick={handleToggleConnection}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 ${
+            disabled={connectBusy || busyState}
+            title={connection.detail ?? connection.state}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 disabled:opacity-60 ${
               connectionStatus === 'connected'
                 ? 'bg-[#23232A] hover:bg-red-950/60 border border-[#EF4444]/40 text-[#EF4444]'
                 : 'bg-[#E50914] hover:bg-[#FF1E2D] text-white shadow-crimson-sm'
             }`}
           >
-            {connectionStatus === 'connected' ? (
+            {connectBusy || busyState ? (
+              <>
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <span>{t.common.connecting}</span>
+              </>
+            ) : connection.state !== 'DISCONNECTED' ? (
               <>
                 <WifiOff className="w-3.5 h-3.5" />
                 <span>{t.common.disconnect}</span>
@@ -232,22 +264,32 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
               </>
             )}
           </button>
+          <button
+            type="button"
+            onClick={handleReconnect}
+            disabled={connectBusy || !usernameInput.trim()}
+            title={language === 'ar' ? 'إعادة الاتصال' : language === 'fr' ? 'Reconnecter' : 'Reconnect'}
+            aria-label={language === 'ar' ? 'إعادة الاتصال' : language === 'fr' ? 'Reconnecter' : 'Reconnect'}
+            className="p-1.5 rounded-lg bg-[#18181E] hover:bg-[#23232A] border border-[#1F1F26] text-zinc-300 hover:text-white disabled:opacity-50 shrink-0"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+          </button>
         </div>
 
-        {/* Right: Live Counters + Backup + Google Auth */}
+        {/* Right: Live Counters + Backup + Cloud Sync + Google Auth */}
         <div className="flex items-center gap-2">
           <div className="hidden xl:flex items-center gap-3 px-3 py-1.5 rounded-lg bg-[#18181E] border border-[#1F1F26] text-xs text-zinc-300">
             <span className="flex items-center gap-1" title={t.common.viewers}>
               <Eye className="w-3.5 h-3.5 text-[#E50914]" />
-              {liveStats.viewers}
+              {liveStats.viewers?.toLocaleString() ?? 'N/A'}
             </span>
             <span className="flex items-center gap-1" title={t.common.likes}>
               <Heart className="w-3.5 h-3.5 text-[#FF1E2D]" />
-              {liveStats.likes}
+              {liveStats.likes?.toLocaleString() ?? 'N/A'}
             </span>
             <span className="flex items-center gap-1" title={t.common.followers}>
               <Users className="w-3.5 h-3.5 text-[#9333EA]" />
-              {liveStats.followers}
+              {liveStats.followers?.toLocaleString() ?? 'N/A'}
             </span>
           </div>
 
@@ -276,14 +318,45 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
             className="hidden"
           />
 
+          {account.isGoogleAuth && (
+            <button
+              type="button"
+              onClick={handleManualSync}
+              title={language === 'ar' ? 'مزامنة مع Google Drive' : language === 'fr' ? 'Synchroniser avec Google Drive' : 'Sync to Google Drive'}
+              className="p-2 rounded-lg bg-[#18181E] hover:bg-[#23232A] border border-[#1F1F26] text-zinc-300 hover:text-white transition-colors"
+            >
+              {cloudSyncStatus === 'syncing' ? (
+                <RefreshCw className="w-3.5 h-3.5 text-[#F5B700] animate-spin" />
+              ) : (
+                <Cloud
+                  className={`w-3.5 h-3.5 ${
+                    cloudSyncStatus === 'synced'
+                      ? 'text-[#22C55E]'
+                      : cloudSyncStatus === 'error'
+                      ? 'text-[#EF4444]'
+                      : 'text-zinc-400'
+                  }`}
+                />
+              )}
+            </button>
+          )}
+
           <button
             type="button"
-            onClick={handleGoogleAuth}
+            onClick={handleGoogleButton}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#18181E] hover:bg-[#23232A] border border-[#1F1F26] text-xs font-medium text-zinc-100 transition-colors"
           >
             {account.isGoogleAuth ? (
               <>
-                <UserCheck className="w-3.5 h-3.5 text-[#22C55E]" />
+                {account.avatar ? (
+                  <img
+                    src={account.avatar}
+                    alt={account.name}
+                    className="w-4 h-4 rounded-full object-cover"
+                  />
+                ) : (
+                  <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+                )}
                 <span className="hidden sm:inline max-w-[110px] truncate">{account.name}</span>
                 <LogOut className="w-3 h-3 text-zinc-400" />
               </>

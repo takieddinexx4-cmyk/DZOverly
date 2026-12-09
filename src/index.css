@@ -11,10 +11,39 @@
     font-family: 'Outfit', 'Inter', sans-serif;
   }
 
+  /* OBS output: fully transparent page (waiting alerts show nothing). */
+  html.obs-transparent,
+  html.obs-transparent body,
+  html.obs-transparent #root {
+    background: transparent !important;
+  }
+
   body {
     background-color: #070709;
     color: #f4f4f5;
     overflow-x: hidden;
+  }
+
+  /* Arabic script must not be letter-spaced (it disconnects letters). */
+  html[dir='rtl'] body {
+    letter-spacing: normal;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e50914;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(229, 9, 20, 0.45);
+    color: #fff;
   }
 }
 
@@ -46,7 +75,7 @@
 }
 
 .dz-neon-purple {
-  box-shadow: 0 0 24px rgba(147, 51, 234, 0.65);
+  box-shadow: 0 0 28px rgba(147, 51, 234, 0.75);
 }
 
 .dz-neon-blue {
@@ -55,4 +84,146 @@
 
 .dz-neon-red {
   box-shadow: 0 0 22px rgba(229, 9, 20, 0.7);
+}
+
+@keyframes dzSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dzSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes dzShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes dzFlamePulse {
+  0%,
+  100% {
+    text-shadow: 0 0 10px #ff1e2d, 0 0 22px #e50914, 0 -4px 18px #ff6a00;
+    transform: scale(1);
+  }
+  50% {
+    text-shadow: 0 0 16px #ff4d4d, 0 0 34px #e50914, 0 -8px 26px #f5b700;
+    transform: scale(1.03);
+  }
+}
+
+.dz-spin-slow {
+  animation: dzSpinSlow 9s linear infinite;
+}
+
+.dz-spin-reverse {
+  animation: dzSpinReverse 6s linear infinite;
+}
+
+.dz-shimmer-sweep {
+  animation: dzShimmer 2.8s ease-in-out infinite;
+}
+
+.dz-flame-text {
+  animation: dzFlamePulse 2.2s ease-in-out infinite;
+}
+
+/* Kubai Duotone Icon Motion & Pixel2Motion Logo Choreography (literal cubic-bezier) */
+.dz-k-icon {
+  overflow: visible;
+}
+
+.dz-k-icon .dz-k-lift,
+.dz-k-icon .dz-k-tilt,
+.dz-k-icon .dz-k-pulse,
+.dz-k-icon .dz-k-spin-tick,
+.dz-logo-motion .dz-p2m-wing,
+.dz-logo-motion .dz-p2m-d,
+.dz-logo-motion .dz-p2m-z,
+.dz-logo-motion .dz-p2m-slash {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .dz-k-icon .dz-k-lift,
+button:hover .dz-k-icon .dz-k-lift,
+a:hover .dz-k-icon .dz-k-lift,
+.dz-k-icon:hover .dz-k-lift {
+  transform: translateY(-1.8px) scale(1.04);
+}
+
+.group:hover .dz-k-icon .dz-k-tilt,
+button:hover .dz-k-icon .dz-k-tilt,
+a:hover .dz-k-icon .dz-k-tilt,
+.dz-k-icon:hover .dz-k-tilt {
+  transform: rotate(-10deg) scale(1.07);
+}
+
+.group:hover .dz-k-icon .dz-k-pulse,
+button:hover .dz-k-icon .dz-k-pulse,
+a:hover .dz-k-icon .dz-k-pulse,
+.dz-k-icon:hover .dz-k-pulse {
+  transform: scale(1.16);
+}
+
+.group:hover .dz-k-icon .dz-k-spin-tick,
+button:hover .dz-k-icon .dz-k-spin-tick,
+a:hover .dz-k-icon .dz-k-spin-tick,
+.dz-k-icon:hover .dz-k-spin-tick {
+  transform: rotate(22deg);
+}
+
+.dz-logo-motion:hover .dz-p2m-wing {
+  transform: translateX(3px) translateY(-1.5px);
+}
+.dz-logo-motion:hover .dz-p2m-d {
+  transform: translateY(-1px);
+  transition-delay: 0.04s;
+}
+.dz-logo-motion:hover .dz-p2m-z {
+  transform: translateY(-1px);
+  transition-delay: 0.08s;
+}
+.dz-logo-motion:hover .dz-p2m-slash {
+  transform: translateX(-3px);
+  transition-delay: 0.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dz-k-icon *,
+  .dz-logo-motion * {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* DZ-01 Ice Dragon Follow Alert */
+@keyframes dz01Shine {
+  0% { transform: translateX(-160%) skewX(-18deg); }
+  55%, 100% { transform: translateX(420%) skewX(-18deg); }
+}
+.dz01-shine { animation: dz01Shine 3.6s ease-in-out infinite; }
+@keyframes dz01Sparkle {
+  0%, 100% { opacity: 0.15; transform: translateY(3px) scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: translateY(-5px) scale(1.1) rotate(24deg); }
+}
+.dz01-sparkle { animation: dz01Sparkle 2.9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .dz01-shine, .dz01-sparkle, .dz-spin-slow, .dz-spin-reverse, .dz-shimmer-sweep {
+    animation: none !important;
+  }
 }

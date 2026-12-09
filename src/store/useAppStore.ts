@@ -2,8 +2,17 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { Language, getDirection } from '../i18n';
 import { PlanId } from '../config/pricing';
+import { LibraryWidgetSettings } from '../widget-library/types';
+import {
+  cleanUsername,
+  initialSnapshot,
+  normalizeBridgeUrl,
+  type ConnectionSnapshot,
+  type RealSessionStats,
+} from '../connection/connectionCore';
 
 export type ConnectionStatus = 'disconnected' | 'connecting' | 'connected';
+export type CloudSyncStatus = 'idle' | 'syncing' | 'synced' | 'error';
 
 export interface WidgetConfig {
   accentColor: string;
@@ -13,6 +22,15 @@ export interface WidgetConfig {
   soundEnabled: boolean;
   animationStyle: 'pop' | 'slide' | 'neon';
   customLabel: string;
+  nameSize?: number;
+  messageSize?: number;
+  nameColor?: string;
+  messageColor?: string;
+  hueRotate?: number;
+  fontFamily?: string;
+  theme?: string;
+  direction?: 'left' | 'right';
+  showTotal?: boolean;
 }
 
 export interface ActionRule {
@@ -59,16 +77,25 @@ export interface UserAccount {
 }
 
 export interface LiveStats {
-  viewers: number;
-  likes: number;
-  followers: number;
-  diamonds: number;
+  /** null = Not Available (never invented). */
+  viewers: number | null;
+  likes: number | null;
+  followers: number | null;
+  diamonds: number | null;
 }
 
 export interface AppState {
   language: Language;
   tiktokUsername: string;
+  connectionEnabled: boolean;
   connectionStatus: ConnectionStatus;
+  /** Explicit bridge URL from settings; '' = not configured. Only an
+   *  explicitly configured bridge is carried into OBS links. */
+  bridgeUrl: string;
+  /** Live snapshot from the central Connection Manager (not persisted). */
+  connection: ConnectionSnapshot;
+  /** Real-events-only session aggregates (not persisted). */
+  realStats: RealSessionStats | null;
   liveStats: LiveStats;
   account: UserAccount;
   widgets: Record<string, WidgetConfig>;
@@ -76,10 +103,20 @@ export interface AppState {
   actions: ActionRule[];
   screens: ScreenConfig[];
   scenes: LinkScene[];
+  googleClientId: string;
+  googleAccessToken: string;
+  cloudSyncStatus: CloudSyncStatus;
+  lastCloudSyncAt: string | null;
+  librarySettings: Record<string, Partial<LibraryWidgetSettings>>;
+  favoriteWidgetIds: string[];
+  recentWidgetIds: string[];
 
   setLanguage: (lang: Language) => void;
   setTiktokUsername: (username: string) => void;
+  setConnectionEnabled: (enabled: boolean) => void;
   setConnectionStatus: (status: ConnectionStatus) => void;
+  setBridgeUrl: (url: string) => void;
+  setConnectionSnapshot: (snapshot: ConnectionSnapshot, realStats: RealSessionStats | null) => void;
   updateLiveStats: (partial: Partial<LiveStats>) => void;
   setAccount: (partial: Partial<UserAccount>) => void;
   setPlan: (plan: PlanId) => void;
@@ -93,6 +130,14 @@ export interface AppState {
   deleteScene: (id: string) => void;
   exportAllData: () => string;
   importAllData: (jsonStr: string) => boolean;
+  setGoogleClientId: (clientId: string) => void;
+  setGoogleAccessToken: (token: string) => void;
+  setCloudSyncStatus: (status: CloudSyncStatus) => void;
+  setLastCloudSyncAt: (iso: string | null) => void;
+  updateLibraryWidgetSettings: (id: string, partial: Partial<LibraryWidgetSettings>) => void;
+  resetLibraryWidgetSettings: (id: string) => void;
+  toggleFavoriteWidget: (id: string) => void;
+  markWidgetUsed: (id: string) => void;
 }
 
 const DEFAULT_WIDGET_CONFIG: WidgetConfig = {
@@ -115,12 +160,16 @@ export const useAppStore = create<AppState>()(
     (set, get) => ({
       language: 'ar',
       tiktokUsername: '',
+      connectionEnabled: false,
       connectionStatus: 'disconnected',
+      bridgeUrl: '',
+      connection: initialSnapshot(),
+      realStats: null,
       liveStats: {
-        viewers: 0,
-        likes: 0,
-        followers: 0,
-        diamonds: 0,
+        viewers: null,
+        likes: null,
+        followers: null,
+        diamonds: null,
       },
       account: {
         uid: generateUid(),
@@ -156,6 +205,13 @@ export const useAppStore = create<AppState>()(
           items: [],
         },
       ],
+      googleClientId: import.meta.env.VITE_GOOGLE_CLIENT_ID || '',
+      googleAccessToken: '',
+      cloudSyncStatus: 'idle',
+      lastCloudSyncAt: null,
+      librarySettings: {},
+      favoriteWidgetIds: [],
+      recentWidgetIds: [],
 
       setLanguage: (lang) => {
         document.documentElement.lang = lang;
@@ -163,9 +219,35 @@ export const useAppStore = create<AppState>()(
         set({ language: lang });
       },
 
-      setTiktokUsername: (username) => set({ tiktokUsername: username.replace(/^@+/, '').trim() }),
+      setTiktokUsername: (username) => set({ tiktokUsername: cleanUsername(username) }),
+
+      setConnectionEnabled: (connectionEnabled) =>
+        set(connectionEnabled ? { connectionEnabled } : { connectionEnabled, connectionStatus: 'disconnected' as ConnectionStatus }),
 
       setConnectionStatus: (connectionStatus) => set({ connectionStatus }),
+
+      setBridgeUrl: (url) => set({ bridgeUrl: normalizeBridgeUrl(url) ?? '' }),
+
+      setConnectionSnapshot: (connection, realStats) =>
+        set({
+          connection,
+          realStats,
+          connectionStatus:
+            connection.state === 'TIKTOK_CONNECTED'
+              ? 'connected'
+              : connection.state === 'CONNECTING' ||
+                  connection.state === 'RECONNECTING' ||
+                  connection.state === 'BRIDGE_CONNECTED'
+                ? 'connecting'
+                : 'disconnected',
+          connectionEnabled: connection.state !== 'DISCONNECTED',
+          liveStats: {
+            viewers: connection.viewers ?? realStats?.viewers ?? null,
+            likes: connection.totalLikes ?? realStats?.likes ?? null,
+            followers: realStats?.followers ?? null,
+            diamonds: realStats ? realStats.giftCoins : null,
+          },
+        }),
 
       updateLiveStats: (partial) =>
         set((state) => ({
@@ -223,6 +305,38 @@ export const useAppStore = create<AppState>()(
           };
         }),
 
+      setGoogleClientId: (googleClientId) => set({ googleClientId: googleClientId.trim() }),
+      setGoogleAccessToken: (googleAccessToken) => set({ googleAccessToken }),
+      setCloudSyncStatus: (cloudSyncStatus) => set({ cloudSyncStatus }),
+      setLastCloudSyncAt: (lastCloudSyncAt) => set({ lastCloudSyncAt }),
+
+      updateLibraryWidgetSettings: (id, partial) =>
+        set((state) => ({
+          librarySettings: {
+            ...state.librarySettings,
+            [id]: { ...(state.librarySettings[id] ?? {}), ...partial },
+          },
+        })),
+
+      resetLibraryWidgetSettings: (id) =>
+        set((state) => {
+          const next = { ...state.librarySettings };
+          delete next[id];
+          return { librarySettings: next };
+        }),
+
+      toggleFavoriteWidget: (id) =>
+        set((state) => ({
+          favoriteWidgetIds: state.favoriteWidgetIds.includes(id)
+            ? state.favoriteWidgetIds.filter((x) => x !== id)
+            : [...state.favoriteWidgetIds, id],
+        })),
+
+      markWidgetUsed: (id) =>
+        set((state) => ({
+          recentWidgetIds: [id, ...state.recentWidgetIds.filter((x) => x !== id)].slice(0, 16),
+        })),
+
       deleteScene: (id) =>
         set((state) => ({ scenes: state.scenes.filter((s) => s.id !== id) })),
 
@@ -233,12 +347,15 @@ export const useAppStore = create<AppState>()(
           exportedAt: new Date().toISOString(),
           language: s.language,
           tiktokUsername: s.tiktokUsername,
+          bridgeUrl: s.bridgeUrl,
           account: s.account,
           widgets: s.widgets,
           actionsEnabled: s.actionsEnabled,
           actions: s.actions,
           screens: s.screens,
           scenes: s.scenes,
+          librarySettings: s.librarySettings,
+          favoriteWidgetIds: s.favoriteWidgetIds,
         };
         return JSON.stringify(payload, null, 2);
       },
@@ -250,12 +367,17 @@ export const useAppStore = create<AppState>()(
           set((state) => ({
             language: parsed.language ?? state.language,
             tiktokUsername: parsed.tiktokUsername ?? state.tiktokUsername,
+            bridgeUrl: normalizeBridgeUrl(parsed.bridgeUrl) ?? state.bridgeUrl,
             account: { ...state.account, ...parsed.account },
             widgets: parsed.widgets ?? state.widgets,
             actionsEnabled: parsed.actionsEnabled ?? state.actionsEnabled,
             actions: Array.isArray(parsed.actions) ? parsed.actions : state.actions,
             screens: Array.isArray(parsed.screens) ? parsed.screens : state.screens,
             scenes: Array.isArray(parsed.scenes) ? parsed.scenes : state.scenes,
+            librarySettings: parsed.librarySettings ?? state.librarySettings,
+            favoriteWidgetIds: Array.isArray(parsed.favoriteWidgetIds)
+              ? parsed.favoriteWidgetIds
+              : state.favoriteWidgetIds,
           }));
           if (parsed.language) {
             document.documentElement.lang = parsed.language;
@@ -269,6 +391,22 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'dzoverlay-storage-v1',
+      partialize: (state) => ({
+        language: state.language,
+        tiktokUsername: state.tiktokUsername,
+        bridgeUrl: state.bridgeUrl,
+        account: state.account,
+        widgets: state.widgets,
+        actionsEnabled: state.actionsEnabled,
+        actions: state.actions,
+        screens: state.screens,
+        scenes: state.scenes,
+        googleClientId: state.googleClientId,
+        lastCloudSyncAt: state.lastCloudSyncAt,
+        librarySettings: state.librarySettings,
+        favoriteWidgetIds: state.favoriteWidgetIds,
+        recentWidgetIds: state.recentWidgetIds,
+      }),
       onRehydrateStorage: () => (state) => {
         if (state?.language) {
           document.documentElement.lang = state.language;

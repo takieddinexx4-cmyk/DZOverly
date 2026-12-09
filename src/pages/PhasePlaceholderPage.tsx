@@ -19,6 +19,7 @@ export const PhasePlaceholderPage: React.FC<PhasePlaceholderPageProps> = ({
 }) => {
   const { language, account, tiktokUsername, widgets } = useAppStore();
   const t = translations[language];
+  const L = (ar: string, en: string, fr: string) => (language === 'ar' ? ar : language === 'fr' ? fr : en);
   const [pulseCount, setPulseCount] = useState(0);
 
   const likeCfg = widgets.like ?? {
@@ -36,14 +37,14 @@ export const PhasePlaceholderPage: React.FC<PhasePlaceholderPageProps> = ({
       {showSampleWidget ? (
         <WidgetCard
           widgetId="like"
-          title="Like Overlay (Phase 1 Preview)"
+          title={L('ودجت تنبيه الإعجاب', 'Like alert widget', "Widget alerte J'aime")}
           icon={<Heart className="w-4 h-4 fill-current" />}
           obsUrl={buildObsWidgetUrl('like', account.uid, tiktokUsername)}
           onTest={() => setPulseCount((c) => c + 1)}
           showReset
           onReset={() => setPulseCount(0)}
         >
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4 max-w-full">
             {likeCfg.showAvatar && (
               <div
                 className="w-16 h-16 rounded-full border-2 flex items-center justify-center bg-[#18181E] text-white font-bold shadow-crimson"
@@ -57,7 +58,7 @@ export const PhasePlaceholderPage: React.FC<PhasePlaceholderPageProps> = ({
                 className="font-bold tracking-wide"
                 style={{ fontSize: `${likeCfg.fontSize}px`, color: '#c084fc' }}
               >
-                {tiktokUsername ? `@${tiktokUsername}` : 'مستخدم تجريبي'}
+                {tiktokUsername ? `@${tiktokUsername}` : L('معاينة', 'Preview', 'Aperçu')}
               </div>
               <div className="text-sm text-zinc-300 flex items-center gap-1.5 mt-0.5">
                 <Heart className="w-4 h-4 text-[#E50914] fill-current" />
@@ -75,7 +76,6 @@ export const PhasePlaceholderPage: React.FC<PhasePlaceholderPageProps> = ({
         <div className="relative rounded-2xl bg-[#121216] border border-[#1F1F26] overflow-hidden p-8 text-center">
           <div className="h-[2px] w-full dz-card-top-glow absolute top-0 inset-x-0" />
           <Sparkles className="w-8 h-8 text-[#E50914] mx-auto mb-3" />
-          <h2 className="text-base font-bold text-white mb-1">{t.nav[navKey]}</h2>
           <p className="text-xs sm:text-sm text-zinc-400 max-w-md mx-auto">
             {t.common.comingSoonNote}
           </p>

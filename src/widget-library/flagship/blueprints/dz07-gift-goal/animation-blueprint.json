@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz07-gift-goal",
+  "designName": "DZ-07 Gift Goal",
+  "sourceArtwork": "src/assets/dz07-gift-goal-frame.webp (1600x482 flattened transparent WebP, flood-fill alpha from black bg; original generated purple-neon gift box + empty glass banner + empty progress track + empty circular medallion; no text/people/logos)",
+  "baseArtwork": "src/assets/dz07-gift-goal-base.webp (movable polygons erased; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Purple neon gift goal: glossy violet gift box feeding a neon progress track toward a gold-violet circular medallion",
+    "materials": [
+      "glossy violet satin ribbon",
+      "dark navy-violet glass",
+      "purple neon rim light",
+      "polished gold filigree",
+      "amethyst crystal",
+      "gold coins"
+    ],
+    "geometry": "Gift box+bow cluster far left x1%-20%; empty banner glass x25%-74%, y22%-63% (optical centre 49.5%x42%); empty progress track channel inner x23.2%-74.2%, y68.5%-87.5% (centre y78%); circular medallion inner centre 86.3%x56.5%, inner diameter 16.9% of width, percent merged inside the circle. Frame 1600x482 rendered at 78% width centred = approx 1.11x DZ-01 height (harmonized footprint).",
+    "lighting": "Magenta-violet neon flows left-to-right: gift box glow, banner top rim, progress track rails, medallion ring; gold trim highlights.",
+    "colors": {
+      "primary": "#A855F7",
+      "deep": "#2E1065",
+      "accent": "#F0ABFC",
+      "gold": "#F5B700"
+    },
+    "avatarSlot": {
+      "note": "none - goal widget, no avatar; percent number merged inside circular medallion",
+      "centerPct": [
+        86.3,
+        56.5
+      ],
+      "diameterPctWidth": 16.9
+    },
+    "textZone": {
+      "bannerXPct": [
+        25,
+        74
+      ],
+      "bannerCenterPct": [
+        49.5,
+        42
+      ],
+      "trackXPct": [
+        23.2,
+        74.2
+      ],
+      "trackYPct": [
+        68.5,
+        87.5
+      ],
+      "percentCenterPct": [
+        86.3,
+        56.5
+      ]
+    },
+    "decorativeElements": [
+      "gift box with magenta bow",
+      "gold coins",
+      "amethyst crystals",
+      "gold filigree corners",
+      "banner gems",
+      "medallion crown gem"
+    ],
+    "stationaryElements": [
+      "banner glass",
+      "progress track channel",
+      "medallion dark centre (percent text)"
+    ],
+    "movementOpportunities": [
+      "single 3.6s energy rhythm gift box -> track -> medallion",
+      "gift box gentle bounce about its base in the same cycle",
+      "progress fill grows with real gift coins and shimmers in phase",
+      "medallion ring breathing pulse when energy arrives",
+      "gems cascade left-to-right following the flow",
+      "goal-complete celebration burst"
+    ]
+  },
+  "animationPersonality": "One harmonized 3.6s rhythm, no competing motions: energy is born at the gift box (gentle bounce, phase 0), travels the progress track (fill shimmer + rail light, phase 0.36s), and arrives at the medallion (ring pulse + gem cascade, phase 0.72s); glow breathes on the same cycle. Visible amplitude, transform/opacity only.",
+  "movableElements": [
+    {
+      "id": "giftBox",
+      "label": "Violet gift box with magenta bow and coins",
+      "polygonPct": [
+        [
+          0.5,
+          55
+        ],
+        [
+          2,
+          30
+        ],
+        [
+          6,
+          20
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          16,
+          18
+        ],
+        [
+          20,
+          30
+        ],
+        [
+          20.5,
+          55
+        ],
+        [
+          19,
+          85
+        ],
+        [
+          14,
+          94
+        ],
+        [
+          6,
+          94
+        ],
+        [
+          1.5,
+          85
+        ]
+      ],
+      "transformOriginPct": [
+        11,
+        92
+      ],
+      "idle": {
+        "rotateDeg": -1.1,
+        "xPct": 0,
+        "yPct": -1.4,
+        "scale": 1.02,
+        "durationSec": 3.6,
+        "delaySec": 0,
+        "brightnessPeak": 1.22
+      },
+      "event": {
+        "rotateDeg": -2.6,
+        "xPct": 0,
+        "yPct": -3.2,
+        "scale": 1.055,
+        "durationSec": 1.15,
+        "delaySec": 0,
+        "brightnessPeak": 1.5
+      }
+    },
+    {
+      "id": "medallion",
+      "label": "Circular purple-gold medallion ring (percent inside)",
+      "polygonPct": [
+        [
+          77,
+          56
+        ],
+        [
+          79,
+          32
+        ],
+        [
+          84,
+          18
+        ],
+        [
+          88,
+          15
+        ],
+        [
+          94,
+          24
+        ],
+        [
+          98,
+          42
+        ],
+        [
+          98.5,
+          62
+        ],
+        [
+          95,
+          82
+        ],
+        [
+          89,
+          94
+        ],
+        [
+          83,
+          90
+        ],
+        [
+          78,
+          76
+        ]
+      ],
+      "transformOriginPct": [
+        86.3,
+        56.5
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.5,
+        "scale": 1.014,
+        "durationSec": 3.6,
+        "delaySec": 0.72,
+        "brightnessPeak": 1.2
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -1,
+        "scale": 1.04,
+        "durationSec": 1.15,
+        "delaySec": 0.24,
+        "brightnessPeak": 1.48
+      }
+    }
+  ],
+  "idleAnimation": [
+    {
+      "note": "gift box bounce phase 0 of 3.6s cycle",
+      "element": "giftBox",
+      "movement": "bounce about base + brightness",
+      "direction": "up",
+      "speed": "slow",
+      "durationMs": 3600,
+      "easing": "easeInOut",
+      "glowIntensity": 80,
+      "particleBehavior": "coin sparkles rise from bow when particles on",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    {
+      "note": "energy travels progress track phase 0.36s",
+      "element": "framePath+fill",
+      "movement": "light dash along measured track rail; fill shimmer",
+      "direction": "left-to-right",
+      "speed": "slow",
+      "durationMs": 3600,
+      "easing": "linear/easeInOut",
+      "glowIntensity": 85,
+      "particleBehavior": "none",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    {
+      "note": "medallion arrival pulse phase 0.72s",
+      "element": "medallion",
+      "movement": "ring breathing scale/brightness",
+      "direction": "outward",
+      "speed": "slow",
+      "durationMs": 3600,
+      "easing": "easeInOut",
+      "glowIntensity": 85,
+      "particleBehavior": "gem cascade left-to-right",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  ],
+  "reactions": {
+    "follow": {
+      "note": "soft gem shimmer; progress unchanged",
+      "element": "gems",
+      "movement": "shimmer",
+      "direction": "left-to-right",
+      "speed": "medium",
+      "durationMs": 900,
+      "easing": "easeOut",
+      "glowIntensity": 60,
+      "particleBehavior": "few sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "like": {
+      "note": "accumulated likes: faint track glow only; progress is gift coins only",
+      "element": "framePath",
+      "movement": "glow pulse",
+      "direction": "left-to-right",
+      "speed": "medium",
+      "durationMs": 800,
+      "easing": "easeOut",
+      "glowIntensity": 45,
+      "particleBehavior": "none",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "subscription": {
+      "note": "premium: double energy wave to medallion",
+      "element": "medallion",
+      "movement": "pulse + double wave",
+      "direction": "left-to-right",
+      "speed": "medium",
+      "durationMs": 1400,
+      "easing": "easeOut",
+      "glowIntensity": 95,
+      "particleBehavior": "sparkle burst at medallion",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "gift": {
+      "note": "real gift coins add to session total; fill/count/percent animate to new real value; box bounce scaled by gift level 1-5 from real value only",
+      "element": "giftBox+fill+medallion",
+      "movement": "bounce, fill grow, count-up, arrival pulse",
+      "direction": "left-to-right",
+      "speed": "medium",
+      "durationMs": 1150,
+      "easing": "easeOut",
+      "glowIntensity": 100,
+      "particleBehavior": "coin sparkles scaled by level",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  },
+  "giftLevels": {
+    "applies": true,
+    "levels": [
+      {
+        "level": 1,
+        "name": "small",
+        "minCoins": 0,
+        "amplitude": 1,
+        "durationMultiplier": 1,
+        "coinParticles": 6,
+        "waves": 1
+      },
+      {
+        "level": 2,
+        "name": "medium",
+        "minCoins": 10,
+        "amplitude": 1.1,
+        "durationMultiplier": 1.1,
+        "coinParticles": 10,
+        "waves": 1
+      },
+      {
+        "level": 3,
+        "name": "large",
+        "minCoins": 100,
+        "amplitude": 1.2,
+        "durationMultiplier": 1.25,
+        "coinParticles": 14,
+        "waves": 1
+      },
+      {
+        "level": 4,
+        "name": "premium",
+        "minCoins": 1000,
+        "amplitude": 1.35,
+        "durationMultiplier": 1.5,
+        "coinParticles": 20,
+        "waves": 2
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minCoins": 10000,
+        "amplitude": 1.5,
+        "durationMultiplier": 1.8,
+        "coinParticles": 28,
+        "waves": 2
+      }
+    ]
+  },
+  "leaderboardTransitions": {
+    "plan": "Not a leaderboard; goal progress transitions instead: fill width, coin count and percent count up/down to the real session total vs configurable target; reaching 100% fires one celebration burst and percent stays capped display at computed value.",
+    "enterRanking": {
+      "note": "n/a",
+      "element": "none",
+      "movement": "none",
+      "direction": "none",
+      "speed": "none",
+      "durationMs": 0,
+      "easing": "none",
+      "glowIntensity": 0,
+      "particleBehavior": "none",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "champion": {
+      "note": "goal reached celebration",
+      "element": "medallion",
+      "movement": "burst + double wave",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 1400,
+      "easing": "easeOut",
+      "glowIntensity": 100,
+      "particleBehavior": "confetti sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  },
+  "premium": {
+    "note": "premium gift/subscription double wave",
+    "element": "medallion",
+    "movement": "pulse",
+    "direction": "left-to-right",
+    "speed": "medium",
+    "durationMs": 1400,
+    "easing": "easeOut",
+    "glowIntensity": 95,
+    "particleBehavior": "sparkles",
+    "startState": "idle",
+    "endState": "idle"
+  },
+  "legendary": {
+    "note": "legendary gift: strongest box bounce, double wave, coin burst; amplitude from real coins only",
+    "element": "giftBox+medallion",
+    "movement": "bounce+pulse",
+    "direction": "left-to-right",
+    "speed": "medium",
+    "durationMs": 1800,
+    "easing": "easeOut",
+    "glowIntensity": 100,
+    "particleBehavior": "coin burst",
+    "startState": "idle",
+    "endState": "idle"
+  },
+  "priority": [
+    "legendaryGift",
+    "premiumGift",
+    "subscription",
+    "gift",
+    "follow",
+    "like",
+    "idle"
+  ],
+  "requiredSeparatedAssets": [
+    "gift box cluster",
+    "medallion ring (masked duplicate layers substitute for flattened artwork)"
+  ],
+  "implementation": "Masked duplicate artwork layers clipped to measured polygons about joint origins; dynamic progress fill clipped inside measured empty track channel (x23.2%-74.2%, y68.5%-87.5%); percent merged inside circular medallion; SVG energy path along measured track rail gift->medallion; progress = settings.value (starting coins) + real session gift coins vs settings.target, percent computed, never invented; transform/opacity/filter only.",
+  "performance": "GPU transform/opacity/filter; cleanup on unmount; reduced-motion/idle=none/paused = still; target 60fps.",
+  "gems": [
+    {
+      "id": "bannerGem",
+      "xPct": 22.3,
+      "yPct": 28,
+      "sizeEm": 1.6,
+      "delaySec": 0.18
+    },
+    {
+      "id": "trackGem",
+      "xPct": 21.8,
+      "yPct": 72,
+      "sizeEm": 1.5,
+      "delaySec": 0.36
+    },
+    {
+      "id": "medallionLeftGem",
+      "xPct": 78.3,
+      "yPct": 55,
+      "sizeEm": 1.6,
+      "delaySec": 0.54
+    },
+    {
+      "id": "medallionTopGem",
+      "xPct": 86.3,
+      "yPct": 17,
+      "sizeEm": 1.9,
+      "delaySec": 0.72
+    },
+    {
+      "id": "medallionBottomGem",
+      "xPct": 86.3,
+      "yPct": 92,
+      "sizeEm": 1.5,
+      "delaySec": 0.9
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 30.1",
+    "description": "Energy born at gift box, travels measured progress-track rail (centre y78% = 23.5 units) left-to-right and rises into the medallion ring.",
+    "d": "M11,21 C16,23.2 20,23.5 26,23.5 L70,23.5 C78,23.5 82,21.5 84.5,18.5",
+    "idleDurationSec": 3.6,
+    "eventDurationSec": 1.25,
+    "strokeWidthEm": 0.32
+  }
+}

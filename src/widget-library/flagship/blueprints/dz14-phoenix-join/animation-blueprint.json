@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz14-phoenix-join",
+  "designName": "DZ-14 Phoenix Join",
+  "sourceArtwork": "src/assets/dz14-phoenix-join-frame.webp (1600x600 transparent WebP, flood-fill alpha from black bg; original generated glossy 3D phoenix: two layered fiery feather wings spread left/right with shoulder joints at the banner ends, phoenix head crest rising top-centre, flame crest along the banner top, wide empty dark smoky glass banner with molten-gold rim, empty fiery gold circular avatar ring overlapping the banner right end; no text/people/logos baked in)",
+  "baseArtwork": "src/assets/dz14-phoenix-join-base.webp (wing/head/flame-crest polygons erased; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Phoenix fire join alert / انضمام العنقاء — a viewer joins and the phoenix spreads its wings around their avatar",
+    "materials": [
+      "layered flame feathers orange/amber/crimson",
+      "molten gold rim and avatar ring",
+      "dark smoky glass banner",
+      "floating embers"
+    ],
+    "geometry": "Measured on 1600x600 frame: left wing x1-25% y2-86% joint ~(24,56); right wing x82-99.5% y3-80% joint ~(82,56); phoenix head crest x35-50% y4-45% base (42.5,44); flame crest along banner top x24-68% y28-45%; empty glass banner x21.5-68% y44-79%, text zone x24-65% centre y61.5%; empty avatar ring centre (74.5,61.5), inner diameter 12% of frame width.",
+    "lighting": "Firelight brightest at feather edges, banner lower rim and avatar ring; reads left wing -> head -> banner -> avatar -> right wing.",
+    "colors": {
+      "primary": "#F97316",
+      "deep": "#7C2D12",
+      "accent": "#FDE68A",
+      "warm": "#FBBF24"
+    },
+    "avatarSlot": {
+      "centerPct": [
+        74.5,
+        61.5
+      ],
+      "innerDiameterPctWidth": 12,
+      "displayDiameterPctWidth": 11.6
+    },
+    "textZone": {
+      "xPct": [
+        24,
+        65
+      ],
+      "centerYPct": 61.5,
+      "glassYPct": [
+        44,
+        79
+      ]
+    },
+    "decorativeElements": [
+      "phoenix head crest",
+      "flame crest on banner top",
+      "ember sparks",
+      "flame curl below avatar ring"
+    ],
+    "stationaryElements": [
+      "glass banner plate",
+      "avatar ring",
+      "molten lower rim"
+    ],
+    "movementOpportunities": [
+      "wings expand/rotate about shoulder joints",
+      "head crest lifts/sways about its base",
+      "flame crest flickers about banner-top base",
+      "ember gems activate feathers->avatar",
+      "energy travels banner rim into avatar ring"
+    ]
+  },
+  "animationPersonality": "One harmonized 3.2s phoenix breath: both wings expand together about their shoulder joints, the head crest lifts in answer, the banner-top flames flicker on the same beat, embers activate in sequence from the feather tips to the avatar ring, and molten energy travels the measured banner rim into the avatar ring (full circuit = two beats, 6.4s). Join event = one strong wing-spread with energy feathers->avatar.",
+  "movableElements": [
+    {
+      "id": "leftWing",
+      "label": "Left phoenix fire wing",
+      "polygonPct": [
+        [
+          0.5,
+          25
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          25,
+          38
+        ],
+        [
+          25,
+          80
+        ],
+        [
+          21,
+          86
+        ],
+        [
+          16,
+          78
+        ],
+        [
+          10,
+          74
+        ],
+        [
+          4,
+          62
+        ],
+        [
+          0.5,
+          45
+        ]
+      ],
+      "transformOriginPct": [
+        24,
+        56
+      ],
+      "idle": {
+        "rotateDeg": 1.6,
+        "xPct": 0,
+        "yPct": -0.3,
+        "scale": 1.015,
+        "durationSec": 3.2,
+        "delaySec": 0,
+        "brightnessPeak": 1.18
+      },
+      "event": {
+        "rotateDeg": 3.2,
+        "xPct": 0,
+        "yPct": -0.6,
+        "scale": 1.03,
+        "durationSec": 1.1,
+        "delaySec": 0,
+        "brightnessPeak": 1.45
+      }
+    },
+    {
+      "id": "rightWing",
+      "label": "Right phoenix fire wing",
+      "polygonPct": [
+        [
+          81,
+          40
+        ],
+        [
+          85,
+          22
+        ],
+        [
+          90,
+          9
+        ],
+        [
+          95,
+          3
+        ],
+        [
+          98.5,
+          16
+        ],
+        [
+          99.5,
+          30
+        ],
+        [
+          96,
+          46
+        ],
+        [
+          93,
+          64
+        ],
+        [
+          88,
+          77
+        ],
+        [
+          83,
+          79
+        ],
+        [
+          82.5,
+          62
+        ],
+        [
+          82,
+          48
+        ]
+      ],
+      "transformOriginPct": [
+        82,
+        56
+      ],
+      "idle": {
+        "rotateDeg": -1.6,
+        "xPct": 0,
+        "yPct": -0.3,
+        "scale": 1.015,
+        "durationSec": 3.2,
+        "delaySec": 0,
+        "brightnessPeak": 1.18
+      },
+      "event": {
+        "rotateDeg": -3.2,
+        "xPct": 0,
+        "yPct": -0.6,
+        "scale": 1.03,
+        "durationSec": 1.1,
+        "delaySec": 0,
+        "brightnessPeak": 1.45
+      }
+    },
+    {
+      "id": "phoenixHead",
+      "label": "Phoenix head crest",
+      "polygonPct": [
+        [
+          35,
+          40
+        ],
+        [
+          36,
+          18
+        ],
+        [
+          40,
+          5
+        ],
+        [
+          45,
+          10
+        ],
+        [
+          49,
+          20
+        ],
+        [
+          50.5,
+          28
+        ],
+        [
+          47,
+          34
+        ],
+        [
+          44,
+          40
+        ],
+        [
+          43,
+          45
+        ],
+        [
+          38,
+          45
+        ]
+      ],
+      "transformOriginPct": [
+        42.5,
+        44
+      ],
+      "idle": {
+        "rotateDeg": 0.7,
+        "xPct": 0,
+        "yPct": -0.4,
+        "scale": 1.012,
+        "durationSec": 3.2,
+        "delaySec": 0.4,
+        "brightnessPeak": 1.22
+      },
+      "event": {
+        "rotateDeg": 1.4,
+        "xPct": 0,
+        "yPct": -0.8,
+        "scale": 1.025,
+        "durationSec": 1.1,
+        "delaySec": 0.1,
+        "brightnessPeak": 1.5
+      }
+    },
+    {
+      "id": "leftFlames",
+      "label": "Flame crest left of head",
+      "polygonPct": [
+        [
+          24,
+          45
+        ],
+        [
+          25,
+          33
+        ],
+        [
+          30,
+          29
+        ],
+        [
+          34.5,
+          36
+        ],
+        [
+          34.5,
+          45
+        ]
+      ],
+      "transformOriginPct": [
+        29,
+        45
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.2,
+        "scale": 1.035,
+        "durationSec": 3.2,
+        "delaySec": 0.8,
+        "brightnessPeak": 1.3
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.4,
+        "scale": 1.07,
+        "durationSec": 1.1,
+        "delaySec": 0.2,
+        "brightnessPeak": 1.55
+      }
+    },
+    {
+      "id": "rightFlames",
+      "label": "Flame crest between head and avatar",
+      "polygonPct": [
+        [
+          50,
+          45
+        ],
+        [
+          52,
+          32
+        ],
+        [
+          58,
+          28
+        ],
+        [
+          64,
+          30
+        ],
+        [
+          68,
+          38
+        ],
+        [
+          68,
+          45
+        ]
+      ],
+      "transformOriginPct": [
+        59,
+        45
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.2,
+        "scale": 1.035,
+        "durationSec": 3.2,
+        "delaySec": 1.2,
+        "brightnessPeak": 1.3
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.4,
+        "scale": 1.07,
+        "durationSec": 1.1,
+        "delaySec": 0.3,
+        "brightnessPeak": 1.55
+      }
+    }
+  ],
+  "idleAnimation": {
+    "effects": [
+      {
+        "name": "Wing breath",
+        "detail": "Both wings expand together about shoulder joints (24,56)/(82,56), one 3.2s beat."
+      },
+      {
+        "name": "Head + flame answer",
+        "detail": "Head crest lifts at +0.4s, flame crest flickers at +0.8/+1.2s on the same beat."
+      },
+      {
+        "name": "Ember sequence",
+        "detail": "Ember gems activate feather tips -> joints -> head -> flames -> avatar ring on the 3.2s beat."
+      },
+      {
+        "name": "Molten rim energy",
+        "detail": "Energy travels banner top rim into the avatar ring and back along the lower rim, 6.4s = two beats."
+      },
+      {
+        "name": "Breathing fire glow + embers",
+        "detail": "Outer glow breathes on the 3.2s beat; rising ember particles; avatar ring pulse."
+      }
+    ]
+  },
+  "reactions": {
+    "join": {
+      "sequence": [
+        "wings spread strongly about joints",
+        "head lifts, flames flare",
+        "energy travels feathers/banner rim into avatar ring",
+        "ember cascade to avatar",
+        "return to idle"
+      ],
+      "intensity": 1.15
+    },
+    "follow": {
+      "sequence": [
+        "same phoenix spread, warmer"
+      ],
+      "intensity": 1.1
+    },
+    "like": {
+      "sequence": [
+        "small flame/rim pulse, accumulated/coalesced by engine"
+      ],
+      "intensity": 0.45
+    },
+    "subscription": {
+      "sequence": [
+        "premium: double rim wave, full ember cascade, stronger spread"
+      ],
+      "intensity": 1.35
+    },
+    "gift": {
+      "sequence": [
+        "gift-level scaled phoenix celebration"
+      ],
+      "intensity": "by giftLevels"
+    }
+  },
+  "giftLevels": {
+    "configurable": true,
+    "valueSource": "Real giftCoins from event provider only; missing value = level 1. Never invent values.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "small",
+        "minCoins": 0,
+        "amplitude": 1,
+        "durationMultiplier": 1,
+        "coinParticles": 6,
+        "waves": 1
+      },
+      {
+        "level": 2,
+        "name": "medium",
+        "minCoins": 10,
+        "amplitude": 1.12,
+        "durationMultiplier": 1.1,
+        "coinParticles": 10,
+        "waves": 1
+      },
+      {
+        "level": 3,
+        "name": "large",
+        "minCoins": 100,
+        "amplitude": 1.25,
+        "durationMultiplier": 1.25,
+        "coinParticles": 14,
+        "waves": 1
+      },
+      {
+        "level": 4,
+        "name": "premium",
+        "minCoins": 1000,
+        "amplitude": 1.35,
+        "durationMultiplier": 1.45,
+        "coinParticles": 20,
+        "waves": 2
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minCoins": 10000,
+        "amplitude": 1.45,
+        "durationMultiplier": 1.7,
+        "coinParticles": 28,
+        "waves": 2
+      }
+    ]
+  },
+  "leaderboardTransitions": {
+    "plan": "Not a leaderboard; entrant energy travels feathers->avatar. Ranking widgets keep their own blueprints."
+  },
+  "premium": "Subscription/level-4: double rim wave, full ember cascade, stronger wing spread.",
+  "legendary": "Level-5 gift: cinematic multi-stage spread, longest duration, double rim circulation.",
+  "priority": {
+    "order": [
+      "legendary/major gifts",
+      "premium gifts/subscriptions",
+      "standard gifts",
+      "followers",
+      "join",
+      "likes",
+      "idle"
+    ],
+    "queue": "Existing engine EventManager prioritizes/coalesces; widget renders current event reaction."
+  },
+  "requiredSeparatedAssets": {
+    "ideal": [
+      "left wing",
+      "right wing",
+      "phoenix head crest",
+      "flame crest",
+      "banner+ring base"
+    ],
+    "substitute": "Flattened artwork: base alpha erased at element polygons; masked original duplicates about joint origins (scripts/make-animation-layers.py)."
+  },
+  "implementation": "Masked duplicate artwork layers clipped to measured wing/head/flame polygons about joint origins; SVG energy path following measured banner rim + avatar ring; real join user avatar/name/@username + Arabic join line are dynamic layers; transform/opacity/filter only.",
+  "performance": "GPU transform/opacity/filter; no timers; paused/reduced-motion/idle=none = still with identity visible; target 60fps.",
+  "gems": [
+    {
+      "id": "leftWingTip",
+      "xPct": 6,
+      "yPct": 14,
+      "sizeEm": 1.3,
+      "delaySec": 0
+    },
+    {
+      "id": "leftJoint",
+      "xPct": 22,
+      "yPct": 50,
+      "sizeEm": 1.1,
+      "delaySec": 0.4
+    },
+    {
+      "id": "headCrest",
+      "xPct": 44,
+      "yPct": 16,
+      "sizeEm": 1.2,
+      "delaySec": 0.8
+    },
+    {
+      "id": "flameCrest",
+      "xPct": 59,
+      "yPct": 34,
+      "sizeEm": 1.1,
+      "delaySec": 1.2
+    },
+    {
+      "id": "avatarFlame",
+      "xPct": 74.5,
+      "yPct": 40,
+      "sizeEm": 1.4,
+      "delaySec": 1.6
+    },
+    {
+      "id": "rightWingTip",
+      "xPct": 93,
+      "yPct": 14,
+      "sizeEm": 1.3,
+      "delaySec": 2.0
+    },
+    {
+      "id": "avatarCurl",
+      "xPct": 74,
+      "yPct": 88,
+      "sizeEm": 1.0,
+      "delaySec": 2.4
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 37.5",
+    "d": "M23,16.5 L66,16.5 A8.25,8.25 0 1 1 66,29.6 L23,29.6 Q20.8,23 23,16.5 Z",
+    "description": "Molten energy travels the measured banner top rim from the left wing joint, around the avatar ring (centre 74.5,23.1 r8.25), and back along the glowing lower rim.",
+    "idleDurationSec": 6.4,
+    "eventDurationSec": 1.6,
+    "strokeWidthEm": 0.32
+  },
+  "phoenixRhythm": {
+    "durationSec": 3.2,
+    "note": "one harmonized 3.2s phoenix breath: wings expand together (0s) -> head lifts (0.4s) -> flames flicker (0.8/1.2s) -> embers feathers->avatar; rim energy circuit = two beats (6.4s)"
+  },
+  "join": {
+    "avatarCenterPct": [
+      74.5,
+      61.5
+    ],
+    "avatarDiameterPctWidth": 11.6,
+    "textZoneXPct": [
+      24,
+      65
+    ],
+    "textCenterYPct": 61.5,
+    "note": "measured geometry consumed by PhoenixJoinAlert.tsx; join user avatar/name/@username are dynamic real layers"
+  }
+}

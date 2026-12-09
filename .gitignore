@@ -5,3 +5,6 @@ local-bridge/node_modules
 .env.local
 *.zip
 .DS_Store
+.test-build/
+server/node_modules/
+server/dist/

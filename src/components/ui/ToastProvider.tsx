@@ -1,6 +1,8 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, AlertCircle, X } from 'lucide-react';
+import { useAppStore } from '../../store/useAppStore';
+import { translations } from '../../i18n';
 
 export type ToastType = 'success' | 'error';
 
@@ -25,6 +27,7 @@ export const useToast = (): ToastContextValue => {
 };
 
 export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const language = useAppStore((s) => s.language);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const dismiss = useCallback((id: string) => {
@@ -52,7 +55,8 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.2 }}
-              className={`pointer-events-auto flex items-center gap-3 px-4 py-2.5 rounded-xl border bg-[#121216]/95 backdrop-blur-md shadow-xl text-sm font-medium ${
+              role="status"
+              className={`pointer-events-auto flex items-center gap-3 max-w-full px-4 py-2.5 rounded-xl border bg-[#121216]/95 backdrop-blur-md shadow-xl text-sm font-medium ${
                 toast.type === 'success'
                   ? 'border-[#22C55E]/40 text-zinc-100'
                   : 'border-[#EF4444]/40 text-red-200'
@@ -63,12 +67,12 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               ) : (
                 <AlertCircle className="w-4 h-4 text-[#EF4444] shrink-0" />
               )}
-              <span>{toast.message}</span>
+              <span className="break-words min-w-0">{toast.message}</span>
               <button
                 type="button"
                 onClick={() => dismiss(toast.id)}
-                className="text-zinc-400 hover:text-white transition-colors"
-                aria-label="Close notification"
+                className="text-zinc-400 hover:text-white transition-colors shrink-0"
+                aria-label={translations[language].common.close}
               >
                 <X className="w-3.5 h-3.5" />
               </button>

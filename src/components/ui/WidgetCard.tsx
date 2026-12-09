@@ -4,6 +4,8 @@ import { Copy, Check, RotateCcw, Play, Settings, X } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { translations } from '../../i18n';
 import { useToast } from './ToastProvider';
+import { copyObsUrl, missingUsernameWarning, obsLinkMissingUsername } from '../../utils/obsUrl';
+import { ObsLinkActions } from './ObsLinkActions';
 
 interface WidgetCardProps {
   widgetId: string;
@@ -48,21 +50,25 @@ export const WidgetCard: React.FC<WidgetCardProps> = ({
   };
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(obsUrl);
-      setCopied(true);
-      showToast(t.common.copied, 'success');
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      showToast(t.common.copied, 'success');
+    const r = await copyObsUrl(obsUrl);
+    if (!r.ok) {
+      showToast(
+        language === 'ar' ? `تعذّر النسخ (${r.error ?? ''})` : language === 'fr' ? `Copie impossible (${r.error ?? ''})` : `Copy failed (${r.error ?? ''})`,
+        'error',
+      );
+      return;
     }
+    setCopied(true);
+    if (obsLinkMissingUsername(obsUrl)) showToast(missingUsernameWarning(language), 'error');
+    else showToast(t.common.copied, 'success');
+    setTimeout(() => setCopied(false), 1800);
   };
 
   const handleTest = () => {
     if (onTest) {
       onTest();
     }
-    showToast(t.common.testSent, 'success');
+    showToast(`${t.common.testSent} (SIMULATED)`, 'success');
   };
 
   const handleReset = () => {
@@ -80,9 +86,9 @@ export const WidgetCard: React.FC<WidgetCardProps> = ({
 
         {/* Header */}
         <div className="flex items-center justify-between px-4 pt-3 pb-2">
-          <div className="flex items-center gap-2 text-sm font-semibold text-zinc-100">
-            <span className="text-[#E50914]">{icon}</span>
-            <span>{title}</span>
+          <div className="flex items-center gap-2 text-sm font-semibold text-zinc-100 min-w-0">
+            <span className="text-[#E50914] shrink-0">{icon}</span>
+            <span className="truncate">{title}</span>
           </div>
           {extraControls}
         </div>
@@ -108,7 +114,7 @@ export const WidgetCard: React.FC<WidgetCardProps> = ({
             dir="ltr"
             value={obsUrl}
             onClick={(e) => (e.target as HTMLInputElement).select()}
-            className="flex-1 min-w-[160px] px-3 py-1.5 rounded-lg bg-[#18181E] border border-[#1F1F26] text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#E50914]/60"
+            className="order-last w-full sm:order-none sm:w-auto sm:flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-[#18181E] border border-[#1F1F26] text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#E50914]/60"
           />
 
           {showReset && (
@@ -130,9 +136,11 @@ export const WidgetCard: React.FC<WidgetCardProps> = ({
               aria-label={t.common.test}
               className="w-8 h-8 rounded-full bg-gradient-to-br from-[#F5B700] to-[#D99B16] hover:brightness-110 text-black flex items-center justify-center shadow-gold transition-transform active:scale-95"
             >
-              <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+              <Play className="w-3.5 h-3.5 fill-current ms-0.5" />
             </button>
           )}
+
+          <ObsLinkActions url={obsUrl} hideCopy compact />
 
           <button
             type="button"
@@ -175,12 +183,13 @@ export const WidgetCard: React.FC<WidgetCardProps> = ({
               <div className="flex items-center justify-between px-5 py-4 border-b border-[#1F1F26]">
                 <div>
                   <h3 className="text-base font-bold text-white">{t.widgetSettings.title}</h3>
-                  <p className="text-xs text-zinc-400">{title}</p>
+                  <p className="text-xs text-zinc-400 truncate">{title}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSettingsOpen(false)}
-                  className="p-1.5 rounded-lg bg-[#18181E] text-zinc-400 hover:text-white"
+                  aria-label={t.common.close}
+                  className="p-1.5 rounded-lg bg-[#18181E] text-zinc-400 hover:text-white shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -262,6 +271,7 @@ export const WidgetCard: React.FC<WidgetCardProps> = ({
                       <span className="text-sm text-zinc-200">{t.widgetSettings.showAvatar}</span>
                       <button
                         type="button"
+                        aria-pressed={config.showAvatar}
                         onClick={() =>
                           updateWidgetConfig(widgetId, { showAvatar: !config.showAvatar })
                         }
@@ -282,6 +292,7 @@ export const WidgetCard: React.FC<WidgetCardProps> = ({
                       <span className="text-sm text-zinc-200">{t.widgetSettings.soundEnabled}</span>
                       <button
                         type="button"
+                        aria-pressed={config.soundEnabled}
                         onClick={() =>
                           updateWidgetConfig(widgetId, { soundEnabled: !config.soundEnabled })
                         }

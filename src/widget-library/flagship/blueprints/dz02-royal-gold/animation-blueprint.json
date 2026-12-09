@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz02-royal-gold-gift",
+  "designName": "DZ-02 Royal Gold Gift Alert",
+  "sourceArtwork": "src/assets/dz02-royal-gold-gift-frame.webp (1600x521, flattened transparent WebP)",
+  "baseArtwork": "src/assets/dz02-royal-gold-base.webp (movable-element polygons erased from alpha; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Royal luxury / golden gift ceremony",
+    "materials": [
+      "polished gold",
+      "red satin ribbon",
+      "ruby gemstones",
+      "black glass banner",
+      "golden feathers"
+    ],
+    "geometry": "Ornate scrollwork banner; golden gift box with red bow anchored left amid feathers; large circular avatar portal right crowned with ruby crown; golden wing behind portal; ruby pendants top/bottom of portal.",
+    "lighting": "Warm gold reflections travel along scroll borders; rubies are secondary light points.",
+    "colors": {
+      "primary": "#F5B700",
+      "deep": "#92400E",
+      "accent": "#FEF08A",
+      "ruby": "#E11D48"
+    },
+    "avatarSlot": {
+      "centerPct": [
+        77.5,
+        55.5
+      ],
+      "diameterPctWidth": 17.8
+    },
+    "textZone": {
+      "xPct": [
+        26.5,
+        65.5
+      ],
+      "yPct": [
+        35,
+        80
+      ],
+      "opticalCenterXPct": 46
+    },
+    "footprint": "Rendered at 74% container width = 1.13x DZ-01 height (harmonized).",
+    "stationary": [
+      "black glass banner",
+      "text block",
+      "sender avatar photo"
+    ],
+    "movementOpportunities": [
+      "gift box assembly bounces/glows about its base",
+      "right wing feathers illuminate/expand",
+      "crown floats and rubies activate",
+      "metallic light travels ornate scroll border to avatar"
+    ]
+  },
+  "animationPersonality": "Festive royal ceremony. Warmer, richer, faster than DZ-01; energy originates at gift box, travels the golden border, crowns the sender avatar. Intensity scales with real gift value.",
+  "movableElements": [
+    {
+      "id": "giftBox",
+      "label": "Golden gift box + red bow + surrounding feathers",
+      "polygonPct": [
+        [
+          0,
+          60
+        ],
+        [
+          2,
+          28
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          23,
+          22
+        ],
+        [
+          25,
+          45
+        ],
+        [
+          22,
+          72
+        ],
+        [
+          13,
+          82
+        ],
+        [
+          2,
+          74
+        ]
+      ],
+      "transformOriginPct": [
+        13.5,
+        74
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "yPct": -0.6,
+        "scale": 1.008,
+        "durationSec": 3.4,
+        "delaySec": 0,
+        "brightnessPeak": 1.16,
+        "easing": "easeInOut",
+        "repeat": "mirror"
+      },
+      "event": {
+        "rotateDeg": -1.5,
+        "yPct": -2.2,
+        "scale": 1.035,
+        "durationSec": 1.15,
+        "delaySec": 0,
+        "brightnessPeak": 1.48,
+        "easing": "easeOut",
+        "returnTo": "idle"
+      },
+      "notes": "Bounces about base on gift; origin of coins."
+    },
+    {
+      "id": "rightWing",
+      "label": "Golden wing behind avatar portal",
+      "polygonPct": [
+        [
+          86,
+          46
+        ],
+        [
+          92,
+          8
+        ],
+        [
+          100,
+          10
+        ],
+        [
+          100,
+          60
+        ],
+        [
+          94,
+          88
+        ],
+        [
+          87,
+          74
+        ]
+      ],
+      "transformOriginPct": [
+        88,
+        56
+      ],
+      "idle": {
+        "rotateDeg": 2.6,
+        "yPct": 0,
+        "scale": 1.016,
+        "durationSec": 3.6,
+        "delaySec": 0.3,
+        "brightnessPeak": 1.26,
+        "easing": "easeInOut",
+        "repeat": "mirror"
+      },
+      "event": {
+        "rotateDeg": 6.5,
+        "yPct": 0,
+        "scale": 1.055,
+        "durationSec": 1.4,
+        "delaySec": 0.25,
+        "brightnessPeak": 1.62,
+        "easing": "easeOut",
+        "returnTo": "idle"
+      },
+      "notes": "Feather illumination via brightness + expansion about portal joint."
+    },
+    {
+      "id": "crown",
+      "label": "Ruby crown above avatar portal",
+      "polygonPct": [
+        [
+          68,
+          32
+        ],
+        [
+          69,
+          8
+        ],
+        [
+          77.5,
+          1
+        ],
+        [
+          86,
+          8
+        ],
+        [
+          87,
+          32
+        ],
+        [
+          77.5,
+          25
+        ]
+      ],
+      "transformOriginPct": [
+        77.5,
+        29
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "yPct": -1.7,
+        "scale": 1.014,
+        "durationSec": 3.6,
+        "delaySec": 0.15,
+        "brightnessPeak": 1.24,
+        "easing": "easeInOut",
+        "repeat": "mirror"
+      },
+      "event": {
+        "rotateDeg": 0,
+        "yPct": -3.6,
+        "scale": 1.04,
+        "durationSec": 1.35,
+        "delaySec": 0.4,
+        "brightnessPeak": 1.65,
+        "easing": "easeOut",
+        "returnTo": "idle"
+      },
+      "notes": "Crown activation: float + ruby glint."
+    },
+    {
+      "id": "bottomRuby",
+      "label": "Ruby pendant below avatar portal",
+      "polygonPct": [
+        [
+          74,
+          88
+        ],
+        [
+          77.5,
+          80
+        ],
+        [
+          81,
+          88
+        ],
+        [
+          77.5,
+          97
+        ]
+      ],
+      "transformOriginPct": [
+        77.5,
+        88
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "yPct": 0,
+        "scale": 1.03,
+        "durationSec": 3.0,
+        "delaySec": 0.9,
+        "brightnessPeak": 1.5,
+        "easing": "easeInOut",
+        "repeat": "mirror"
+      },
+      "event": {
+        "rotateDeg": 0,
+        "yPct": 0,
+        "scale": 1.13,
+        "durationSec": 1.1,
+        "delaySec": 0.7,
+        "brightnessPeak": 1.95,
+        "easing": "easeOut",
+        "returnTo": "idle"
+      },
+      "notes": "Final ruby in cascade."
+    }
+  ],
+  "gems": [
+    {
+      "id": "crownRuby",
+      "xPct": 77.5,
+      "yPct": 19,
+      "sizeEm": 2.9,
+      "delaySec": 0.45
+    },
+    {
+      "id": "bottomRubyGem",
+      "xPct": 77.5,
+      "yPct": 88,
+      "sizeEm": 2.6,
+      "delaySec": 0.75
+    },
+    {
+      "id": "giftScrollRuby",
+      "xPct": 14,
+      "yPct": 76,
+      "sizeEm": 2.2,
+      "delaySec": 0.1
+    },
+    {
+      "id": "bannerRuby",
+      "xPct": 43,
+      "yPct": 84,
+      "sizeEm": 2.0,
+      "delaySec": 0.55
+    },
+    {
+      "id": "ringRuby",
+      "xPct": 67,
+      "yPct": 36,
+      "sizeEm": 1.9,
+      "delaySec": 0.6
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 32.56",
+    "description": "Metallic light path along ornate top scroll border from gift box, around avatar portal, back along bottom scrollwork.",
+    "d": "M14 9.5 C30 5.5 48 8.5 66 9.5 A9.4 9.4 0 1 1 66 27.5 C48 29.5 28 29 12 25.5",
+    "idleDurationSec": 6.0,
+    "eventDurationSec": 1.35,
+    "strokeWidthEm": 0.36
+  },
+  "idleAnimation": {
+    "effects": [
+      {
+        "name": "Metallic border reflection",
+        "detail": "Light circulates measured scroll-border path, 6s loop."
+      },
+      {
+        "name": "Wing feather illumination",
+        "detail": "Right wing rotates 2.6deg idle / 6.5deg event about portal joint with brightness cycle 3.6s (strengthened 2026-12-09 per user)."
+      },
+      {
+        "name": "Crown float + ruby glints",
+        "detail": "Crown floats; rubies glint sequentially with visible halo (enlarged sizeEm)."
+      },
+      {
+        "name": "Gift box gentle bob",
+        "detail": "Subtle 3.4s bob about base, ribbon highlights brighten."
+      },
+      {
+        "name": "Rising gold dust + breathing glow",
+        "detail": "Warm dust rises; glow breathes faster/stronger than DZ-01."
+      }
+    ],
+    "readability": "Text/avatar stationary; wing 2.6deg idle / 6.5deg event (intensity capped at 1.35x for transform), checked for clipping/ghosting at max amplitude."
+  },
+  "reactions": {
+    "gift": {
+      "sequence": [
+        "gift box bounce/glow, coins burst from box",
+        "metallic light travels border gift-to-avatar",
+        "crown activates, rubies cascade",
+        "wing expands/illuminates",
+        "avatar ring flare",
+        "return to idle"
+      ],
+      "durationSec": 1.5,
+      "intensity": "by giftLevels"
+    },
+    "follow": {
+      "sequence": [
+        "gentle crown glint + border light, no coin burst"
+      ],
+      "durationSec": 1.2,
+      "intensity": 0.7
+    },
+    "like": {
+      "sequence": [
+        "small ruby shimmer + short border pulse; likes coalesced by EventManager"
+      ],
+      "durationSec": 0.8,
+      "intensity": 0.45
+    },
+    "subscription": {
+      "sequence": [
+        "premium ceremony: crown + wing + double border wave, no invented gift value"
+      ],
+      "durationSec": 2.2,
+      "intensity": 1.3
+    }
+  },
+  "giftLevels": {
+    "configurable": true,
+    "valueSource": "Real giftCoins from event provider only; missing value = level 1. Never invent values.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "small",
+        "minCoins": 0,
+        "amplitude": 0.7,
+        "durationMultiplier": 0.85,
+        "coinParticles": 6,
+        "waves": 1,
+        "stages": [
+          "gift box glow",
+          "border light to avatar"
+        ]
+      },
+      {
+        "level": 2,
+        "name": "medium",
+        "minCoins": 10,
+        "amplitude": 0.9,
+        "durationMultiplier": 1,
+        "coinParticles": 10,
+        "waves": 1,
+        "stages": [
+          "gift box bounce",
+          "crown glint",
+          "border light"
+        ]
+      },
+      {
+        "level": 3,
+        "name": "large",
+        "minCoins": 100,
+        "amplitude": 1.1,
+        "durationMultiplier": 1.15,
+        "coinParticles": 14,
+        "waves": 1,
+        "stages": [
+          "gift box + wings",
+          "ruby cascade",
+          "border light"
+        ]
+      },
+      {
+        "level": 4,
+        "name": "premium",
+        "minCoins": 1000,
+        "amplitude": 1.3,
+        "durationMultiplier": 1.35,
+        "coinParticles": 20,
+        "waves": 2,
+        "stages": [
+          "gift box bounce",
+          "crown activation",
+          "wing illumination",
+          "second border wave"
+        ]
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minCoins": 10000,
+        "amplitude": 1.55,
+        "durationMultiplier": 1.6,
+        "coinParticles": 28,
+        "waves": 2,
+        "stages": [
+          "cinematic: box burst",
+          "crown + rubies cascade",
+          "wings expand",
+          "double border circulation",
+          "avatar portal flare"
+        ]
+      }
+    ],
+    "specialGifts": "Future: named special gifts may map to a level independent of coins via blueprint extension."
+  },
+  "leaderboardTransitions": {
+    "plan": "Entrant: border light travels to their avatar; champion (rank 1): crown activation + legendary-stage sequence at premium intensity. Ranking widgets get own blueprints."
+  },
+  "premium": "Level 4: multi-stage, second border wave, 20 coins.",
+  "legendary": "Level 5: cinematic multi-stage sequence, longest duration, wing expansion + ruby cascade + double circulation.",
+  "priority": {
+    "order": [
+      "legendary/major gifts",
+      "premium gifts/subscriptions",
+      "standard gifts",
+      "followers",
+      "likes",
+      "idle"
+    ],
+    "queue": "Existing engine EventManager prioritizes, dedupes gift streaks until repeatEnd, coalesces likes; widget renders current reaction only."
+  },
+  "requiredSeparatedAssets": {
+    "ideal": [
+      "gift box",
+      "right wing",
+      "crown",
+      "ruby pendants",
+      "scroll banner base"
+    ],
+    "substitute": "Flattened artwork: base asset has element polygons erased from alpha (scripts/make-animation-layers.py reads this blueprint); elements are masked duplicates of original artwork clipped to polygonPct about transformOriginPct. Rest state reconstructs original."
+  },
+  "implementation": {
+    "method": "React + framer-motion controls; masked layers + SVG border path + ruby points + coin burst, values imported from this JSON.",
+    "gpu": "transform/opacity/filter(brightness) only.",
+    "controls": "glowIntensity scales border/gem/flare; particles toggles dust/coins/glints; speed divides durations; idle=none/paused/reduced-motion = still."
+  },
+  "performance": {
+    "targetFps": 60,
+    "particleBudget": "<=10 idle dust; coins by level (6-28) one-shot",
+    "notes": "Masked layers are single images; no animated blur/layout."
+  }
+}

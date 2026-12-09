@@ -1,0 +1,591 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz12-comment-highlight",
+  "designName": "DZ-12 Comment Highlight",
+  "sourceArtwork": "src/assets/dz12-comment-highlight-frame.webp (1600x640 transparent WebP, flood-fill alpha from black bg with soft neon-glow fringe; original generated glossy dark glass chat speech bubble with hot-pink/magenta/violet neon rim and cyan highlights, speech tail bottom-left, empty circular avatar slot left merged into the bubble, completely empty dark violet glass text area right, large faceted pink heart gem in silver filigree overlapping the top-right rim, small crystal gems on the avatar ring and bottom-right corner; no text/people/logos/chat lines baked in)",
+  "baseArtwork": "src/assets/dz12-comment-highlight-base.webp (heart gem + ring/corner gem polygons erased; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "avatarSlot": {
+      "centerPct": [
+        15.2,
+        46.2
+      ],
+      "innerDiameterPctWidth": 19.2,
+      "note": "real comment author's avatar only (https-validated, initials fallback); never the streamer's image, never a random generated avatar",
+      "renderDiameterPctWidth": 18.6
+    },
+    "colors": {
+      "accent": "#FBCFE8",
+      "cyan": "#22D3EE",
+      "deep": "#2A0A2E",
+      "primary": "#EC4899",
+      "violet": "#A855F7"
+    },
+    "decorativeElements": [
+      "faceted pink heart gem with silver filigree",
+      "crystal gems on avatar ring",
+      "bottom-right corner crystals",
+      "neon rim reflections"
+    ],
+    "geometry": "Frame 1600x640 (aspect 2.50) rendered at 62% width centred = approx 1.17x DZ-01 height (harmonized footprint). Avatar slot: outer neon ring x2.4%-28.6%, y13.9%-80%; empty inner circle centre 15.2%x46.2%, inner diameter 19.2% of frame width (dynamic avatar rendered at 18.6% so it sits inside the ring). Bubble glass interior x28.6%-94.2%, top rim y15%-24%, bottom rim y73%-81%, right rim x94.2%-97.2%; speech tail tip approx 17.5%x93% below the avatar ring. Text zone x31%-91.5%, y27%-71%: label row approx y31%, name/@username row approx y42%, comment block y52%-70% (up to 2 lines, long comments shrink proportionally). Heart gem x86%-98.5%, y8%-44%, centre 92.5%x24%. Ring gems: avatar top-left 5.5%x28%, avatar bottom 22.5%x71%, heart-left 84%x20%, bottom-right corner 93%x75%.",
+    "lighting": "Neon energy is born at the heart gem, travels the measured bubble outline (top rim -> around the avatar ring -> speech tail -> bottom rim -> right rim) and returns to the heart; the heart pulses on the same beat the energy completes its circuit.",
+    "materials": [
+      "glossy dark violet glass",
+      "hot pink / magenta / violet neon tube rim",
+      "cyan neon accent light",
+      "faceted pink crystal heart gem",
+      "silver filigree setting",
+      "small crystal gems"
+    ],
+    "movementOpportunities": [
+      "whole bubble floats gently like a speech bubble rising",
+      "neon energy travels the measured bubble outline incl. avatar ring and tail",
+      "heart gem pulses on the same rhythm as the energy circuit",
+      "new comment reveals with a typing effect (word-by-word + caret) fitted to the chat idea",
+      "ring/corner gems glint in sequence as the energy passes them"
+    ],
+    "stationaryElements": [
+      "glass speech bubble body and tail",
+      "empty avatar ring (dynamic avatar above)",
+      "empty glass comment area (dynamic name/comment above)"
+    ],
+    "textZone": {
+      "bubbleXPct": [
+        31,
+        91.5
+      ],
+      "bubbleYPct": [
+        27,
+        71
+      ],
+      "commentYPct": [
+        52,
+        70
+      ],
+      "labelYPct": 31,
+      "nameYPct": 42,
+      "note": "label = settings.title, waiting text = settings.subtitle, name/@username/comment = real chat event layers; all type proportional to frame width, long Arabic/Latin comments wrap to 2 lines and shrink to fit inside the glass"
+    },
+    "theme": "Glass chat bubble comment highlight: neon-rimmed speech bubble with pink heart gem, empty avatar circle and empty glass comment area"
+  },
+  "animationPersonality": "One harmonized 3.2s speech-bubble beat: the whole glass bubble floats up and settles (speech rising), neon energy travels the measured bubble outline from the heart gem around the avatar ring and tail and back, the faceted pink heart gem pulses exactly on that same beat, and the ring/corner gems glint in sequence as the energy passes. A new real comment is the event: the bubble pops in, the heart beats stronger, one bright energy circuit runs, and the comment text types/reveals word-by-word with a blinking caret inside the glass. No competing decorative motions; every element shares the 3.2s rhythm.",
+  "movableElements": [
+    {
+      "event": {
+        "brightnessPeak": 1.45,
+        "delaySec": 0,
+        "durationSec": 1.0,
+        "rotateDeg": 0,
+        "scale": 1.07,
+        "xPct": 0,
+        "yPct": -0.3
+      },
+      "id": "heartGem",
+      "idle": {
+        "brightnessPeak": 1.22,
+        "delaySec": 0,
+        "durationSec": 3.2,
+        "rotateDeg": 0,
+        "scale": 1.035,
+        "xPct": 0,
+        "yPct": 0
+      },
+      "label": "Faceted pink heart gem top-right",
+      "polygonPct": [
+        [
+          86,
+          24
+        ],
+        [
+          87.5,
+          12
+        ],
+        [
+          91,
+          7.5
+        ],
+        [
+          94.5,
+          10
+        ],
+        [
+          97.5,
+          13
+        ],
+        [
+          98.8,
+          20
+        ],
+        [
+          97,
+          30
+        ],
+        [
+          93.5,
+          40
+        ],
+        [
+          91.5,
+          44.5
+        ],
+        [
+          89,
+          38
+        ],
+        [
+          86.5,
+          31
+        ]
+      ],
+      "transformOriginPct": [
+        92.5,
+        24
+      ]
+    },
+    {
+      "event": {
+        "brightnessPeak": 1.45,
+        "delaySec": 0.1,
+        "durationSec": 0.9,
+        "rotateDeg": 3,
+        "scale": 1.1,
+        "xPct": 0,
+        "yPct": -0.5
+      },
+      "id": "avatarGemTop",
+      "idle": {
+        "brightnessPeak": 1.25,
+        "delaySec": 0.8,
+        "durationSec": 3.2,
+        "rotateDeg": 0,
+        "scale": 1.06,
+        "xPct": 0,
+        "yPct": -0.3
+      },
+      "label": "Crystal gem on avatar ring top-left",
+      "polygonPct": [
+        [
+          3.8,
+          28
+        ],
+        [
+          5.5,
+          24.5
+        ],
+        [
+          7.2,
+          28
+        ],
+        [
+          5.5,
+          31.5
+        ]
+      ],
+      "transformOriginPct": [
+        5.5,
+        28
+      ]
+    },
+    {
+      "event": {
+        "brightnessPeak": 1.42,
+        "delaySec": 0.2,
+        "durationSec": 0.9,
+        "rotateDeg": -3,
+        "scale": 1.09,
+        "xPct": 0,
+        "yPct": -0.5
+      },
+      "id": "avatarGemBottom",
+      "idle": {
+        "brightnessPeak": 1.22,
+        "delaySec": 1.6,
+        "durationSec": 3.2,
+        "rotateDeg": 0,
+        "scale": 1.05,
+        "xPct": 0,
+        "yPct": -0.3
+      },
+      "label": "Crystal gems on avatar ring bottom",
+      "polygonPct": [
+        [
+          19.5,
+          71
+        ],
+        [
+          21.5,
+          66.5
+        ],
+        [
+          24.5,
+          67.5
+        ],
+        [
+          25,
+          72
+        ],
+        [
+          22.5,
+          75.5
+        ],
+        [
+          20,
+          74.5
+        ]
+      ],
+      "transformOriginPct": [
+        22.5,
+        71
+      ]
+    },
+    {
+      "event": {
+        "brightnessPeak": 1.42,
+        "delaySec": 0.3,
+        "durationSec": 0.9,
+        "rotateDeg": 3,
+        "scale": 1.09,
+        "xPct": 0,
+        "yPct": -0.5
+      },
+      "id": "cornerCrystals",
+      "idle": {
+        "brightnessPeak": 1.22,
+        "delaySec": 2.4,
+        "durationSec": 3.2,
+        "rotateDeg": 0,
+        "scale": 1.05,
+        "xPct": 0,
+        "yPct": -0.3
+      },
+      "label": "Crystals on bubble bottom-right corner",
+      "polygonPct": [
+        [
+          90.5,
+          75
+        ],
+        [
+          93,
+          70.5
+        ],
+        [
+          95.5,
+          72
+        ],
+        [
+          95,
+          77.5
+        ],
+        [
+          92,
+          78.5
+        ]
+      ],
+      "transformOriginPct": [
+        93,
+        75
+      ]
+    }
+  ],
+  "idleAnimation": [
+    {
+      "direction": "up",
+      "durationMs": 3200,
+      "easing": "easeInOut",
+      "element": "bubbleBody+heartGem",
+      "endState": "idle",
+      "glowIntensity": 88,
+      "movement": "float+pulse",
+      "note": "whole glass bubble floats gently (speech rising) on the single 3.2s beat; heart gem pulses on the same beat",
+      "particleBehavior": "pink sparkles when particles on",
+      "speed": "slow",
+      "startState": "idle"
+    },
+    {
+      "direction": "counterclockwise",
+      "durationMs": 6400,
+      "easing": "linear",
+      "element": "framePath",
+      "endState": "idle",
+      "glowIntensity": 88,
+      "movement": "light dash along bubble outline",
+      "note": "neon energy travels the measured bubble outline: heart -> top rim -> avatar ring -> speech tail -> bottom rim -> right rim -> heart, one circuit per two beats",
+      "particleBehavior": "none",
+      "speed": "slow",
+      "startState": "idle"
+    },
+    {
+      "direction": "clockwise",
+      "durationMs": 3200,
+      "easing": "easeInOut",
+      "element": "gems",
+      "endState": "idle",
+      "glowIntensity": 80,
+      "movement": "glint cascade",
+      "note": "ring/corner gems glint in sequence (avatar top -> avatar bottom -> corner -> heart) as the energy passes, same 3.2s beat",
+      "particleBehavior": "few sparkles",
+      "speed": "slow",
+      "startState": "idle"
+    }
+  ],
+  "reactions": {
+    "chat": {
+      "direction": "up",
+      "durationMs": 1400,
+      "easing": "easeOut",
+      "element": "bubbleBody+heartGem+framePath+commentText",
+      "endState": "idle",
+      "glowIntensity": 100,
+      "movement": "pop+circuit+typing reveal",
+      "note": "PRIMARY event: new real comment pops the bubble in, heart beats stronger, one bright energy circuit, author avatar/name reveal, comment types word-by-word with caret",
+      "particleBehavior": "pink sparkles + small hearts",
+      "speed": "medium",
+      "startState": "idle"
+    },
+    "follow": {
+      "direction": "outward",
+      "durationMs": 1000,
+      "easing": "easeInOut",
+      "element": "heartGem+gems",
+      "endState": "idle",
+      "glowIntensity": 95,
+      "movement": "pulse",
+      "note": "real new follow: heart beats once brighter, bubble unchanged, highlighted comment stays",
+      "particleBehavior": "sparkle burst",
+      "speed": "medium",
+      "startState": "idle"
+    },
+    "gift": {
+      "direction": "outward",
+      "durationMs": 1000,
+      "easing": "easeInOut",
+      "element": "heartGem+gems",
+      "endState": "idle",
+      "glowIntensity": 80,
+      "movement": "shimmer",
+      "note": "heart/gem shimmer scaled by real gift value only; gifts never replace the highlighted comment",
+      "particleBehavior": "sparkles scaled by level",
+      "speed": "medium",
+      "startState": "idle"
+    },
+    "like": {
+      "direction": "outward",
+      "durationMs": 900,
+      "easing": "easeInOut",
+      "element": "heartGem",
+      "endState": "idle",
+      "glowIntensity": 65,
+      "movement": "shimmer",
+      "note": "soft heart shimmer only; likes never replace the highlighted comment",
+      "particleBehavior": "few sparkles",
+      "speed": "medium",
+      "startState": "idle"
+    },
+    "subscription": {
+      "direction": "counterclockwise",
+      "durationMs": 1200,
+      "easing": "easeInOut",
+      "element": "heartGem+framePath",
+      "endState": "idle",
+      "glowIntensity": 98,
+      "movement": "pulse+circuit",
+      "note": "premium heart pulse + full energy circuit; comment stays",
+      "particleBehavior": "sparkles",
+      "speed": "medium",
+      "startState": "idle"
+    }
+  },
+  "giftLevels": {
+    "applies": true,
+    "levels": [
+      {
+        "amplitude": 0.7,
+        "coinParticles": 4,
+        "durationMultiplier": 1,
+        "level": 1,
+        "minCoins": 0,
+        "name": "small",
+        "waves": 1
+      },
+      {
+        "amplitude": 0.85,
+        "coinParticles": 6,
+        "durationMultiplier": 1.1,
+        "level": 2,
+        "minCoins": 10,
+        "name": "medium",
+        "waves": 1
+      },
+      {
+        "amplitude": 1,
+        "coinParticles": 8,
+        "durationMultiplier": 1.25,
+        "level": 3,
+        "minCoins": 100,
+        "name": "large",
+        "waves": 1
+      },
+      {
+        "amplitude": 1.15,
+        "coinParticles": 12,
+        "durationMultiplier": 1.5,
+        "level": 4,
+        "minCoins": 1000,
+        "name": "premium",
+        "waves": 2
+      },
+      {
+        "amplitude": 1.3,
+        "coinParticles": 16,
+        "durationMultiplier": 1.8,
+        "level": 5,
+        "minCoins": 10000,
+        "name": "legendary",
+        "waves": 2
+      }
+    ],
+    "note": "shimmer amplitude only; gifts never change or replace the highlighted comment"
+  },
+  "leaderboardTransitions": {
+    "champion": {
+      "direction": "counterclockwise",
+      "durationMs": 3200,
+      "easing": "easeInOut",
+      "element": "heartGem+framePath",
+      "endState": "idle",
+      "glowIntensity": 88,
+      "movement": "pulse+circuit",
+      "note": "highlighted comment held: heart pulse + energy circuit keep it alive without flicker",
+      "particleBehavior": "few sparkles",
+      "speed": "slow",
+      "startState": "idle"
+    },
+    "enterRanking": {
+      "direction": "up",
+      "durationMs": 1400,
+      "easing": "easeOut",
+      "element": "commentText",
+      "endState": "idle",
+      "glowIntensity": 100,
+      "movement": "typing reveal",
+      "note": "new comment enters: bubble pop + typing reveal",
+      "particleBehavior": "sparkles",
+      "speed": "medium",
+      "startState": "idle"
+    },
+    "plan": "No leaderboard; a new real comment replaces the highlighted one with pop + typing reveal, older comments are not queued or invented."
+  },
+  "premium": {
+    "direction": "outward",
+    "durationMs": 1200,
+    "easing": "easeInOut",
+    "element": "heartGem",
+    "endState": "idle",
+    "glowIntensity": 98,
+    "movement": "pulse",
+    "note": "subscription heart pulse + energy circuit",
+    "particleBehavior": "sparkles",
+    "speed": "medium",
+    "startState": "idle"
+  },
+  "legendary": {
+    "direction": "outward",
+    "durationMs": 1500,
+    "easing": "easeInOut",
+    "element": "heartGem+gems",
+    "endState": "idle",
+    "glowIntensity": 100,
+    "movement": "burst",
+    "note": "legendary gift heart burst (comment stays highlighted)",
+    "particleBehavior": "sparkle confetti",
+    "speed": "medium",
+    "startState": "idle"
+  },
+  "priority": [
+    "chat",
+    "legendaryGift",
+    "premiumGift",
+    "subscription",
+    "gift",
+    "follow",
+    "like",
+    "idle"
+  ],
+  "requiredSeparatedAssets": [
+    "faceted pink heart gem (masked duplicate layer)",
+    "avatar ring crystal gems (masked duplicate layers)",
+    "bottom-right corner crystals (masked duplicate layer)",
+    "dynamic avatar/name/comment layers (never baked in)"
+  ],
+  "implementation": "Masked duplicate artwork layers clipped to measured heart/gem polygons; latest real chat event only (sim.comment set in OBS/studio only on chat events with real author avatar/displayName/@username/message; other event types only shimmer and never replace the comment); label from settings.title and waiting text from settings.subtitle travel as label=/waiting= in the OBS URL; live mode with no comment yet shows the waiting state and invents nothing; non-live preview with no comment shows a labelled SIMULATED Arabic comment; typing reveal is word-by-word (Arabic shaping safe) with caret, capped duration, still/reduced-motion shows full text immediately; transform/opacity/filter only.",
+  "performance": "GPU transform/opacity/filter; typing uses CSS/framer stagger only, no timers; paused/reduced-motion/idle=none = still with full comment visible; target 60fps.",
+  "gems": [
+    {
+      "delaySec": 0,
+      "id": "heart",
+      "sizeEm": 1.9,
+      "xPct": 92.5,
+      "yPct": 24
+    },
+    {
+      "delaySec": 0.8,
+      "id": "avatarTop",
+      "sizeEm": 1.2,
+      "xPct": 5.5,
+      "yPct": 28
+    },
+    {
+      "delaySec": 1.6,
+      "id": "avatarBottom",
+      "sizeEm": 1.3,
+      "xPct": 22.5,
+      "yPct": 71
+    },
+    {
+      "delaySec": 2.4,
+      "id": "corner",
+      "sizeEm": 1.2,
+      "xPct": 93,
+      "yPct": 75
+    },
+    {
+      "delaySec": 0.4,
+      "id": "rimSparkle",
+      "sizeEm": 1.0,
+      "xPct": 24.5,
+      "yPct": 16
+    }
+  ],
+  "framePath": {
+    "d": "M92,6.8 H27 A13,13 0 1,0 26,30.5 L20.5,35.8 L17.6,37.2 L21,31.8 H90 Q96,31.8 96,25.5 V13 Q96,6.8 92,6.8 Z",
+    "description": "Energy travels the measured bubble outline from the heart gem: top rim leftwards, around the avatar ring (centre 15.5,18.8 r13), down to the speech tail tip, along the bottom rim, up the right rim back to the heart.",
+    "eventDurationSec": 1.3,
+    "idleDurationSec": 6.4,
+    "strokeWidthEm": 0.32,
+    "viewBox": "0 0 100 40"
+  },
+  "commentRhythm": {
+    "durationSec": 3.2,
+    "note": "one harmonized 3.2s beat: bubble float + heart pulse + gem cascade; energy circuit = two beats (6.4s); new comment typing reveal capped at 1.6s",
+    "typingMaxSec": 1.6
+  },
+  "bubble": {
+    "avatarCenterPct": [
+      15.2,
+      46.2
+    ],
+    "avatarDiameterPctWidth": 18.6,
+    "commentCenterYPct": 61,
+    "heartCenterPct": [
+      92.5,
+      24
+    ],
+    "labelYPct": 31,
+    "nameYPct": 42,
+    "note": "measured geometry consumed by CommentHighlight.tsx; avatar/name/comment are dynamic layers",
+    "textZoneXPct": [
+      31,
+      91.5
+    ]
+  }
+}

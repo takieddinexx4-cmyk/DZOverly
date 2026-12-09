@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz01-ice-dragon-follow",
+  "designName": "DZ-01 Ice Dragon Follow Alert",
+  "sourceArtwork": "src/assets/dz01-ice-dragon-frame.webp (1600x340, flattened transparent WebP)",
+  "baseArtwork": "src/assets/dz01-ice-dragon-base.webp (same artwork with movable-element polygons erased from alpha; see scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Ice dragon / crystal royalty",
+    "materials": [
+      "blue crystal",
+      "ice glass",
+      "polished silver-blue metal",
+      "sapphire gems"
+    ],
+    "geometry": "Long horizontal glass banner; crystal wing clusters anchored at both ends; circular avatar portal right with small ice crown above; diamond gems centred on top and bottom rails.",
+    "lighting": "Cold blue rim light, brightest along lower rail and wing facets; light reads left-to-right toward avatar portal.",
+    "colors": {
+      "primary": "#38BDF8",
+      "deep": "#1D4ED8",
+      "accent": "#E0F2FE",
+      "heart": "#FB7185"
+    },
+    "avatarSlot": {
+      "centerPct": [
+        81.3,
+        55.6
+      ],
+      "diameterPctWidth": 11.1
+    },
+    "textZone": {
+      "xPct": [
+        17.5,
+        69.5
+      ],
+      "yPct": [
+        38,
+        74
+      ],
+      "opticalCenterXPct": 43.5
+    },
+    "stationary": [
+      "glass banner",
+      "text block",
+      "avatar photo (never covered/distorted)"
+    ],
+    "movementOpportunities": [
+      "wing clusters rotate about their banner joints",
+      "crown floats above portal",
+      "rail gems activate sequentially",
+      "energy circulates along actual rail geometry into avatar ring"
+    ]
+  },
+  "animationPersonality": "Calm, elegant, crystalline. Slow refraction and sequential gem activation; never bouncy or fiery. Follow reaction travels from wings inward to the follower's avatar.",
+  "movableElements": [
+    {
+      "id": "leftWing",
+      "label": "Left crystal wing cluster",
+      "polygonPct": [
+        [
+          0,
+          16
+        ],
+        [
+          6,
+          28
+        ],
+        [
+          11,
+          34
+        ],
+        [
+          10,
+          54
+        ],
+        [
+          13,
+          72
+        ],
+        [
+          10,
+          86
+        ],
+        [
+          3,
+          80
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "transformOriginPct": [
+        11,
+        55
+      ],
+      "idle": {
+        "rotateDeg": -2.4,
+        "yPct": 0,
+        "scale": 1.014,
+        "durationSec": 4.2,
+        "delaySec": 0,
+        "brightnessPeak": 1.24,
+        "easing": "easeInOut",
+        "repeat": "mirror"
+      },
+      "event": {
+        "rotateDeg": -6.0,
+        "yPct": 0,
+        "scale": 1.05,
+        "durationSec": 1.5,
+        "delaySec": 0.05,
+        "brightnessPeak": 1.58,
+        "easing": "easeOut",
+        "returnTo": "idle"
+      },
+      "notes": "Rotates about banner joint; tip sweeps up on follow."
+    },
+    {
+      "id": "rightWing",
+      "label": "Right crystal wing cluster",
+      "polygonPct": [
+        [
+          88.5,
+          40
+        ],
+        [
+          99,
+          24
+        ],
+        [
+          100,
+          46
+        ],
+        [
+          96,
+          70
+        ],
+        [
+          90,
+          84
+        ],
+        [
+          88.5,
+          62
+        ]
+      ],
+      "transformOriginPct": [
+        87,
+        56
+      ],
+      "idle": {
+        "rotateDeg": 2.4,
+        "yPct": 0,
+        "scale": 1.014,
+        "durationSec": 4.2,
+        "delaySec": 0.35,
+        "brightnessPeak": 1.24,
+        "easing": "easeInOut",
+        "repeat": "mirror"
+      },
+      "event": {
+        "rotateDeg": 6.0,
+        "yPct": 0,
+        "scale": 1.05,
+        "durationSec": 1.5,
+        "delaySec": 0.05,
+        "brightnessPeak": 1.58,
+        "easing": "easeOut",
+        "returnTo": "idle"
+      },
+      "notes": "Mirror of left wing, slight phase offset so motion feels organic."
+    },
+    {
+      "id": "crown",
+      "label": "Ice crown above avatar portal",
+      "polygonPct": [
+        [
+          74.5,
+          29
+        ],
+        [
+          76.5,
+          12
+        ],
+        [
+          81.3,
+          3
+        ],
+        [
+          86,
+          12
+        ],
+        [
+          88,
+          29
+        ],
+        [
+          81.3,
+          24
+        ]
+      ],
+      "transformOriginPct": [
+        81.3,
+        27
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "yPct": -1.6,
+        "scale": 1.012,
+        "durationSec": 3.8,
+        "delaySec": 0.2,
+        "brightnessPeak": 1.24,
+        "easing": "easeInOut",
+        "repeat": "mirror"
+      },
+      "event": {
+        "rotateDeg": 0,
+        "yPct": -3.4,
+        "scale": 1.035,
+        "durationSec": 1.3,
+        "delaySec": 0.35,
+        "brightnessPeak": 1.6,
+        "easing": "easeOut",
+        "returnTo": "idle"
+      },
+      "notes": "Floats vertically; gems brighten on event."
+    },
+    {
+      "id": "topGem",
+      "label": "Top rail diamond gem",
+      "polygonPct": [
+        [
+          45.8,
+          32
+        ],
+        [
+          49,
+          19
+        ],
+        [
+          52.2,
+          32
+        ],
+        [
+          49,
+          41
+        ]
+      ],
+      "transformOriginPct": [
+        49,
+        30
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "yPct": 0,
+        "scale": 1.03,
+        "durationSec": 3.2,
+        "delaySec": 0.6,
+        "brightnessPeak": 1.45,
+        "easing": "easeInOut",
+        "repeat": "mirror"
+      },
+      "event": {
+        "rotateDeg": 0,
+        "yPct": 0,
+        "scale": 1.12,
+        "durationSec": 1.1,
+        "delaySec": 0.45,
+        "brightnessPeak": 1.9,
+        "easing": "easeOut",
+        "returnTo": "idle"
+      },
+      "notes": "Sequential activation after wings."
+    },
+    {
+      "id": "bottomGem",
+      "label": "Bottom rail diamond gem",
+      "polygonPct": [
+        [
+          45.8,
+          79
+        ],
+        [
+          49,
+          67
+        ],
+        [
+          52.2,
+          79
+        ],
+        [
+          49,
+          89
+        ]
+      ],
+      "transformOriginPct": [
+        49,
+        78
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "yPct": 0,
+        "scale": 1.03,
+        "durationSec": 3.2,
+        "delaySec": 1.4,
+        "brightnessPeak": 1.45,
+        "easing": "easeInOut",
+        "repeat": "mirror"
+      },
+      "event": {
+        "rotateDeg": 0,
+        "yPct": 0,
+        "scale": 1.12,
+        "durationSec": 1.1,
+        "delaySec": 0.65,
+        "brightnessPeak": 1.9,
+        "easing": "easeOut",
+        "returnTo": "idle"
+      },
+      "notes": "Activates after top gem, energy continues to portal."
+    }
+  ],
+  "gems": [
+    {
+      "id": "crownGem",
+      "xPct": 81.3,
+      "yPct": 13,
+      "sizeEm": 2.5,
+      "delaySec": 0.85
+    },
+    {
+      "id": "topRailGem",
+      "xPct": 49,
+      "yPct": 30,
+      "sizeEm": 2.8,
+      "delaySec": 0.45
+    },
+    {
+      "id": "bottomRailGem",
+      "xPct": 49,
+      "yPct": 78,
+      "sizeEm": 2.5,
+      "delaySec": 0.65
+    },
+    {
+      "id": "leftWingGem",
+      "xPct": 8,
+      "yPct": 72,
+      "sizeEm": 2.0,
+      "delaySec": 0.15
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 21.25",
+    "description": "Energy path following top rail, around avatar portal ring, back along bottom rail (measured geometry, not a rectangle).",
+    "d": "M11 7.2 L45.8 6.4 L49 4.6 L52.2 6.4 L74 6.2 A6.2 6.2 0 1 1 74 17.4 L52.2 16.6 L49 18.4 L45.8 16.6 L11 17.2",
+    "idleDurationSec": 7.5,
+    "eventDurationSec": 1.6,
+    "strokeWidthEm": 0.32
+  },
+  "idleAnimation": {
+    "effects": [
+      {
+        "name": "Crystal wing breathing",
+        "detail": "Wing clusters rotate ±2.4deg about joints on independent 4.2s mirror cycles with phase offset (strengthened 2026-12-09 per user: clearly perceptible)."
+      },
+      {
+        "name": "Refraction sweep",
+        "detail": "Icy light sweep clipped to banner glass, slow, low opacity."
+      },
+      {
+        "name": "Sequential gem glow",
+        "detail": "Rail/crown gems brighten in sequence with visible halo/refraction (staggered delays, enlarged sizeEm)."
+      },
+      {
+        "name": "Energy circulation",
+        "detail": "Dashed light travels the measured frame path into avatar ring, 7.5s loop."
+      },
+      {
+        "name": "Frost sparkles + breathing glow",
+        "detail": "Sparse drifting frost; outer glow breathes slowly. Particles toggle controls sparkles."
+      }
+    ],
+    "readability": "Text/avatar stationary; wing amplitude ±2.4deg idle / ±6.0deg event, checked for clipping/ghosting at max amplitude."
+  },
+  "reactions": {
+    "follow": {
+      "sequence": [
+        "wings expand/flutter about joints",
+        "energy path pulses wings-to-portal",
+        "top gem then bottom gem then crown activate",
+        "avatar ring portal flare + small hearts beside avatar",
+        "return to idle"
+      ],
+      "durationSec": 1.7,
+      "intensity": 1
+    },
+    "like": {
+      "sequence": [
+        "small gem shimmer + short energy pulse, accumulated/coalesced by EventManager, no full sequence per like"
+      ],
+      "durationSec": 0.8,
+      "intensity": 0.45
+    },
+    "subscription": {
+      "sequence": [
+        "follow sequence at premium intensity, crown floats higher, second energy circulation"
+      ],
+      "durationSec": 2.4,
+      "intensity": 1.35
+    },
+    "gift": {
+      "sequence": [
+        "not this widget's primary event; if routed here, premium crystal activation"
+      ],
+      "durationSec": 2.0,
+      "intensity": 1.2
+    }
+  },
+  "giftLevels": {
+    "applies": false,
+    "note": "DZ-01 is a follow alert; gift scaling lives in DZ-02 blueprint. No gift values invented."
+  },
+  "leaderboardTransitions": {
+    "plan": "When used in ranking context: entrant avatar scales into portal, gems activate in rank order, champion triggers subscription-level sequence. Ranking widgets get own blueprints."
+  },
+  "premium": "Subscription intensity 1.35 with second frame-path circulation.",
+  "legendary": "Reserved: full wing expansion + sequential gem cascade + portal ring burst (only for explicitly premium events).",
+  "priority": {
+    "order": [
+      "legendary/major gifts",
+      "premium gifts/subscriptions",
+      "standard gifts",
+      "followers",
+      "likes",
+      "idle"
+    ],
+    "queue": "Existing engine EventManager prioritizes/coalesces; this widget only renders the current event reaction."
+  },
+  "requiredSeparatedAssets": {
+    "ideal": [
+      "left wing",
+      "right wing",
+      "crown",
+      "rail gems",
+      "banner base"
+    ],
+    "substitute": "Flattened artwork: base asset has element polygons erased from alpha (scripts/make-animation-layers.py reads this blueprint); each element is a masked duplicate of original artwork clipped to polygonPct, transformed about transformOriginPct. Rest state reconstructs original exactly."
+  },
+  "implementation": {
+    "method": "React + framer-motion animation controls; masked duplicate artwork layers + SVG frame path + gem points, all values imported from this JSON.",
+    "gpu": "transform/opacity/filter(brightness) only; no layout animation.",
+    "controls": "glowIntensity scales path/gem/flare opacity; particles toggles sparkles/hearts; speed divides durations; idle=none/paused/reduced-motion = still."
+  },
+  "performance": {
+    "targetFps": 60,
+    "particleBudget": "<=8 idle frost + <=3 hearts",
+    "notes": "Small masked layers; will-change avoided except during event; cleanup via framer-motion."
+  }
+}

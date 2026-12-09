@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz05-diamond-podium-top-supporters",
+  "designName": "DZ-05 Diamond Podium Top Supporters",
+  "sourceArtwork": "src/assets/dz05-diamond-podium-frame.webp (1600x900, flattened transparent WebP, flood-fill alpha from black bg)",
+  "baseArtwork": "src/assets/dz05-diamond-podium-base.webp (movable polygons erased; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Diamond-blue crystal winged Top-3 podium, royal champion stage",
+    "materials": [
+      "blue crystal",
+      "sapphire gems",
+      "polished gold",
+      "dark glass plates"
+    ],
+    "geometry": "Symmetrical podium: center avatar ring larger/higher (centre 50.1%x45.5%, inner diameter ~18% width), side rings (24.9%/75.1% x 55.8%, ~14.2%), crown above center, crystal wings both sides, blank name/score plates under each ring, crystal steps base.",
+    "lighting": "Cyan rim light from wings inward to champion ring; gold crown highlights.",
+    "colors": {
+      "primary": "#38BDF8",
+      "deep": "#1D4ED8",
+      "accent": "#E0F2FE",
+      "gold": "#F5B700"
+    },
+    "avatarSlots": [
+      {
+        "rank": 1,
+        "centerPct": [
+          50.1,
+          45.5
+        ],
+        "diameterPctWidth": 18
+      },
+      {
+        "rank": 2,
+        "centerPct": [
+          24.9,
+          55.8
+        ],
+        "diameterPctWidth": 14.2
+      },
+      {
+        "rank": 3,
+        "centerPct": [
+          75.1,
+          55.8
+        ],
+        "diameterPctWidth": 14.2
+      }
+    ],
+    "textPlates": [
+      {
+        "rank": 1,
+        "centerPct": [
+          50,
+          68.6
+        ],
+        "widthPct": 27
+      },
+      {
+        "rank": 2,
+        "centerPct": [
+          24.9,
+          70.5
+        ],
+        "widthPct": 20
+      },
+      {
+        "rank": 3,
+        "centerPct": [
+          75.1,
+          70.5
+        ],
+        "widthPct": 20
+      }
+    ],
+    "decorativeElements": [
+      "crystal wings",
+      "gold crown",
+      "sapphire gems",
+      "crystal steps"
+    ],
+    "stationaryElements": [
+      "podium base",
+      "name plates",
+      "avatar rings"
+    ],
+    "movementOpportunities": [
+      "wings expand from inner joints",
+      "crown floats/activates above champion",
+      "gems cascade sides to center",
+      "energy path to champion ring",
+      "entrant rise",
+      "champion confetti burst"
+    ]
+  },
+  "animationPersonality": "Champion celebration: majestic crystal wings, crown coronation of #1, sapphire cascade converging on champion. Festive but readable; leaderboard stays legible.",
+  "movableElements": [
+    {
+      "id": "leftWing",
+      "label": "Left crystal wing",
+      "polygonPct": [
+        [
+          9,
+          36
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          25,
+          7
+        ],
+        [
+          37,
+          18
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          28,
+          42
+        ],
+        [
+          15,
+          42
+        ]
+      ],
+      "transformOriginPct": [
+        36,
+        40
+      ],
+      "idle": {
+        "rotateDeg": 2.4,
+        "xPct": 0,
+        "yPct": -0.6,
+        "scale": 1.02,
+        "durationSec": 4.4,
+        "delaySec": 0,
+        "brightnessPeak": 1.25
+      },
+      "event": {
+        "rotateDeg": 6,
+        "xPct": 0,
+        "yPct": -1.2,
+        "scale": 1.05,
+        "durationSec": 1.6,
+        "delaySec": 0,
+        "brightnessPeak": 1.6
+      },
+      "notes": "Rotates about inner joint; expands on champion event."
+    },
+    {
+      "id": "rightWing",
+      "label": "Right crystal wing",
+      "polygonPct": [
+        [
+          91,
+          36
+        ],
+        [
+          87,
+          16
+        ],
+        [
+          75,
+          7
+        ],
+        [
+          63,
+          18
+        ],
+        [
+          61,
+          40
+        ],
+        [
+          72,
+          42
+        ],
+        [
+          85,
+          42
+        ]
+      ],
+      "transformOriginPct": [
+        64,
+        40
+      ],
+      "idle": {
+        "rotateDeg": -2.4,
+        "xPct": 0,
+        "yPct": -0.6,
+        "scale": 1.02,
+        "durationSec": 4.4,
+        "delaySec": 0.35,
+        "brightnessPeak": 1.25
+      },
+      "event": {
+        "rotateDeg": -6,
+        "xPct": 0,
+        "yPct": -1.2,
+        "scale": 1.05,
+        "durationSec": 1.6,
+        "delaySec": 0.1,
+        "brightnessPeak": 1.6
+      },
+      "notes": "Mirror wing, phase offset."
+    },
+    {
+      "id": "crown",
+      "label": "Gold crown above champion",
+      "polygonPct": [
+        [
+          39,
+          1
+        ],
+        [
+          61,
+          1
+        ],
+        [
+          60,
+          22
+        ],
+        [
+          40,
+          22
+        ]
+      ],
+      "transformOriginPct": [
+        50,
+        22
+      ],
+      "idle": {
+        "rotateDeg": 1.4,
+        "xPct": 0,
+        "yPct": -2.4,
+        "scale": 1.02,
+        "durationSec": 4.2,
+        "delaySec": 0.2,
+        "brightnessPeak": 1.25
+      },
+      "event": {
+        "rotateDeg": 3,
+        "xPct": 0,
+        "yPct": -5.5,
+        "scale": 1.07,
+        "durationSec": 1.6,
+        "delaySec": 0.35,
+        "brightnessPeak": 1.65
+      },
+      "notes": "Coronation float; activates last, above #1."
+    }
+  ],
+  "idleAnimation": [
+    {
+      "name": "Wing breathing",
+      "detail": "Wings rotate 2.4deg about inner joints, phase offset."
+    },
+    {
+      "name": "Crown float",
+      "detail": "Crown floats above champion, sapphire glints."
+    },
+    {
+      "name": "Gem cascade",
+      "detail": "Sapphires shimmer sides to center in sequence."
+    },
+    {
+      "name": "Energy circulation",
+      "detail": "Cyan light travels side plates to champion ring."
+    },
+    {
+      "name": "Crystal dust",
+      "detail": "Slow sparkles when particles enabled."
+    }
+  ],
+  "reactions": {
+    "follow": {
+      "intensity": 0.8,
+      "detail": "Small gem shimmer; podium unchanged."
+    },
+    "like": {
+      "intensity": 0.45,
+      "detail": "Accumulated like pulse on gems."
+    },
+    "subscription": {
+      "intensity": 1.3,
+      "detail": "Crown activation + double energy wave."
+    },
+    "gift": {
+      "intensity": "giftLevels",
+      "detail": "Wings expand, crown coronation, confetti burst scaled by real gift value."
+    },
+    "leaderboardChange": {
+      "detail": "Entrant rises into slot; new champion triggers full celebration."
+    }
+  },
+  "giftLevels": {
+    "applies": true,
+    "levels": [
+      {
+        "level": 1,
+        "name": "small",
+        "minCoins": 0,
+        "amplitude": 1,
+        "durationMultiplier": 1,
+        "coinParticles": 6,
+        "waves": 1
+      },
+      {
+        "level": 2,
+        "name": "medium",
+        "minCoins": 10,
+        "amplitude": 1.1,
+        "durationMultiplier": 1.1,
+        "coinParticles": 10,
+        "waves": 1
+      },
+      {
+        "level": 3,
+        "name": "large",
+        "minCoins": 100,
+        "amplitude": 1.2,
+        "durationMultiplier": 1.25,
+        "coinParticles": 14,
+        "waves": 1
+      },
+      {
+        "level": 4,
+        "name": "premium",
+        "minCoins": 1000,
+        "amplitude": 1.35,
+        "durationMultiplier": 1.5,
+        "coinParticles": 20,
+        "waves": 2
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minCoins": 10000,
+        "amplitude": 1.5,
+        "durationMultiplier": 1.8,
+        "coinParticles": 28,
+        "waves": 2
+      }
+    ]
+  },
+  "leaderboardTransitions": {
+    "plan": "Real aggregation (giftValue) from session events; slots keyed by userId with layout-free rise/fade transitions, no flicker.",
+    "newEntrant": "Avatar+plate rise 14px and fade in at their rank slot; gem above slot flashes.",
+    "champion": "New #1: wings expand 6deg, crown coronation float, gem cascade sides->center, double energy wave, confetti/sparkle burst around champion ring.",
+    "rankChange": "Score counts update in place; displaced supporter fades/slides to new slot."
+  },
+  "premium": {
+    "detail": "Subscription/premium gift: crown + double wave + brighter cascade."
+  },
+  "legendary": {
+    "detail": "Legendary gift/new champion cinematic: full wing expansion, coronation, confetti, double wave."
+  },
+  "priority": [
+    "legendaryGift",
+    "premiumGift",
+    "subscription",
+    "gift",
+    "follow",
+    "like",
+    "idle"
+  ],
+  "requiredSeparatedAssets": [
+    "left wing",
+    "right wing",
+    "crown (masked layers substitute for flattened artwork)"
+  ],
+  "implementation": "Masked duplicate artwork layers clipped to measured polygons about joint origins; SVG energy path; framer-motion rise transitions keyed by userId; transform/opacity only.",
+  "performance": "GPU transform/opacity/filter brightness; cleanup on unmount; reduced-motion/idle=none = still; target 60fps.",
+  "gems": [
+    {
+      "id": "leftRingGem",
+      "xPct": 24.9,
+      "yPct": 39,
+      "sizeEm": 2.2,
+      "delaySec": 0
+    },
+    {
+      "id": "rightRingGem",
+      "xPct": 75.1,
+      "yPct": 39,
+      "sizeEm": 2.2,
+      "delaySec": 0.08
+    },
+    {
+      "id": "centerPlateGem",
+      "xPct": 50,
+      "yPct": 62,
+      "sizeEm": 2.2,
+      "delaySec": 0.18
+    },
+    {
+      "id": "championGem",
+      "xPct": 50,
+      "yPct": 26,
+      "sizeEm": 2.8,
+      "delaySec": 0.3
+    },
+    {
+      "id": "crownGem",
+      "xPct": 50,
+      "yPct": 10,
+      "sizeEm": 2.8,
+      "delaySec": 0.45
+    },
+    {
+      "id": "baseGem",
+      "xPct": 50,
+      "yPct": 85,
+      "sizeEm": 2.4,
+      "delaySec": 0.55
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 56.25",
+    "description": "Energy from side plates up around champion ring (measured geometry).",
+    "d": "M15,40 C28,34 36,30 41,25 C45,19.5 55,19.5 59,25 C64,30 72,34 85,40",
+    "idleDurationSec": 6.5,
+    "eventDurationSec": 1.7,
+    "strokeWidthEm": 0.34
+  }
+}

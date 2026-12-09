@@ -37,14 +37,14 @@ export const PlanGate: React.FC<PlanGateProps> = ({
         <Lock className="w-5 h-5" />
       </div>
       <div className="text-sm font-bold text-white">
-        {featureName || (language === 'ar' ? 'ميزة متقدمة' : language === 'fr' ? 'Fonctionnalité Pro' : 'Pro Feature')}
+        {featureName || (language === 'ar' ? 'ميزة في باقة أعلى' : language === 'fr' ? "Fonction d'une offre supérieure" : 'Higher-plan feature')}
       </div>
       <p className="text-xs text-zinc-400 max-w-sm mx-auto">
         {language === 'ar'
-          ? 'هذه الميزة تتطلب الترقية من الخطة المجانية المحدودة. يمكنك تجربة الترقية فوراً من صفحة الحساب.'
+          ? 'هذه الميزة غير متاحة في باقتك الحالية.'
           : language === 'fr'
-          ? "Cette fonctionnalité nécessite une mise à niveau depuis l'offre gratuite."
-          : 'This feature requires upgrading from the limited free trial. Upgrade anytime in Account.'}
+            ? "Cette fonction n'est pas incluse dans votre offre actuelle."
+            : 'This feature is not included in your current plan.'}
       </p>
       <button
         type="button"
@@ -53,7 +53,7 @@ export const PlanGate: React.FC<PlanGateProps> = ({
       >
         <Sparkles className="w-3.5 h-3.5" />
         <span>
-          {language === 'ar' ? 'ترقية الباقة الآن' : language === 'fr' ? 'Mettre à niveau' : 'Upgrade Plan'}
+          {language === 'ar' ? 'عرض الباقات' : language === 'fr' ? 'Voir les offres' : 'View plans'}
         </span>
       </button>
     </div>

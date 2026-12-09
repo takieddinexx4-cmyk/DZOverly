@@ -6,11 +6,19 @@ import { useAppStore } from '../store/useAppStore';
 import { translations } from '../i18n';
 import { buildObsWidgetUrl } from '../utils/obsUrl';
 
-const WHEEL_PRIZES = ['VIP Badge', '+5 Min', 'Song Request', 'Shoutout', 'Rose ×10', 'Mystery'];
+const WHEEL_PRIZES = [
+  { ar: 'شارة VIP', en: 'VIP badge', fr: 'Badge VIP' },
+  { ar: '+5 دقائق', en: '+5 min', fr: '+5 min' },
+  { ar: 'طلب أغنية', en: 'Song request', fr: 'Demande de titre' },
+  { ar: 'تحية خاصة', en: 'Shoutout', fr: 'Dédicace' },
+  { ar: 'وردة ×10', en: 'Rose ×10', fr: 'Rose ×10' },
+  { ar: 'مفاجأة', en: 'Mystery', fr: 'Surprise' },
+];
 
 export const ChallengesPage: React.FC = () => {
   const { language, account, tiktokUsername } = useAppStore();
   const t = translations[language];
+  const L = (ar: string, en: string, fr: string) => (language === 'ar' ? ar : language === 'fr' ? fr : en);
 
   // Subathon Timer
   const [secondsLeft, setSecondsLeft] = useState(1800);
@@ -18,7 +26,7 @@ export const ChallengesPage: React.FC = () => {
 
   // Spin Wheel
   const [rotation, setRotation] = useState(0);
-  const [winner, setWinner] = useState<string | null>(null);
+  const [winner, setWinner] = useState<(typeof WHEEL_PRIZES)[number] | null>(null);
 
   useEffect(() => {
     if (!running) return;
@@ -49,7 +57,7 @@ export const ChallengesPage: React.FC = () => {
         {/* Subathon Timer */}
         <WidgetCard
           widgetId="timer"
-          title="Subathon Gift Timer"
+          title={L('ودجت مؤقّت الهدايا', 'Gift timer widget', 'Widget minuteur cadeaux')}
           icon={<Timer className="w-4 h-4" />}
           obsUrl={buildObsWidgetUrl('timer', account.uid, tiktokUsername)}
           showReset
@@ -69,14 +77,14 @@ export const ChallengesPage: React.FC = () => {
                 onClick={() => setRunning((r) => !r)}
                 className="px-3 py-1 rounded-lg bg-[#18181E] border border-[#2a2a34] text-xs text-zinc-200"
               >
-                {running ? 'Pause' : 'Resume'}
+                {running ? L('إيقاف مؤقت', 'Pause', 'Pause') : L('استئناف', 'Resume', 'Reprendre')}
               </button>
               <button
                 type="button"
                 onClick={() => setSecondsLeft((s) => s + 60)}
                 className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#E50914] text-xs font-bold text-white"
               >
-                <Plus className="w-3 h-3" /> 1m
+                <Plus className="w-3 h-3" /> {L('دقيقة', '1 min', '1 min')}
               </button>
             </div>
           </div>
@@ -85,7 +93,7 @@ export const ChallengesPage: React.FC = () => {
         {/* Spin Wheel */}
         <WidgetCard
           widgetId="wheel"
-          title="Spin Wheel"
+          title={L('ودجت عجلة الحظ', 'Spin wheel widget', 'Widget roue')}
           icon={<Disc className="w-4 h-4" />}
           obsUrl={buildObsWidgetUrl('wheel', account.uid, tiktokUsername)}
           onTest={handleSpin}
@@ -109,7 +117,7 @@ export const ChallengesPage: React.FC = () => {
             </div>
             {winner && (
               <div className="px-3 py-1 rounded-full bg-[#22C55E]/20 border border-[#22C55E]/40 text-xs font-bold text-[#22C55E]">
-                Winner: {winner}
+                {L('الجائزة:', 'Prize:', 'Gain :')} {L(winner.ar, winner.en, winner.fr)}
               </div>
             )}
           </div>

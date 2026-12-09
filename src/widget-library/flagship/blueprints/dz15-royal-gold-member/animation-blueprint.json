@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz15-royal-gold-member",
+  "designName": "DZ-15 Royal Gold Member",
+  "sourceArtwork": "src/assets/dz15-royal-gold-member-frame.webp (1600x600 transparent WebP, flood-fill alpha from black bg; original generated glossy 3D black-luxury frame: empty black marble glass banner with polished gold border, symmetrical gold laurel branches left and around the avatar ring, regal gold crown with amber gems centred on the banner top, gold ribbon bow bottom-centre, empty gold circular avatar ring overlapping the banner right end; no text/people/logos baked in)",
+  "baseArtwork": "src/assets/dz15-royal-gold-member-base.webp (laurel/crown/bow polygons erased; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Royal gold member alert / عضو الذهب الملكي — a new member/subscriber is honoured inside a black-and-gold laurel frame",
+    "materials": [
+      "polished metallic gold laurel leaves",
+      "black marble glass banner",
+      "amber gemstones",
+      "gold ribbon bow",
+      "matte black luxury plate"
+    ],
+    "geometry": "Measured on 1600x600 frame (pixel scans): artwork bbox x5.2-94.8% y3.5-95.3%; crown x40.4-59.7% y3.5-33% base (50,32); left laurel branch x5.2-14.5% y22-92% root ~(14,88); right laurel wreath around avatar x67-94.8% y20-90%; empty black marble glass banner x13.5-67% y32-86%, text zone x17-64% centre y56.5%; empty avatar ring centre (78.9,56.5), inner diameter ~16.3% of frame width (x1132-1393, y204-474 px), display 15.8%; bottom bow x42.7-57.8% y83-95%.",
+    "lighting": "Metallic gold highlights brightest on laurel leaf edges, crown points and avatar ring; reads left laurel -> crown -> banner border -> avatar ring.",
+    "colors": {
+      "primary": "#F5B700",
+      "deep": "#0A0A0C",
+      "accent": "#FEF08A",
+      "warm": "#D97706"
+    },
+    "avatarSlot": {
+      "centerPct": [
+        78.9,
+        56.5
+      ],
+      "innerDiameterPctWidth": 16.3,
+      "displayDiameterPctWidth": 15.8
+    },
+    "textZone": {
+      "xPct": [
+        17,
+        64
+      ],
+      "centerYPct": 56.5,
+      "glassYPct": [
+        32,
+        86
+      ]
+    },
+    "decorativeElements": [
+      "gold crown with amber gems",
+      "laurel branches",
+      "ribbon bow",
+      "amber gems on border",
+      "gold sparkles"
+    ],
+    "stationaryElements": [
+      "black marble glass banner plate",
+      "gold banner border",
+      "avatar ring inner rim"
+    ],
+    "movementOpportunities": [
+      "laurel leaves illuminate in sequence (brightness wave branch by branch)",
+      "crown activates/lifts about its base",
+      "metallic light travels banner border into avatar ring",
+      "gem activation laurel->crown->avatar",
+      "bow gem pulse on same beat"
+    ]
+  },
+  "animationPersonality": "One harmonized 3.6s royal-gold rhythm: left laurel leaves illuminate first (0s), the crown activates and lifts in answer (+0.6s), the right laurel wreath illuminates (+1.2s), the bow gem answers (+1.8s), gems activate in sequence laurel->crown->avatar, and metallic light travels the measured banner border into the avatar ring and back along the lower border (full circuit = two beats, 7.2s). Member/subscriber event = one strong illumination wave ending at the avatar ring.",
+  "movableElements": [
+    {
+      "id": "leftLaurel",
+      "label": "Left gold laurel branch",
+      "polygonPct": [
+        [
+          4.5,
+          30
+        ],
+        [
+          8,
+          22
+        ],
+        [
+          12,
+          24
+        ],
+        [
+          14.5,
+          32
+        ],
+        [
+          14.5,
+          80
+        ],
+        [
+          12,
+          90
+        ],
+        [
+          7,
+          92
+        ],
+        [
+          4.5,
+          80
+        ],
+        [
+          4.5,
+          45
+        ]
+      ],
+      "transformOriginPct": [
+        14,
+        88
+      ],
+      "idle": {
+        "rotateDeg": 0.8,
+        "xPct": 0,
+        "yPct": -0.2,
+        "scale": 1.012,
+        "durationSec": 3.6,
+        "delaySec": 0,
+        "brightnessPeak": 1.28
+      },
+      "event": {
+        "rotateDeg": 1.6,
+        "xPct": 0,
+        "yPct": -0.4,
+        "scale": 1.025,
+        "durationSec": 1.2,
+        "delaySec": 0,
+        "brightnessPeak": 1.55
+      }
+    },
+    {
+      "id": "crown",
+      "label": "Gold crown on banner top",
+      "polygonPct": [
+        [
+          39.5,
+          33
+        ],
+        [
+          40,
+          18
+        ],
+        [
+          44,
+          8
+        ],
+        [
+          48,
+          4
+        ],
+        [
+          52,
+          4
+        ],
+        [
+          56,
+          8
+        ],
+        [
+          60,
+          18
+        ],
+        [
+          60.5,
+          33
+        ]
+      ],
+      "transformOriginPct": [
+        50,
+        32
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.5,
+        "scale": 1.015,
+        "durationSec": 3.6,
+        "delaySec": 0.6,
+        "brightnessPeak": 1.32
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -1.0,
+        "scale": 1.03,
+        "durationSec": 1.2,
+        "delaySec": 0.15,
+        "brightnessPeak": 1.6
+      }
+    },
+    {
+      "id": "rightLaurel",
+      "label": "Right laurel wreath around avatar ring",
+      "polygonPct": [
+        [
+          67,
+          38
+        ],
+        [
+          72,
+          24
+        ],
+        [
+          80,
+          19
+        ],
+        [
+          88,
+          22
+        ],
+        [
+          94,
+          32
+        ],
+        [
+          95,
+          55
+        ],
+        [
+          92,
+          80
+        ],
+        [
+          85,
+          90
+        ],
+        [
+          75,
+          89
+        ],
+        [
+          68,
+          78
+        ],
+        [
+          66.5,
+          55
+        ]
+      ],
+      "transformOriginPct": [
+        78.9,
+        56.5
+      ],
+      "idle": {
+        "rotateDeg": -0.6,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.01,
+        "durationSec": 3.6,
+        "delaySec": 1.2,
+        "brightnessPeak": 1.28
+      },
+      "event": {
+        "rotateDeg": -1.2,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.02,
+        "durationSec": 1.2,
+        "delaySec": 0.3,
+        "brightnessPeak": 1.55
+      }
+    },
+    {
+      "id": "bow",
+      "label": "Gold ribbon bow bottom-centre",
+      "polygonPct": [
+        [
+          42,
+          95
+        ],
+        [
+          43,
+          84
+        ],
+        [
+          50,
+          82
+        ],
+        [
+          57,
+          84
+        ],
+        [
+          58,
+          95
+        ],
+        [
+          50,
+          96.5
+        ]
+      ],
+      "transformOriginPct": [
+        50,
+        88
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.2,
+        "scale": 1.02,
+        "durationSec": 3.6,
+        "delaySec": 1.8,
+        "brightnessPeak": 1.3
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.4,
+        "scale": 1.045,
+        "durationSec": 1.2,
+        "delaySec": 0.45,
+        "brightnessPeak": 1.55
+      }
+    }
+  ],
+  "idleAnimation": {
+    "effects": [
+      {
+        "name": "Laurel illumination sequence",
+        "detail": "Left laurel brightens at 0s, right laurel wreath at +1.2s, same 3.6s beat."
+      },
+      {
+        "name": "Crown activation",
+        "detail": "Crown lifts/brightens at +0.6s about its base (50,32), answering the left laurel."
+      },
+      {
+        "name": "Metallic border light",
+        "detail": "Light travels measured banner top border into the avatar ring, around it, back along lower border; 7.2s = two beats."
+      },
+      {
+        "name": "Gem sequence",
+        "detail": "Amber gems activate left laurel -> crown -> right laurel -> avatar ring -> bow on the 3.6s beat."
+      },
+      {
+        "name": "Breathing gold glow",
+        "detail": "Outer glow breathes on the 3.6s beat; gold sparkle particles; avatar ring pulse."
+      }
+    ]
+  },
+  "reactions": {
+    "member": {
+      "sequence": [
+        "laurel leaves illuminate in sequence",
+        "crown activates",
+        "metallic light travels border into avatar ring",
+        "gem cascade to avatar",
+        "return to idle"
+      ],
+      "intensity": 1.35
+    },
+    "subscription": {
+      "sequence": [
+        "same royal illumination, premium double border wave"
+      ],
+      "intensity": 1.35
+    },
+    "follow": {
+      "sequence": [
+        "gentler laurel/crown glow"
+      ],
+      "intensity": 1.1
+    },
+    "like": {
+      "sequence": [
+        "small border/gem pulse, accumulated/coalesced by engine"
+      ],
+      "intensity": 0.45
+    },
+    "gift": {
+      "sequence": [
+        "gift-level scaled royal celebration"
+      ],
+      "intensity": "by giftLevels"
+    }
+  },
+  "giftLevels": {
+    "configurable": true,
+    "valueSource": "Real giftCoins from event provider only; missing value = level 1. Never invent values.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "small",
+        "minCoins": 0,
+        "amplitude": 1,
+        "durationMultiplier": 1,
+        "coinParticles": 6,
+        "waves": 1
+      },
+      {
+        "level": 2,
+        "name": "medium",
+        "minCoins": 10,
+        "amplitude": 1.12,
+        "durationMultiplier": 1.1,
+        "coinParticles": 10,
+        "waves": 1
+      },
+      {
+        "level": 3,
+        "name": "large",
+        "minCoins": 100,
+        "amplitude": 1.25,
+        "durationMultiplier": 1.25,
+        "coinParticles": 14,
+        "waves": 1
+      },
+      {
+        "level": 4,
+        "name": "premium",
+        "minCoins": 1000,
+        "amplitude": 1.35,
+        "durationMultiplier": 1.45,
+        "coinParticles": 20,
+        "waves": 2
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minCoins": 10000,
+        "amplitude": 1.45,
+        "durationMultiplier": 1.7,
+        "coinParticles": 28,
+        "waves": 2
+      }
+    ]
+  },
+  "leaderboardTransitions": {
+    "plan": "Not a leaderboard; member energy travels laurel->crown->avatar. Ranking widgets keep their own blueprints."
+  },
+  "premium": "Subscription/member: double metallic border wave, full gem cascade, stronger crown activation.",
+  "legendary": "Level-5 gift: cinematic multi-stage illumination, longest duration, double border circulation.",
+  "priority": {
+    "order": [
+      "legendary/major gifts",
+      "premium gifts/subscriptions",
+      "standard gifts",
+      "member",
+      "followers",
+      "likes",
+      "idle"
+    ],
+    "queue": "Existing engine EventManager prioritizes/coalesces; widget renders current event reaction."
+  },
+  "requiredSeparatedAssets": {
+    "ideal": [
+      "left laurel branch",
+      "crown",
+      "right laurel wreath",
+      "ribbon bow",
+      "banner+ring base"
+    ],
+    "substitute": "Flattened artwork: base alpha erased at element polygons; masked original duplicates about joint origins (scripts/make-animation-layers.py)."
+  },
+  "implementation": "Masked duplicate artwork layers clipped to measured laurel/crown/bow polygons about joint origins; SVG metallic-light path following measured banner border + avatar ring; real member/subscriber avatar/name/@username + Arabic member lines are dynamic layers; transform/opacity/filter only.",
+  "performance": "GPU transform/opacity/filter; no timers; paused/reduced-motion/idle=none = still with identity visible; target 60fps.",
+  "gems": [
+    {
+      "id": "leftLaurelTop",
+      "xPct": 10,
+      "yPct": 28,
+      "sizeEm": 1.2,
+      "delaySec": 0
+    },
+    {
+      "id": "leftLaurelMid",
+      "xPct": 8,
+      "yPct": 55,
+      "sizeEm": 1.1,
+      "delaySec": 0.45
+    },
+    {
+      "id": "crownGem",
+      "xPct": 50,
+      "yPct": 18,
+      "sizeEm": 1.4,
+      "delaySec": 0.9
+    },
+    {
+      "id": "borderGem",
+      "xPct": 18,
+      "yPct": 35,
+      "sizeEm": 1.0,
+      "delaySec": 1.35
+    },
+    {
+      "id": "rightLaurelTop",
+      "xPct": 88,
+      "yPct": 28,
+      "sizeEm": 1.2,
+      "delaySec": 1.8
+    },
+    {
+      "id": "avatarGem",
+      "xPct": 78.9,
+      "yPct": 33,
+      "sizeEm": 1.3,
+      "delaySec": 2.25
+    },
+    {
+      "id": "bowGem",
+      "xPct": 50,
+      "yPct": 89,
+      "sizeEm": 1.2,
+      "delaySec": 2.7
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 37.5",
+    "d": "M17,12 L68,12 Q70.7,12 70.7,21.2 A8.2,8.2 0 1 1 87.1,21.2 A8.2,8.2 0 1 1 70.7,21.2 Q70.7,32.2 64,32.2 L17,32.2 Q13.5,22.1 17,12 Z",
+    "description": "Metallic light travels the measured banner top border (y12) into the avatar ring (centre 78.9,21.2 r8.2), around the full ring, and back along the lower gold border (y32.2).",
+    "idleDurationSec": 7.2,
+    "eventDurationSec": 1.8,
+    "strokeWidthEm": 0.32
+  },
+  "memberRhythm": {
+    "durationSec": 3.6,
+    "note": "one harmonized 3.6s royal rhythm: left laurel illuminates (0s) -> crown activates (0.6s) -> right laurel illuminates (1.2s) -> bow answers (1.8s) -> gems laurel->avatar; metallic border circuit = two beats (7.2s)"
+  },
+  "member": {
+    "avatarCenterPct": [
+      78.9,
+      56.5
+    ],
+    "avatarDiameterPctWidth": 15.8,
+    "textZoneXPct": [
+      17,
+      64
+    ],
+    "textCenterYPct": 56.5,
+    "note": "measured geometry consumed by RoyalGoldMemberAlert.tsx; member/subscriber avatar/name/@username are dynamic real layers"
+  }
+}

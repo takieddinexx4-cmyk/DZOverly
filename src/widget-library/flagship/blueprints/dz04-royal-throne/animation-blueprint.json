@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz04-royal-throne-vip",
+  "designName": "DZ-04 Royal Throne VIP Alert",
+  "sourceArtwork": "src/assets/dz04-royal-throne-frame.webp (1600x455, flattened transparent WebP, generated original)",
+  "baseArtwork": "src/assets/dz04-royal-throne-base.webp (movable-element polygons erased from alpha; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Royal throne VIP: red velvet and polished gold, ruby jewels, palace curtain and carpet",
+    "materials": [
+      "red velvet",
+      "polished gold",
+      "ruby gemstones",
+      "dark smoked glass",
+      "gold laurel"
+    ],
+    "geometry": "Wide banner: throne+curtain left (x0-22%), empty dark glass banner centre (x24-73.5%, y36-69%), large ornate circular avatar ring right with crown on top.",
+    "lighting": "Warm golden rim light along banner rails and ring; ruby glints; light travels throne -> banner -> avatar.",
+    "colors": {
+      "primary": "#F5B700",
+      "deep": "#7F1D1D",
+      "accent": "#FEF08A",
+      "ruby": "#E11D48"
+    },
+    "avatarSlot": {
+      "centerPct": [
+        89,
+        50
+      ],
+      "diameterPctWidth": 15
+    },
+    "textZone": {
+      "xPct": [
+        27,
+        71
+      ],
+      "opticalCenterPct": 49,
+      "glassYPct": [
+        36,
+        69
+      ],
+      "blockCenterYPct": 52.5
+    },
+    "decorativeElements": [
+      "throne crown",
+      "avatar crown",
+      "red curtain tassel",
+      "laurel junctions",
+      "red carpet",
+      "ruby gems"
+    ],
+    "stationaryElements": [
+      "banner glass",
+      "avatar ring body",
+      "throne body"
+    ],
+    "movementOpportunities": [
+      "crowns float/activate",
+      "curtain sway",
+      "laurel rotate about junctions",
+      "carpet light swell",
+      "ruby cascade",
+      "metallic border light to avatar"
+    ]
+  },
+  "animationPersonality": "Premium royal ceremony: slower and grander than DZ-02 gift celebration. Crowns activate, rubies cascade throne-to-avatar, metallic gold light travels the measured banner rails into the VIP avatar ring. VIP/subscription reaction stronger than follow.",
+  "movableElements": [
+    {
+      "id": "throneCrown",
+      "label": "Jeweled crown above throne",
+      "polygonPct": [
+        [
+          7.5,
+          1
+        ],
+        [
+          16.5,
+          1
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          8,
+          21
+        ]
+      ],
+      "transformOriginPct": [
+        12,
+        20
+      ],
+      "idle": {
+        "rotateDeg": 1.6,
+        "xPct": 0,
+        "yPct": -2.2,
+        "scale": 1.02,
+        "durationSec": 4.2,
+        "delaySec": 0,
+        "brightnessPeak": 1.22
+      },
+      "event": {
+        "rotateDeg": 3.2,
+        "xPct": 0,
+        "yPct": -5.5,
+        "scale": 1.06,
+        "durationSec": 1.5,
+        "delaySec": 0,
+        "brightnessPeak": 1.55
+      },
+      "notes": "Floats and activates first on VIP event."
+    },
+    {
+      "id": "curtainTassel",
+      "label": "Red curtain + gold tassel left edge",
+      "polygonPct": [
+        [
+          0,
+          0
+        ],
+        [
+          6.5,
+          0
+        ],
+        [
+          5.5,
+          34
+        ],
+        [
+          3.5,
+          64
+        ],
+        [
+          0,
+          72
+        ]
+      ],
+      "transformOriginPct": [
+        3,
+        0
+      ],
+      "idle": {
+        "rotateDeg": 2.4,
+        "xPct": 0.5,
+        "yPct": 0,
+        "scale": 1.01,
+        "durationSec": 5.6,
+        "delaySec": 0.4,
+        "brightnessPeak": 1.12
+      },
+      "event": {
+        "rotateDeg": 5,
+        "xPct": 1,
+        "yPct": 0,
+        "scale": 1.025,
+        "durationSec": 1.6,
+        "delaySec": 0.1,
+        "brightnessPeak": 1.3
+      },
+      "notes": "Sways from curtain rod origin."
+    },
+    {
+      "id": "laurelLeft",
+      "label": "Gold laurel junction throne-banner",
+      "polygonPct": [
+        [
+          19,
+          32
+        ],
+        [
+          25,
+          38
+        ],
+        [
+          25,
+          72
+        ],
+        [
+          19,
+          82
+        ]
+      ],
+      "transformOriginPct": [
+        22,
+        55
+      ],
+      "idle": {
+        "rotateDeg": 2.2,
+        "xPct": 0,
+        "yPct": -1.2,
+        "scale": 1.02,
+        "durationSec": 4.8,
+        "delaySec": 0.2,
+        "brightnessPeak": 1.2
+      },
+      "event": {
+        "rotateDeg": 5.5,
+        "xPct": 0,
+        "yPct": -2.5,
+        "scale": 1.05,
+        "durationSec": 1.4,
+        "delaySec": 0.25,
+        "brightnessPeak": 1.5
+      },
+      "notes": "Rotates about junction gem."
+    },
+    {
+      "id": "laurelRight",
+      "label": "Gold laurel junction banner-avatar",
+      "polygonPct": [
+        [
+          70,
+          34
+        ],
+        [
+          77.5,
+          40
+        ],
+        [
+          77.5,
+          74
+        ],
+        [
+          70,
+          82
+        ]
+      ],
+      "transformOriginPct": [
+        74.5,
+        55
+      ],
+      "idle": {
+        "rotateDeg": -2.2,
+        "xPct": 0,
+        "yPct": -1.2,
+        "scale": 1.02,
+        "durationSec": 4.8,
+        "delaySec": 0.6,
+        "brightnessPeak": 1.2
+      },
+      "event": {
+        "rotateDeg": -5.5,
+        "xPct": 0,
+        "yPct": -2.5,
+        "scale": 1.05,
+        "durationSec": 1.4,
+        "delaySec": 0.55,
+        "brightnessPeak": 1.5
+      },
+      "notes": "Mirror phase offset."
+    },
+    {
+      "id": "avatarCrown",
+      "label": "Crown on avatar ring",
+      "polygonPct": [
+        [
+          84.5,
+          5
+        ],
+        [
+          93.5,
+          5
+        ],
+        [
+          93,
+          21
+        ],
+        [
+          85,
+          21
+        ]
+      ],
+      "transformOriginPct": [
+        89,
+        20
+      ],
+      "idle": {
+        "rotateDeg": -1.6,
+        "xPct": 0,
+        "yPct": -2.4,
+        "scale": 1.02,
+        "durationSec": 4.2,
+        "delaySec": 0.8,
+        "brightnessPeak": 1.24
+      },
+      "event": {
+        "rotateDeg": -3.4,
+        "xPct": 0,
+        "yPct": -6,
+        "scale": 1.07,
+        "durationSec": 1.5,
+        "delaySec": 0.7,
+        "brightnessPeak": 1.6
+      },
+      "notes": "Activates last, crowning the VIP avatar."
+    },
+    {
+      "id": "carpet",
+      "label": "Red carpet with gold trim",
+      "polygonPct": [
+        [
+          3,
+          82
+        ],
+        [
+          28,
+          82
+        ],
+        [
+          30,
+          98
+        ],
+        [
+          5,
+          99
+        ]
+      ],
+      "transformOriginPct": [
+        15,
+        84
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0.8,
+        "scale": 1.015,
+        "durationSec": 5.2,
+        "delaySec": 0.3,
+        "brightnessPeak": 1.14
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 1.6,
+        "scale": 1.035,
+        "durationSec": 1.5,
+        "delaySec": 0.15,
+        "brightnessPeak": 1.38
+      },
+      "notes": "Light swell along carpet toward banner."
+    }
+  ],
+  "gems": [
+    {
+      "id": "throneCrownRuby",
+      "xPct": 12,
+      "yPct": 8,
+      "sizeEm": 2.4,
+      "delaySec": 0
+    },
+    {
+      "id": "leftJunctionRuby",
+      "xPct": 22.5,
+      "yPct": 53,
+      "sizeEm": 2.2,
+      "delaySec": 0.18
+    },
+    {
+      "id": "bannerTopRuby",
+      "xPct": 49,
+      "yPct": 33,
+      "sizeEm": 2,
+      "delaySec": 0.36
+    },
+    {
+      "id": "bannerBottomRuby",
+      "xPct": 49,
+      "yPct": 75,
+      "sizeEm": 2,
+      "delaySec": 0.54
+    },
+    {
+      "id": "rightJunctionRuby",
+      "xPct": 74.5,
+      "yPct": 55,
+      "sizeEm": 2.2,
+      "delaySec": 0.72
+    },
+    {
+      "id": "avatarCrownRuby",
+      "xPct": 89,
+      "yPct": 11,
+      "sizeEm": 2.4,
+      "delaySec": 0.9
+    },
+    {
+      "id": "ringBottomRuby",
+      "xPct": 89,
+      "yPct": 79,
+      "sizeEm": 2.2,
+      "delaySec": 1.08
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 28.44",
+    "description": "Metallic gold light along measured banner top rail from throne, around avatar ring, back along bottom rail.",
+    "d": "M23,10.5 C38,9.3 62,9.3 74,10.8 C80,11.6 84,12.6 89,14.2 C94,16 92,19.5 84,20.4 C62,21.3 38,21 25,17.5",
+    "idleDurationSec": 6.5,
+    "eventDurationSec": 1.7,
+    "strokeWidthEm": 0.34
+  },
+  "idleAnimation": {
+    "effects": [
+      {
+        "name": "Crown float",
+        "detail": "Both crowns float/rotate about bases, phase offset."
+      },
+      {
+        "name": "Ruby cascade",
+        "detail": "Rubies halo-pulse in sequence throne->avatar."
+      },
+      {
+        "name": "Metallic rail circulation",
+        "detail": "Gold dash travels measured rails/ring."
+      },
+      {
+        "name": "Curtain sway + laurel breathing",
+        "detail": "Independent cycles."
+      },
+      {
+        "name": "Gold dust",
+        "detail": "Rising golden particles (particles toggle)."
+      }
+    ]
+  },
+  "reactions": {
+    "join": {
+      "intensity": 1,
+      "detail": "Crowns lift, ruby cascade, one rail wave."
+    },
+    "follow": {
+      "intensity": 1.1,
+      "detail": "As join, slightly stronger."
+    },
+    "like": {
+      "intensity": 0.45,
+      "detail": "Small ruby pulse only, coalesced upstream."
+    },
+    "subscription": {
+      "intensity": 1.4,
+      "detail": "VIP ceremony: full element activation, double rail wave, avatar crown crowns user."
+    },
+    "gift": {
+      "intensity": "giftLevels",
+      "detail": "Scaled by real giftCoins level 1-5."
+    }
+  },
+  "giftLevels": {
+    "configurable": true,
+    "valueSource": "Real giftCoins from event provider only; missing value = level 1. Never invent values.",
+    "levels": [
+      {
+        "level": 1,
+        "name": "small",
+        "minCoins": 0,
+        "amplitude": 1,
+        "durationMultiplier": 1,
+        "coinParticles": 6,
+        "waves": 1
+      },
+      {
+        "level": 2,
+        "name": "medium",
+        "minCoins": 10,
+        "amplitude": 1.12,
+        "durationMultiplier": 1.1,
+        "coinParticles": 10,
+        "waves": 1
+      },
+      {
+        "level": 3,
+        "name": "large",
+        "minCoins": 100,
+        "amplitude": 1.25,
+        "durationMultiplier": 1.25,
+        "coinParticles": 14,
+        "waves": 1
+      },
+      {
+        "level": 4,
+        "name": "premium",
+        "minCoins": 1000,
+        "amplitude": 1.35,
+        "durationMultiplier": 1.45,
+        "coinParticles": 20,
+        "waves": 2
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minCoins": 10000,
+        "amplitude": 1.35,
+        "durationMultiplier": 1.7,
+        "coinParticles": 28,
+        "waves": 2
+      }
+    ]
+  },
+  "leaderboardTransitions": {
+    "plan": "Champion arrival: crown activation + double rail wave; ranking entry: ruby cascade to avatar."
+  },
+  "premium": "Subscription/VIP or level-4 gift: double rail wave, full ruby cascade, both crowns.",
+  "legendary": "Level-5 gift: cinematic multi-stage, longest duration, double circulation.",
+  "priority": {
+    "order": [
+      "legendaryGift",
+      "premiumGift",
+      "subscription",
+      "gift",
+      "follow",
+      "like",
+      "idle"
+    ],
+    "queue": "Existing EventManager priority queue; likes coalesced, gift streaks held to repeatEnd."
+  },
+  "requiredSeparatedAssets": {
+    "ideal": "Separate crown/curtain/laurel/carpet layers",
+    "substitute": "Masked duplicate artwork over alpha-erased base (make-animation-layers.py), swap-in ready."
+  },
+  "implementation": {
+    "method": "BlueprintElements masked layers + FrameEnergyPath SVG + GemActivation; code imports this JSON.",
+    "gpu": "transform/opacity/filter brightness only"
+  },
+  "performance": {
+    "targetFps": 60,
+    "particleBudget": "gold dust capped, transform/opacity",
+    "notes": "Cleanup on unmount; idle=none/paused/reduced-motion = still."
+  }
+}

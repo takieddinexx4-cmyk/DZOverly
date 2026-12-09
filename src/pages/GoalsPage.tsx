@@ -8,22 +8,23 @@ import { buildObsWidgetUrl } from '../utils/obsUrl';
 import { broadcastOverlayEvent } from '../utils/broadcast';
 
 const FOLLOW_THEMES = [
-  { name: 'Neon Blue', color: '#2563EB', glow: 'rgba(37,99,235,0.65)' },
-  { name: 'Neon Purple', color: '#9333EA', glow: 'rgba(147,51,234,0.65)' },
-  { name: 'Emerald', color: '#22C55E', glow: 'rgba(34,197,94,0.65)' },
+  { nameAr: 'أزرق نيون', nameEn: 'Neon Blue', nameFr: 'Bleu néon', color: '#2563EB', glow: 'rgba(37,99,235,0.65)' },
+  { nameAr: 'بنفسجي نيون', nameEn: 'Neon Purple', nameFr: 'Violet néon', color: '#9333EA', glow: 'rgba(147,51,234,0.65)' },
+  { nameAr: 'زمردي', nameEn: 'Emerald', nameFr: 'Émeraude', color: '#22C55E', glow: 'rgba(34,197,94,0.65)' },
 ];
 
 const LIKE_THEMES = [
-  { name: 'Crimson Red', color: '#E50914', glow: 'rgba(229,9,20,0.65)' },
-  { name: 'Hot Pink', color: '#EC4899', glow: 'rgba(236,72,153,0.65)' },
-  { name: 'Cyber Gold', color: '#F5B700', glow: 'rgba(245,183,0,0.65)' },
+  { nameAr: 'أحمر قرمزي', nameEn: 'Crimson Red', nameFr: 'Rouge cramoisi', color: '#E50914', glow: 'rgba(229,9,20,0.65)' },
+  { nameAr: 'وردي', nameEn: 'Hot Pink', nameFr: 'Rose vif', color: '#EC4899', glow: 'rgba(236,72,153,0.65)' },
+  { nameAr: 'ذهبي', nameEn: 'Cyber Gold', nameFr: 'Doré', color: '#F5B700', glow: 'rgba(245,183,0,0.65)' },
 ];
 
 export const GoalsPage: React.FC = () => {
   const { language, account, tiktokUsername } = useAppStore();
   const t = translations[language];
+  const L = (ar: string, en: string, fr: string) => (language === 'ar' ? ar : language === 'fr' ? fr : en);
 
-  const [heartMeCount, setHeartMeCount] = useState(94);
+  const [heartMeCount, setHeartMeCount] = useState(0);
   const [heartMeTarget] = useState(100);
 
   const [followCount, setFollowCount] = useState(0);
@@ -43,14 +44,14 @@ export const GoalsPage: React.FC = () => {
         {/* 1. Heart Me Gift Goal */}
         <WidgetCard
           widgetId="goal-heart"
-          title="Heart Me Gift Goal"
+          title={L('هدف هدية Heart Me', 'Heart Me gift goal', 'Objectif cadeau Heart Me')}
           icon={<Heart className="w-4 h-4 fill-current" />}
           obsUrl={buildObsWidgetUrl('goal-heart', account.uid, tiktokUsername)}
           showReset
           onReset={() => setHeartMeCount(0)}
           onTest={() => {
             setHeartMeCount((c) => Math.min(heartMeTarget, c + 1));
-            broadcastOverlayEvent({ type: 'goal', widgetId: 'goal-heart', amount: 1 });
+            broadcastOverlayEvent({ type: 'goal', widgetId: 'goal-heart', amount: 1, simulated: true });
           }}
         >
           <div className="flex flex-col items-center gap-3">
@@ -69,7 +70,7 @@ export const GoalsPage: React.FC = () => {
         {/* 2. Follow Goal */}
         <WidgetCard
           widgetId="goal-follow"
-          title="Follow Goal"
+          title={L('هدف المتابعين', 'Follow goal', 'Objectif abonnés')}
           icon={<UserPlus className="w-4 h-4" />}
           obsUrl={buildObsWidgetUrl('goal-follow', account.uid, tiktokUsername, {
             theme: followThemeIdx,
@@ -78,7 +79,7 @@ export const GoalsPage: React.FC = () => {
           onReset={() => setFollowCount(0)}
           onTest={() => {
             setFollowCount((c) => Math.min(followTarget, c + 5));
-            broadcastOverlayEvent({ type: 'goal', widgetId: 'goal-follow', amount: 5 });
+            broadcastOverlayEvent({ type: 'goal', widgetId: 'goal-follow', amount: 5, simulated: true });
           }}
         >
           <div className="w-full flex items-center justify-between gap-3 px-2">
@@ -88,14 +89,14 @@ export const GoalsPage: React.FC = () => {
                 setFollowThemeIdx((i) => (i - 1 + FOLLOW_THEMES.length) % FOLLOW_THEMES.length)
               }
               className="w-8 h-8 rounded-full bg-[#E50914] text-white flex items-center justify-center shrink-0 hover:brightness-110"
-              aria-label="Previous theme"
+              aria-label={L('اللون السابق', 'Previous color', 'Couleur précédente')}
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
 
             <div className="flex-1 max-w-md mx-auto">
               <div className="flex items-center justify-between text-xs font-bold mb-1.5" style={{ color: fTheme.color }}>
-                <span>Follow Goal ({fTheme.name})</span>
+                <span>{L('المتابعون', 'Followers', 'Abonnés')} ({L(fTheme.nameAr, fTheme.nameEn, fTheme.nameFr)})</span>
                 <span className="font-mono">
                   {followCount} / {followTarget}
                 </span>
@@ -118,7 +119,7 @@ export const GoalsPage: React.FC = () => {
               type="button"
               onClick={() => setFollowThemeIdx((i) => (i + 1) % FOLLOW_THEMES.length)}
               className="w-8 h-8 rounded-full bg-[#E50914] text-white flex items-center justify-center shrink-0 hover:brightness-110"
-              aria-label="Next theme"
+              aria-label={L('اللون التالي', 'Next color', 'Couleur suivante')}
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -128,7 +129,7 @@ export const GoalsPage: React.FC = () => {
         {/* 3. Likes Goal */}
         <WidgetCard
           widgetId="goal-likes"
-          title="Likes Goal"
+          title={L('هدف الإعجاب', 'Likes goal', "Objectif J'aime")}
           icon={<Flame className="w-4 h-4" />}
           obsUrl={buildObsWidgetUrl('goal-likes', account.uid, tiktokUsername, {
             theme: likesThemeIdx,
@@ -137,7 +138,7 @@ export const GoalsPage: React.FC = () => {
           onReset={() => setLikesCount(0)}
           onTest={() => {
             setLikesCount((c) => Math.min(likesTarget, c + 50));
-            broadcastOverlayEvent({ type: 'goal', widgetId: 'goal-likes', amount: 50 });
+            broadcastOverlayEvent({ type: 'goal', widgetId: 'goal-likes', amount: 50, simulated: true });
           }}
         >
           <div className="w-full flex items-center justify-between gap-3 px-2">
@@ -147,14 +148,14 @@ export const GoalsPage: React.FC = () => {
                 setLikesThemeIdx((i) => (i - 1 + LIKE_THEMES.length) % LIKE_THEMES.length)
               }
               className="w-8 h-8 rounded-full bg-[#E50914] text-white flex items-center justify-center shrink-0 hover:brightness-110"
-              aria-label="Previous theme"
+              aria-label={L('اللون السابق', 'Previous color', 'Couleur précédente')}
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
 
             <div className="flex-1 max-w-md mx-auto">
               <div className="flex items-center justify-between text-xs font-bold mb-1.5" style={{ color: lTheme.color }}>
-                <span>Like Goal ({lTheme.name})</span>
+                <span>{L('الإعجاب', 'Likes', "J'aime")} ({L(lTheme.nameAr, lTheme.nameEn, lTheme.nameFr)})</span>
                 <span className="font-mono">
                   {likesCount} / {likesTarget}
                 </span>
@@ -177,7 +178,7 @@ export const GoalsPage: React.FC = () => {
               type="button"
               onClick={() => setLikesThemeIdx((i) => (i + 1) % LIKE_THEMES.length)}
               className="w-8 h-8 rounded-full bg-[#E50914] text-white flex items-center justify-center shrink-0 hover:brightness-110"
-              aria-label="Next theme"
+              aria-label={L('اللون التالي', 'Next color', 'Couleur suivante')}
             >
               <ChevronRight className="w-4 h-4" />
             </button>

@@ -3,23 +3,29 @@ import { LayoutGrid, Plus, Trash2, Copy, Save, Monitor, Smartphone } from 'lucid
 import { DashboardLayout } from '../components/layout/DashboardLayout';
 import { SceneWidgetItem, useAppStore } from '../store/useAppStore';
 import { translations } from '../i18n';
-import { buildObsSceneUrl } from '../utils/obsUrl';
+import { buildObsSceneUrl, copyObsUrl, missingUsernameWarning, obsLinkMissingUsername } from '../utils/obsUrl';
+import { ObsLinkActions } from '../components/ui/ObsLinkActions';
 import { useToast } from '../components/ui/ToastProvider';
 
 const AVAILABLE_WIDGETS = [
-  { type: 'like', label: 'Like Overlay', w: 26, h: 18 },
-  { type: 'follow', label: 'Follow Overlay', w: 28, h: 18 },
-  { type: 'coin-jar', label: 'Coin Jar', w: 22, h: 28 },
-  { type: 'heart-fountain', label: 'Heart Fountain', w: 24, h: 28 },
-  { type: 'goal-follow', label: 'Follow Goal', w: 34, h: 12 },
-  { type: 'goal-likes', label: 'Likes Goal', w: 34, h: 12 },
-  { type: 'comments', label: 'Live Comments', w: 28, h: 32 },
-  { type: 'social', label: 'Social Display', w: 26, h: 14 },
+  { type: 'gift', label: { ar: 'تنبيه هدية', en: 'Gift alert', fr: 'Alerte cadeau' }, w: 32, h: 20 },
+  { type: 'gift-spotlight', label: { ar: 'هدية كبيرة', en: 'Big gift', fr: 'Gros cadeau' }, w: 38, h: 16 },
+  { type: 'like', label: { ar: 'تنبيه إعجاب', en: 'Like alert', fr: 'Alerte J\'aime' }, w: 26, h: 18 },
+  { type: 'like-combo', label: { ar: 'سلسلة إعجاب', en: 'Like combo', fr: 'Combo J\'aime' }, w: 24, h: 16 },
+  { type: 'follow', label: { ar: 'تنبيه متابعة', en: 'Follow alert', fr: 'Alerte abonnement' }, w: 28, h: 18 },
+  { type: 'share', label: { ar: 'تنبيه مشاركة', en: 'Share alert', fr: 'Alerte partage' }, w: 28, h: 15 },
+  { type: 'coin-jar', label: { ar: 'برطمان العملات', en: 'Coin jar', fr: 'Bocal à pièces' }, w: 22, h: 28 },
+  { type: 'heart-fountain', label: { ar: 'نافورة القلوب', en: 'Heart fountain', fr: 'Fontaine de cœurs' }, w: 24, h: 28 },
+  { type: 'goal-follow', label: { ar: 'هدف المتابعين', en: 'Follow goal', fr: 'Objectif abonnés' }, w: 34, h: 12 },
+  { type: 'goal-likes', label: { ar: 'هدف الإعجاب', en: 'Likes goal', fr: 'Objectif J\'aime' }, w: 34, h: 12 },
+  { type: 'comments', label: { ar: 'التعليقات المباشرة', en: 'Live comments', fr: 'Commentaires en direct' }, w: 28, h: 32 },
+  { type: 'social', label: { ar: 'حسابات التواصل', en: 'Social accounts', fr: 'Réseaux sociaux' }, w: 26, h: 14 },
 ];
 
 export const LinkScenesPage: React.FC = () => {
   const { language, account, tiktokUsername, scenes, saveScene } = useAppStore();
   const t = translations[language];
+  const L = (ar: string, en: string, fr: string) => (language === 'ar' ? ar : language === 'fr' ? fr : en);
   const { showToast } = useToast();
 
   const initialScene = scenes[0] ?? {
@@ -38,13 +44,17 @@ export const LinkScenesPage: React.FC = () => {
   const canvasRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef<{ id: string; startX: number; startY: number; origX: number; origY: number } | null>(null);
 
-  const obsSceneUrl = buildObsSceneUrl(sceneId, account.uid, tiktokUsername);
+  // Scene layout travels in the link so a separate OBS/TikTok Studio
+  // browser profile (no dashboard localStorage) renders the same scene.
+  const obsSceneUrl = buildObsSceneUrl(sceneId, account.uid, tiktokUsername, {
+    params: { items: JSON.stringify(items.map((i) => ({ t: i.widgetType, x: i.x, y: i.y, w: i.width, h: i.height }))) },
+  });
 
   const handleAddWidget = (w: (typeof AVAILABLE_WIDGETS)[number]) => {
     const newItem: SceneWidgetItem = {
       id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
       widgetType: w.type,
-      label: w.label,
+      label: L(w.label.ar, w.label.en, w.label.fr),
       x: 10 + (items.length * 6) % 50,
       y: 10 + (items.length * 8) % 50,
       width: w.w,
@@ -99,12 +109,13 @@ export const LinkScenesPage: React.FC = () => {
 
   const handleCopyUrl = async () => {
     handleSaveScene();
-    try {
-      await navigator.clipboard.writeText(obsSceneUrl);
-    } catch {
-      // ignore
+    const copied = await copyObsUrl(obsSceneUrl);
+    if (!copied.ok) {
+      showToast(L(`تعذّر النسخ (${copied.error ?? ''})`, `Copy failed (${copied.error ?? ''})`, `Copie impossible (${copied.error ?? ''})`), 'error');
+      return;
     }
-    showToast(t.common.copied, 'success');
+    if (obsLinkMissingUsername(obsSceneUrl)) showToast(missingUsernameWarning(language), 'error');
+    else showToast(t.common.copied, 'success');
   };
 
   return (
@@ -117,7 +128,7 @@ export const LinkScenesPage: React.FC = () => {
             type="text"
             value={sceneName}
             onChange={(e) => setSceneName(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-[#18181E] border border-[#1F1F26] text-xs font-bold text-white w-44"
+            className="px-3 py-1.5 rounded-lg bg-[#18181E] border border-[#1F1F26] text-xs font-bold text-white w-44 max-w-full" aria-label={L('اسم المشهد', 'Scene name', 'Nom de la scène')}
           />
           <div className="flex items-center rounded-lg bg-[#18181E] border border-[#1F1F26] p-0.5 text-xs">
             <button
@@ -158,6 +169,7 @@ export const LinkScenesPage: React.FC = () => {
             <Copy className="w-3.5 h-3.5" />
             <span>{t.common.copy}</span>
           </button>
+          <ObsLinkActions url={obsSceneUrl} hideCopy compact />
           <button
             type="button"
             onClick={handleSaveScene}
@@ -176,7 +188,7 @@ export const LinkScenesPage: React.FC = () => {
             <div className="h-[2px] w-full dz-card-top-glow absolute top-0 inset-x-0" />
             <h3 className="text-xs font-bold text-white flex items-center gap-2">
               <LayoutGrid className="w-4 h-4 text-[#E50914]" />
-              <span>{language === 'ar' ? 'إضافة ودجت للمشهد' : 'Add Widget to Scene'}</span>
+              <span>{L('إضافة ودجت للمشهد', 'Add widget to scene', 'Ajouter un widget à la scène')}</span>
             </h3>
             <div className="grid grid-cols-2 lg:grid-cols-1 gap-1.5">
               {AVAILABLE_WIDGETS.map((w) => (
@@ -186,7 +198,7 @@ export const LinkScenesPage: React.FC = () => {
                   onClick={() => handleAddWidget(w)}
                   className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#18181E] hover:bg-[#23232A] border border-[#1F1F26] text-xs text-zinc-200 transition-colors"
                 >
-                  <span>{w.label}</span>
+                  <span className="truncate">{L(w.label.ar, w.label.en, w.label.fr)}</span>
                   <Plus className="w-3.5 h-3.5 text-[#E50914]" />
                 </button>
               ))}
@@ -196,7 +208,7 @@ export const LinkScenesPage: React.FC = () => {
           {selectedItem && (
             <div className="relative rounded-2xl bg-[#121216] border border-[#1F1F26] overflow-hidden p-4 space-y-3 text-xs">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-white">{selectedItem.label}</span>
+                <span className="font-bold text-white truncate">{selectedItem.label}</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -209,7 +221,7 @@ export const LinkScenesPage: React.FC = () => {
                 </button>
               </div>
               <div>
-                <label className="text-zinc-400">Width: {selectedItem.width}%</label>
+                <label className="text-zinc-400">{L('العرض', 'Width', 'Largeur')}: {selectedItem.width}%</label>
                 <input
                   type="range"
                   min={12}
@@ -226,7 +238,7 @@ export const LinkScenesPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="text-zinc-400">Height: {selectedItem.height}%</label>
+                <label className="text-zinc-400">{L('الارتفاع', 'Height', 'Hauteur')}: {selectedItem.height}%</label>
                 <input
                   type="range"
                   min={8}
@@ -263,10 +275,8 @@ export const LinkScenesPage: React.FC = () => {
             }}
           >
             {items.length === 0 && (
-              <div className="absolute inset-0 flex items-center justify-center text-xs text-zinc-500 pointer-events-none">
-                {language === 'ar'
-                  ? 'أضف الودجتات من القائمة واسحبها لتحديد مواضعها في رابط OBS الواحد'
-                  : 'Add widgets from the left and drag them to position inside your unified OBS scene'}
+              <div className="absolute inset-0 flex items-center justify-center px-4 text-center text-xs text-zinc-500 pointer-events-none">
+                {L('أضف الودجتات من القائمة واسحبها داخل رابط OBS الواحد.', 'Add widgets from the list and drag them inside the single OBS link.', 'Ajoutez les widgets de la liste et déplacez-les dans le lien OBS unique.')}
               </div>
             )}
 

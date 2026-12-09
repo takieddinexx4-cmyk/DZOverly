@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+
+let savedSidebarScrollTop = 0;
 import { NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Shield, FileText, Headphones, X } from 'lucide-react';
+import { Shield, Headphones, X } from 'lucide-react';
 import { DZLogo } from '../brand/DZLogo';
 import { NAV_ITEMS } from './navItems';
 import { useAppStore } from '../../store/useAppStore';
@@ -16,10 +18,27 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
   const { language } = useAppStore();
   const t = translations[language];
   const location = useLocation();
-  const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | 'support' | null>(null);
+  const [legalModal, setLegalModal] = useState<'privacy' | null>(null);
+  const desktopNavRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    if (desktopNavRef.current) {
+      desktopNavRef.current.scrollTop = savedSidebarScrollTop;
+    }
+  }, [location.pathname]);
 
   const renderLinks = (isMobile = false) => (
-    <nav className="flex-1 overflow-y-auto px-1.5 py-2 space-y-1">
+    <nav
+      ref={isMobile ? undefined : desktopNavRef}
+      onScroll={
+        isMobile
+          ? undefined
+          : (e) => {
+              savedSidebarScrollTop = e.currentTarget.scrollTop;
+            }
+      }
+      className="flex-1 overflow-y-auto px-1.5 py-2 space-y-1"
+    >
       {NAV_ITEMS.map((item) => {
         const Icon = item.icon;
         const isActive =
@@ -45,24 +64,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
               />
             )}
 
-            {item.isNew && (
-              <span
-                className={`relative z-10 px-1.5 py-0.2 rounded-full bg-[#22C55E] text-[9px] font-bold text-black leading-tight ${
-                  isMobile ? 'order-last ms-auto' : 'absolute top-1 end-1'
-                }`}
-              >
-                {t.common.newBadge}
-              </span>
-            )}
-
             <Icon
               className={`relative z-10 w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${
                 isActive ? 'text-[#FF1E2D]' : 'text-zinc-400 group-hover:text-zinc-200'
               }`}
             />
             <span
-              className={`relative z-10 leading-tight font-medium ${
-                isMobile ? 'text-xs' : 'text-[10px] text-center line-clamp-2'
+              className={`relative z-10 leading-[1.2] font-medium break-words ${
+                isMobile ? 'text-xs' : 'text-[10px] text-center line-clamp-2 w-full px-0.5'
               }`}
             >
               {t.nav[item.id]}
@@ -74,33 +83,27 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
   );
 
   const renderFooter = () => (
-    <div className="p-2 border-t border-[#1F1F26] space-y-1.5 text-[10px]">
-      <div className="grid grid-cols-2 gap-1">
+    <div className="p-2 border-t border-[#1F1F26] space-y-2 text-[10px]">
+      <div className={`grid gap-1 grid-cols-1`}>
         <button
           type="button"
           onClick={() => setLegalModal('privacy')}
-          className="flex flex-col items-center gap-0.5 py-1.5 rounded-lg bg-[#18181E] hover:bg-[#23232A] text-zinc-400 hover:text-white transition-colors"
+          className="flex flex-col items-center gap-1 py-1.5 rounded-lg bg-[#141419] hover:bg-[#1e1e26] text-zinc-300 hover:text-white transition-colors group"
         >
-          <Shield className="w-3.5 h-3.5" />
-          <span className="truncate max-w-full px-1">{t.common.privacy}</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setLegalModal('terms')}
-          className="flex flex-col items-center gap-0.5 py-1.5 rounded-lg bg-[#18181E] hover:bg-[#23232A] text-zinc-400 hover:text-white transition-colors"
-        >
-          <FileText className="w-3.5 h-3.5" />
-          <span className="truncate max-w-full px-1">{t.common.terms}</span>
+          <Shield className="w-4 h-4 text-[#FF1E2D] drop-shadow-[0_0_8px_rgba(229,9,20,0.75)] group-hover:scale-110 transition-transform" />
+          <span className="truncate max-w-full px-0.5 font-medium">{t.common.privacy}</span>
         </button>
       </div>
-      <button
-        type="button"
-        onClick={() => setLegalModal('support')}
-        className="w-full flex items-center justify-center gap-1 py-1.5 rounded-lg bg-[#E50914]/15 hover:bg-[#E50914]/25 border border-[#E50914]/30 text-[#FF1E2D] font-semibold transition-colors"
+      <a
+        href="https://t.me/Spi_derGhost"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Telegram @Spi_derGhost"
+        className="w-full flex items-center justify-center gap-1.5 py-2 rounded-full bg-gradient-to-r from-[#8F040C] via-[#C80812] to-[#E50914] hover:brightness-110 border border-[#FF2A3B]/50 text-white font-bold shadow-[0_0_16px_rgba(229,9,20,0.55)] transition-all active:scale-95"
       >
-        <Headphones className="w-3.5 h-3.5" />
         <span>{t.common.support}</span>
-      </button>
+        <Headphones className="w-3.5 h-3.5 text-white" />
+      </a>
     </div>
   );
 
@@ -110,7 +113,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
       <aside className="hidden lg:flex flex-col w-[92px] shrink-0 bg-[#0C0C0F] border-e border-[#1F1F26] h-screen sticky top-0 z-30">
         <div className="flex flex-col items-center justify-center py-3 border-b border-[#1F1F26]">
           <DZLogo variant="icon" className="w-11 h-8" />
-          <span className="text-[10px] font-bold tracking-wide text-zinc-200 mt-1">
+          <span className="text-[10px] font-bold text-zinc-200 mt-1" dir="ltr">
             {t.common.brandName}
           </span>
         </div>
@@ -144,6 +147,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
                 <button
                   type="button"
                   onClick={onCloseMobile}
+                  aria-label={t.common.close}
                   className="p-1.5 rounded-lg bg-[#18181E] text-zinc-400 hover:text-white"
                 >
                   <X className="w-4 h-4" />
@@ -179,30 +183,20 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
                 <button
                   type="button"
                   onClick={() => setLegalModal(null)}
+                  aria-label={t.common.close}
                   className="p-1 rounded-lg bg-[#18181E] text-zinc-400 hover:text-white"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className="p-5 text-sm text-zinc-300 space-y-3 leading-relaxed">
+              <div className="p-5 text-sm text-zinc-300 leading-relaxed">
                 {legalModal === 'privacy' && (
                   <p>
-                    DZOverlay stores all widget configurations, scenes, and automation rules locally
-                    in your browser (localStorage). No passwords are ever requested; TikTok Live
-                    connection uses only your public @username via the local bridge.
-                  </p>
-                )}
-                {legalModal === 'terms' && (
-                  <p>
-                    DZOverlay is a creator companion tool for TikTok Live and OBS Studio. You are
-                    responsible for complying with TikTok community guidelines and streaming rules.
-                  </p>
-                )}
-                {legalModal === 'support' && (
-                  <p>
-                    Need help setting up OBS Browser Sources or the local-bridge on Windows? Visit
-                    the Account page to download the local bridge or export your JSON settings
-                    backup.
+                    {language === 'ar'
+                      ? 'تُحفظ الإعدادات محليًا في متصفحك.'
+                      : language === 'fr'
+                        ? "Les paramètres sont enregistrés localement dans votre navigateur."
+                        : 'Settings are saved locally in your browser.'}
                   </p>
                 )}
               </div>

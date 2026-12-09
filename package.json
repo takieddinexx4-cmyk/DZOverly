@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "zip": "node scripts/make-zip.mjs"
+    "zip": "node scripts/make-zip.mjs",
+    "test": "tsc src/engine/types.ts src/engine/avatar.ts src/engine/eventManager.ts src/engine/leaderboard.ts src/engine/simulator.ts src/widget-library/registry.ts src/connection/connectionCore.ts src/utils/obsUrl.ts --outDir .test-build --module commonjs --target es2020 --moduleResolution node --skipLibCheck --esModuleInterop && node -e \"require('fs').writeFileSync('.test-build/package.json','{\\\"type\\\":\\\"commonjs\\\"}')\" && node --test tests/engine.test.cjs tests/frontend-connection.test.cjs",
+    "blueprint:new": "node scripts/animation-blueprint.mjs new",
+    "blueprint:validate": "node scripts/animation-blueprint.mjs validate"
   },
   "dependencies": {
     "framer-motion": "^11.11.17",
@@ -24,7 +27,7 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.3",
     "autoprefixer": "^10.4.20",
-    "postcss": "^10.4.47",
+    "postcss": "^8.4.47",
     "tailwindcss": "^3.4.14",
     "typescript": "^5.6.3",
     "vite": "^5.4.10"

@@ -1,104 +1,105 @@
-import React, { useState } from 'react';
-import { History, RotateCw, Heart, Gift, UserPlus, Share2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { FlaskConical } from 'lucide-react';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
 import { useAppStore } from '../store/useAppStore';
 import { translations } from '../i18n';
 import { useToast } from '../components/ui/ToastProvider';
-import { broadcastOverlayEvent } from '../utils/broadcast';
+import { broadcastStreamEvent } from '../utils/broadcast';
+import { makeSimulatedEvent, simulatedBurst } from '../engine/simulator';
+import type { StreamEvent, StreamEventType } from '../engine/types';
+import { connectionManager } from '../connection/connectionManager';
 
-interface LiveEventItem {
-  id: string;
-  type: 'gift' | 'follow' | 'like' | 'share';
-  user: string;
-  detail: string;
-  time: string;
-}
-
-const INITIAL_EVENTS: LiveEventItem[] = [
-  { id: 'e1', type: 'gift', user: '@dz_king', detail: 'Lion Gift (29,999)', time: '1m ago' },
-  { id: 'e2', type: 'follow', user: '@amina_live', detail: 'New Follower', time: '2m ago' },
-  { id: 'e3', type: 'like', user: '@yassine_16', detail: 'Sent 200 likes', time: '4m ago' },
-  { id: 'e4', type: 'share', user: '@nina_tv', detail: 'Shared the live stream', time: '5m ago' },
-  { id: 'e5', type: 'gift', user: '@sam_pro', detail: 'Rose ×10', time: '7m ago' },
+const SIMULATIONS: { key: StreamEventType | 'burst'; ar: string; en: string; fr: string }[] = [
+  { key: 'follow', ar: 'متابعة', en: 'Follow', fr: 'Abonnement' },
+  { key: 'gift', ar: 'هدية', en: 'Gift', fr: 'Cadeau' },
+  { key: 'like', ar: 'إعجاب', en: 'Like', fr: "J'aime" },
+  { key: 'chat', ar: 'تعليق', en: 'Comment', fr: 'Commentaire' },
+  { key: 'share', ar: 'مشاركة', en: 'Share', fr: 'Partage' },
+  { key: 'burst', ar: 'دفعة أحداث', en: 'Event burst', fr: "Salve d'événements" },
 ];
 
 export const EventsPage: React.FC = () => {
-  const { language } = useAppStore();
+  const language = useAppStore((s) => s.language);
+  const connection = useAppStore((s) => s.connection);
+  const [realEvents, setRealEvents] = useState<StreamEvent[]>(() => connectionManager.getRealEvents());
+  useEffect(() => {
+    const sync = () => setRealEvents(connectionManager.getRealEvents());
+    const unsub = connectionManager.onEvent((e) => { if (!e.simulated) sync(); });
+    sync();
+    return unsub;
+  }, []);
   const t = translations[language];
   const { showToast } = useToast();
-  const [filter, setFilter] = useState<'all' | 'gift' | 'follow' | 'like' | 'share'>('all');
+  const ar = language === 'ar';
+  const fr = language === 'fr';
 
-  const filtered =
-    filter === 'all' ? INITIAL_EVENTS : INITIAL_EVENTS.filter((e) => e.type === filter);
-
-  const handleReplay = (ev: LiveEventItem) => {
-    broadcastOverlayEvent({
-      type: ev.type,
-      username: ev.user,
-      message: ev.detail,
-    });
-    showToast(`Replayed ${ev.type} from ${ev.user}`, 'success');
+  const fireSimulated = (type: StreamEventType | 'burst') => {
+    if (type === 'burst') {
+      simulatedBurst().forEach((ev, i) => setTimeout(() => broadcastStreamEvent(ev), i * 300));
+    } else {
+      broadcastStreamEvent(makeSimulatedEvent(type));
+    }
+    showToast(
+      ar ? 'أُرسل حدث محاكاة إلى الودجتات' : fr ? 'Événement simulé envoyé aux widgets' : 'Simulated event sent to widgets',
+      'success',
+    );
   };
 
   return (
     <DashboardLayout title={t.nav.latestEvents} description={t.pageDescriptions.latestEvents}>
       <div className="relative rounded-2xl bg-[#121216] border border-[#1F1F26] overflow-hidden p-5 space-y-4">
         <div className="h-[2px] w-full dz-card-top-glow absolute top-0 inset-x-0" />
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-sm font-bold text-white">
-            <History className="w-4 h-4 text-[#E50914]" />
-            <span>{t.nav.latestEvents}</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5 text-xs">
-            {(['all', 'gift', 'follow', 'like', 'share'] as const).map((f) => (
-              <button
-                key={f}
-                type="button"
-                onClick={() => setFilter(f)}
-                className={`px-3 py-1 rounded-lg capitalize border ${
-                  filter === f
-                    ? 'bg-[#E50914] border-[#E50914] text-white font-bold'
-                    : 'bg-[#18181E] border-[#1F1F26] text-zinc-300'
-                }`}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <FlaskConical className="w-4 h-4 text-[#F5B700]" />
+          <h2 className="text-sm font-bold text-white">
+            {ar ? 'محاكي الأحداث' : fr ? "Simulateur d'événements" : 'Event simulator'}
+          </h2>
+          <span className="px-1.5 py-0.5 rounded bg-amber-400 text-black text-[9px] font-black">SIMULATED</span>
         </div>
-
-        <div className="space-y-2">
-          {filtered.map((ev) => (
-            <div
-              key={ev.id}
-              className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#18181E] border border-[#1F1F26] text-xs"
+        <p className="text-xs text-zinc-400 leading-relaxed">
+          {ar
+            ? 'أحداث اختبار موسومة SIMULATED.'
+            : fr
+              ? "Événements de test étiquetés SIMULATED."
+              : 'Labelled SIMULATED test events.'}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {SIMULATIONS.map((s) => (
+            <button
+              key={s.key}
+              type="button"
+              onClick={() => fireSimulated(s.key)}
+              className="px-3 py-1.5 rounded-lg bg-[#18181E] hover:bg-[#23232A] border border-[#2a2a34] text-xs text-zinc-100 font-semibold transition-colors"
             >
-              <div className="flex items-center gap-3">
-                {ev.type === 'gift' && <Gift className="w-4 h-4 text-[#F5B700]" />}
-                {ev.type === 'follow' && <UserPlus className="w-4 h-4 text-purple-400" />}
-                {ev.type === 'like' && <Heart className="w-4 h-4 text-rose-500 fill-current" />}
-                {ev.type === 'share' && <Share2 className="w-4 h-4 text-blue-400" />}
-                <div>
-                  <span className="font-mono font-bold text-white" dir="ltr">
-                    {ev.user}
-                  </span>
-                  <span className="text-zinc-400 ms-2">{ev.detail}</span>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-zinc-500">{ev.time}</span>
-                <button
-                  type="button"
-                  onClick={() => handleReplay(ev)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#23232A] hover:bg-[#E50914] text-zinc-100 font-semibold transition-colors"
-                >
-                  <RotateCw className="w-3.5 h-3.5" />
-                  <span>Replay</span>
-                </button>
-              </div>
-            </div>
+              {ar ? s.ar : fr ? s.fr : s.en}
+            </button>
           ))}
         </div>
+      </div>
+
+      <div className="relative rounded-2xl bg-[#121216] border border-[#1F1F26] overflow-hidden p-5 space-y-3">
+        <div className="h-[2px] w-full dz-card-top-glow absolute top-0 inset-x-0" />
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="text-sm font-bold text-white">
+            {ar ? 'أحدث الأحداث الحقيقية' : fr ? 'Derniers événements réels' : 'Latest real events'}
+          </h2>
+          <span className="font-mono text-[11px] text-zinc-400" dir="ltr">{connection.state}</span>
+        </div>
+        {realEvents.length === 0 ? (
+          <p className="text-xs text-zinc-500">
+            {ar ? 'غير متاح — لا أحداث حقيقية بعد. المحاكاة أعلاه لا تُحتسب هنا.' : fr ? 'Non disponible — aucun événement réel. La simulation ne compte pas ici.' : 'Not Available — no real events yet. The simulator above does not count here.'}
+          </p>
+        ) : (
+          <div className="space-y-1.5 max-h-[320px] overflow-y-auto">
+            {[...realEvents].slice(-20).reverse().map((ev) => (
+              <div key={ev.id} className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#18181E] border border-[#1F1F26] text-xs">
+                <span className="font-mono text-zinc-200 truncate" dir="ltr">@{ev.user.username || ev.user.displayName}</span>
+                <span className="text-zinc-400 shrink-0">{ev.type}</span>
+                <span className="font-mono text-zinc-500 shrink-0">{new Date(ev.timestamp).toLocaleTimeString()}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </DashboardLayout>
   );

@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz10-social-card",
+  "designName": "DZ-10 Social Accounts Card",
+  "sourceArtwork": "src/assets/dz10-social-card-frame.webp (1600x751 transparent WebP, flood-fill alpha from black bg; original generated purple neon violet glass social card, golden crown with violet gems top-centre, empty circular avatar ring left, two empty dark glass name/handle plates centre, empty violet follow-button pill right; no text/logos/people/platform glyphs baked in)",
+  "baseArtwork": "src/assets/dz10-social-card-base.webp (crown + follow-button polygons erased; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Purple Neon streamer social accounts card: violet glass banner, golden crown, rotating configured accounts",
+    "materials": [
+      "violet neon glass",
+      "gold filigree",
+      "amethyst gems",
+      "magenta-violet gradient button"
+    ],
+    "geometry": "Frame 1600x751 (aspect 2.13) rendered at 52% width centred = approx 1.15x DZ-01 height. Card x3%-97%, y26%-93%. Crown x42.5%-57.5%, y4%-26%, centre 50%x15%. Avatar ring outer x7.5%-27%, centre 17.3%x58%, inner empty circle approx x9%-25.5%. Name plate x31.5%-67.5%, y39%-57.5%, centre 49.5%x48.2%. Handle plate x31.5%-67.5%, y62.5%-81%, centre 49.5%x71.8%. Follow button x70.5%-93.5%, y51%-68.5%, centre 82%x59.8%.",
+    "lighting": "Violet neon energy born at crown gem, travels card edge, cascades corner gems to avatar ring and follow button.",
+    "colors": {
+      "primary": "#A855F7",
+      "deep": "#2E1065",
+      "accent": "#F0ABFC",
+      "gold": "#F5B700"
+    },
+    "avatarSlot": {
+      "centerPct": [
+        17.3,
+        58
+      ],
+      "diameterPctWidth": 15.5,
+      "note": "streamer initial letter only; never a viewer/event avatar, never a generated face"
+    },
+    "textZone": {
+      "namePlateXPct": [
+        31.5,
+        67.5
+      ],
+      "namePlateYPct": [
+        39,
+        57.5
+      ],
+      "handlePlateXPct": [
+        31.5,
+        67.5
+      ],
+      "handlePlateYPct": [
+        62.5,
+        81
+      ],
+      "followButtonXPct": [
+        70.5,
+        93.5
+      ],
+      "followButtonYPct": [
+        51,
+        68.5
+      ]
+    },
+    "decorativeElements": [
+      "golden crown",
+      "amethyst corner gems",
+      "gold filigree",
+      "neon avatar ring"
+    ],
+    "stationaryElements": [
+      "violet glass card",
+      "name/handle plates (dynamic text above)",
+      "avatar ring"
+    ],
+    "movementOpportunities": [
+      "crown floats on the 4s rhythm",
+      "neon energy travels card edge",
+      "account content flips every 4s",
+      "follow button pulses on flip",
+      "gem cascade crown->corners->button"
+    ]
+  },
+  "animationPersonality": "One harmonized 4s social rhythm: crown floats, neon edge energy completes one circuit, gems cascade crown->corners->button, and at each 4s beat the configured account content flips (rotateX) to the next streamer account while the follow button pulses once. No competing motions; rotation pauses when paused/reduced-motion/idle=none (first account stays).",
+  "movableElements": [
+    {
+      "id": "crown",
+      "label": "Golden crown with violet gems",
+      "polygonPct": [
+        [
+          42,
+          26
+        ],
+        [
+          42.5,
+          14
+        ],
+        [
+          45,
+          20
+        ],
+        [
+          47,
+          8
+        ],
+        [
+          50,
+          3.5
+        ],
+        [
+          53,
+          8
+        ],
+        [
+          55,
+          20
+        ],
+        [
+          57.5,
+          14
+        ],
+        [
+          58,
+          26
+        ],
+        [
+          54,
+          28
+        ],
+        [
+          46,
+          28
+        ]
+      ],
+      "transformOriginPct": [
+        50,
+        24
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -1.1,
+        "scale": 1.01,
+        "durationSec": 4,
+        "delaySec": 0,
+        "brightnessPeak": 1.16
+      },
+      "event": {
+        "rotateDeg": 1.2,
+        "xPct": 0,
+        "yPct": -1.8,
+        "scale": 1.04,
+        "durationSec": 1.1,
+        "delaySec": 0,
+        "brightnessPeak": 1.4
+      }
+    },
+    {
+      "id": "followButton",
+      "label": "Violet follow button pill",
+      "polygonPct": [
+        [
+          70.5,
+          54
+        ],
+        [
+          73,
+          51
+        ],
+        [
+          91,
+          51
+        ],
+        [
+          93.5,
+          54
+        ],
+        [
+          93.5,
+          65.5
+        ],
+        [
+          91,
+          68.5
+        ],
+        [
+          73,
+          68.5
+        ],
+        [
+          70.5,
+          65.5
+        ]
+      ],
+      "transformOriginPct": [
+        82,
+        59.8
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.025,
+        "durationSec": 4,
+        "delaySec": 0,
+        "brightnessPeak": 1.14
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.06,
+        "durationSec": 0.9,
+        "delaySec": 0,
+        "brightnessPeak": 1.45
+      }
+    }
+  ],
+  "idleAnimation": [
+    {
+      "note": "crown floats + button pulses on the single 4s beat",
+      "element": "crown+followButton",
+      "movement": "float+pulse",
+      "direction": "up/outward",
+      "speed": "slow",
+      "durationMs": 4000,
+      "easing": "easeInOut",
+      "glowIntensity": 88,
+      "particleBehavior": "amethyst sparkles when particles on",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    {
+      "note": "neon energy travels the measured card edge, one circuit per beat",
+      "element": "framePath",
+      "movement": "light dash along card edge",
+      "direction": "clockwise",
+      "speed": "slow",
+      "durationMs": 4000,
+      "easing": "easeInOut",
+      "glowIntensity": 88,
+      "particleBehavior": "none",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    {
+      "note": "configured account flips to next every 4s; gems cascade crown->corners->button",
+      "element": "accountContent+gems",
+      "movement": "rotateX flip + gem cascade",
+      "direction": "forward",
+      "speed": "medium",
+      "durationMs": 550,
+      "easing": "easeInOut",
+      "glowIntensity": 90,
+      "particleBehavior": "few sparkles on flip",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  ],
+  "reactions": {
+    "follow": {
+      "note": "real new follow: crown lifts, button flares, sparkle burst; account rotation unchanged",
+      "element": "crown+followButton",
+      "movement": "lift+flare",
+      "direction": "up/outward",
+      "speed": "medium",
+      "durationMs": 1100,
+      "easing": "easeInOut",
+      "glowIntensity": 100,
+      "particleBehavior": "sparkle burst",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "like": {
+      "note": "soft gem shimmer only",
+      "element": "gems",
+      "movement": "shimmer",
+      "direction": "left-to-right",
+      "speed": "medium",
+      "durationMs": 900,
+      "easing": "easeInOut",
+      "glowIntensity": 60,
+      "particleBehavior": "few sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "subscription": {
+      "note": "premium crown pulse",
+      "element": "crown",
+      "movement": "pulse",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 1200,
+      "easing": "easeInOut",
+      "glowIntensity": 92,
+      "particleBehavior": "sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "gift": {
+      "note": "amethyst shimmer scaled by real gift value only",
+      "element": "gems+followButton",
+      "movement": "shimmer",
+      "direction": "left-to-right",
+      "speed": "medium",
+      "durationMs": 1000,
+      "easing": "easeInOut",
+      "glowIntensity": 75,
+      "particleBehavior": "sparkles scaled by level",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  },
+  "giftLevels": {
+    "applies": true,
+    "note": "shimmer amplitude only; gifts never change displayed accounts",
+    "levels": [
+      {
+        "level": 1,
+        "name": "small",
+        "minCoins": 0,
+        "amplitude": 0.7,
+        "durationMultiplier": 1,
+        "coinParticles": 4,
+        "waves": 1
+      },
+      {
+        "level": 2,
+        "name": "medium",
+        "minCoins": 10,
+        "amplitude": 0.85,
+        "durationMultiplier": 1.1,
+        "coinParticles": 6,
+        "waves": 1
+      },
+      {
+        "level": 3,
+        "name": "large",
+        "minCoins": 100,
+        "amplitude": 1,
+        "durationMultiplier": 1.25,
+        "coinParticles": 8,
+        "waves": 1
+      },
+      {
+        "level": 4,
+        "name": "premium",
+        "minCoins": 1000,
+        "amplitude": 1.15,
+        "durationMultiplier": 1.5,
+        "coinParticles": 12,
+        "waves": 2
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minCoins": 10000,
+        "amplitude": 1.3,
+        "durationMultiplier": 1.8,
+        "coinParticles": 16,
+        "waves": 2
+      }
+    ]
+  },
+  "leaderboardTransitions": {
+    "plan": "No leaderboard; account rotation flip is the transition (next configured account every 4s).",
+    "enterRanking": {
+      "note": "account flip in",
+      "element": "accountContent",
+      "movement": "rotateX flip",
+      "direction": "forward",
+      "speed": "medium",
+      "durationMs": 550,
+      "easing": "easeInOut",
+      "glowIntensity": 90,
+      "particleBehavior": "sparkle",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "champion": {
+      "note": "follow-event crown flare",
+      "element": "crown",
+      "movement": "flare",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 1100,
+      "easing": "easeInOut",
+      "glowIntensity": 100,
+      "particleBehavior": "sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  },
+  "premium": {
+    "note": "subscription crown pulse",
+    "element": "crown",
+    "movement": "pulse",
+    "direction": "outward",
+    "speed": "medium",
+    "durationMs": 1200,
+    "easing": "easeInOut",
+    "glowIntensity": 92,
+    "particleBehavior": "sparkles",
+    "startState": "idle",
+    "endState": "idle"
+  },
+  "legendary": {
+    "note": "legendary gift amethyst burst",
+    "element": "crown+gems",
+    "movement": "burst",
+    "direction": "outward",
+    "speed": "medium",
+    "durationMs": 1500,
+    "easing": "easeInOut",
+    "glowIntensity": 100,
+    "particleBehavior": "sparkle confetti",
+    "startState": "idle",
+    "endState": "idle"
+  },
+  "priority": [
+    "legendaryGift",
+    "premiumGift",
+    "subscription",
+    "gift",
+    "follow",
+    "like",
+    "idle"
+  ],
+  "requiredSeparatedAssets": [
+    "golden crown",
+    "follow button pill (masked duplicate layers substitute for flattened artwork)"
+  ],
+  "implementation": "Masked duplicate artwork layers clipped to measured crown/button polygons; accounts parsed only from streamer-configured settings.socialAccounts (one per line Platform:@handle or Platform|Display Name|@handle) falling back to configured title/username, else labelled simulated list in non-live preview and waiting state live; platform glyphs are generic dynamic text symbols (music note/play/camera/at-sign), never baked brand logos; rotation interval + flip from socialRhythm; transform/opacity/filter only.",
+  "performance": "GPU transform/opacity/filter; interval cleaned on unmount; reduced-motion/idle=none/paused = still on first account; target 60fps.",
+  "gems": [
+    {
+      "id": "crownGem",
+      "xPct": 50,
+      "yPct": 15,
+      "sizeEm": 1.7,
+      "delaySec": 0
+    },
+    {
+      "id": "avatarGem",
+      "xPct": 17.3,
+      "yPct": 33,
+      "sizeEm": 1.3,
+      "delaySec": 0.5
+    },
+    {
+      "id": "leftTopGem",
+      "xPct": 6,
+      "yPct": 33,
+      "sizeEm": 1.4,
+      "delaySec": 1
+    },
+    {
+      "id": "rightTopGem",
+      "xPct": 94,
+      "yPct": 33,
+      "sizeEm": 1.4,
+      "delaySec": 1
+    },
+    {
+      "id": "leftBottomGem",
+      "xPct": 6,
+      "yPct": 85,
+      "sizeEm": 1.4,
+      "delaySec": 1.5
+    },
+    {
+      "id": "rightBottomGem",
+      "xPct": 94,
+      "yPct": 85,
+      "sizeEm": 1.4,
+      "delaySec": 1.5
+    },
+    {
+      "id": "buttonGem",
+      "xPct": 82,
+      "yPct": 59.8,
+      "sizeEm": 1.2,
+      "delaySec": 2
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 46.94",
+    "description": "Energy travels the measured rounded card edge clockwise from under the crown.",
+    "d": "M12,12.2 H88 Q97,12.2 97,20 V36 Q97,43.6 88,43.6 H12 Q3,43.6 3,36 V20 Q3,12.2 12,12.2 Z",
+    "idleDurationSec": 4,
+    "eventDurationSec": 1.1,
+    "strokeWidthEm": 0.3
+  },
+  "socialRhythm": {
+    "durationSec": 4,
+    "rotationSec": 4,
+    "flipSec": 0.55,
+    "note": "one harmonized 4s beat: crown float, edge energy circuit, gem cascade, account flip + follow-button pulse"
+  }
+}

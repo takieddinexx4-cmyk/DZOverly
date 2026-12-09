@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz09-followers-counter",
+  "designName": "DZ-09 Total Followers Counter",
+  "sourceArtwork": "src/assets/dz09-followers-counter-frame.webp (1600x618 flattened transparent WebP, flood-fill alpha from black bg; original generated faceted blue diamond star medallion centre-top, layered blue diamond crystal wings sweeping left/right, empty dark navy glass counter plate below; no text/people/logos)",
+  "baseArtwork": "src/assets/dz09-followers-counter-base.webp (movable polygons erased; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Diamond Blue total-followers counter: faceted sapphire star medallion with layered blue diamond crystal wings above an empty dark glass counter plate",
+    "materials": [
+      "faceted blue diamond crystal",
+      "sapphire gems",
+      "silver-blue filigree metal",
+      "dark navy glass",
+      "blue neon rim light"
+    ],
+    "geometry": "Frame 1600x618 (aspect 2.59) rendered at 62% width centred = approx 1.13x DZ-01 height (harmonized footprint). Star medallion centre 50%x32%, x39%-61%, y0%-60% (pendant tip y60%). Left wing x2%-41%, right wing x59%-98%, y9%-50%, joints at 40%x38% / 60%x38%. Empty glass counter plate x8.5%-91.5%, y50%-83%, optical centre 50%x66.5%; label zone x9%-31%, count zone x33%-67%, session chip zone x69%-91%, all centred y67% clear of pendant and corner gems.",
+    "lighting": "Sapphire light born at the star, cascading through wing-joint gems to the plate corner gems and bottom rail gem.",
+    "colors": {
+      "primary": "#38BDF8",
+      "deep": "#0B1E4B",
+      "accent": "#E0F2FE",
+      "sapphire": "#2563EB"
+    },
+    "avatarSlot": {
+      "note": "none - counter shows the streamer total, never a viewer avatar"
+    },
+    "textZone": {
+      "plateXPct": [
+        8.5,
+        91.5
+      ],
+      "plateYPct": [
+        50,
+        83
+      ],
+      "plateCenterPct": [
+        50,
+        66.5
+      ],
+      "labelXPct": [
+        9,
+        31
+      ],
+      "countXPct": [
+        33,
+        67
+      ],
+      "sessionChipXPct": [
+        69,
+        91
+      ],
+      "rowCenterYPct": 67
+    },
+    "decorativeElements": [
+      "faceted diamond star",
+      "layered crystal wing feathers",
+      "sapphire joint gems",
+      "plate corner gems",
+      "bottom rail diamond gem"
+    ],
+    "stationaryElements": [
+      "glass counter plate and filigree rails (label/count/session layers dynamic above)"
+    ],
+    "movementOpportunities": [
+      "wings flap gently about star joints on one rhythm",
+      "star medallion breathes/scales about its centre",
+      "gem cascade star->joints->plate corners",
+      "energy path along wing tops and plate rail",
+      "count-up + session +N chip pop on a real new follow"
+    ]
+  },
+  "animationPersonality": "One harmonized 3.6s wing-breath: both diamond wings rotate in mirror about their star joints, the star medallion brightens on the same beat, gems cascade star->wing joints->plate corners; no competing motions. The number itself is data: it counts up only when the real follower total changes (real followerCount, or configured starting value + real new follows this session).",
+  "movableElements": [
+    {
+      "id": "leftWing",
+      "label": "Left blue diamond crystal wing",
+      "polygonPct": [
+        [
+          2,
+          38
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          10,
+          27
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          27,
+          22
+        ],
+        [
+          31,
+          11
+        ],
+        [
+          35,
+          24
+        ],
+        [
+          39,
+          19
+        ],
+        [
+          41.5,
+          32
+        ],
+        [
+          40,
+          47
+        ],
+        [
+          30,
+          49.5
+        ],
+        [
+          15,
+          48.5
+        ],
+        [
+          5,
+          46
+        ]
+      ],
+      "transformOriginPct": [
+        40,
+        38
+      ],
+      "idle": {
+        "rotateDeg": 0.8,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1,
+        "durationSec": 3.6,
+        "delaySec": 0,
+        "brightnessPeak": 1.12
+      },
+      "event": {
+        "rotateDeg": 2.2,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1,
+        "durationSec": 1.1,
+        "delaySec": 0,
+        "brightnessPeak": 1.4
+      }
+    },
+    {
+      "id": "rightWing",
+      "label": "Right blue diamond crystal wing",
+      "polygonPct": [
+        [
+          98,
+          38
+        ],
+        [
+          96,
+          20
+        ],
+        [
+          90,
+          27
+        ],
+        [
+          87,
+          13
+        ],
+        [
+          81,
+          24
+        ],
+        [
+          79,
+          10
+        ],
+        [
+          73,
+          22
+        ],
+        [
+          69,
+          11
+        ],
+        [
+          65,
+          24
+        ],
+        [
+          61,
+          19
+        ],
+        [
+          58.5,
+          32
+        ],
+        [
+          60,
+          47
+        ],
+        [
+          70,
+          49.5
+        ],
+        [
+          85,
+          48.5
+        ],
+        [
+          95,
+          46
+        ]
+      ],
+      "transformOriginPct": [
+        60,
+        38
+      ],
+      "idle": {
+        "rotateDeg": -0.8,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1,
+        "durationSec": 3.6,
+        "delaySec": 0,
+        "brightnessPeak": 1.12
+      },
+      "event": {
+        "rotateDeg": -2.2,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1,
+        "durationSec": 1.1,
+        "delaySec": 0,
+        "brightnessPeak": 1.4
+      }
+    },
+    {
+      "id": "starMedallion",
+      "label": "Faceted blue diamond star medallion",
+      "polygonPct": [
+        [
+          50,
+          0
+        ],
+        [
+          55,
+          8
+        ],
+        [
+          61,
+          18
+        ],
+        [
+          60.5,
+          34
+        ],
+        [
+          56,
+          48
+        ],
+        [
+          50,
+          60
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          39.5,
+          34
+        ],
+        [
+          39,
+          18
+        ],
+        [
+          45,
+          8
+        ]
+      ],
+      "transformOriginPct": [
+        50,
+        32
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.015,
+        "durationSec": 3.6,
+        "delaySec": 0,
+        "brightnessPeak": 1.18
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.5,
+        "scale": 1.04,
+        "durationSec": 1.1,
+        "delaySec": 0,
+        "brightnessPeak": 1.5
+      }
+    }
+  ],
+  "idleAnimation": [
+    {
+      "note": "wings mirror-flap about star joints, phase 0 of 3.6s breath",
+      "element": "leftWing+rightWing",
+      "movement": "rotate about joints",
+      "direction": "mirrored",
+      "speed": "slow",
+      "durationMs": 3600,
+      "easing": "easeInOut",
+      "glowIntensity": 85,
+      "particleBehavior": "frost sparkles drift when particles on",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    {
+      "note": "star medallion breathes and brightens on the same beat",
+      "element": "starMedallion",
+      "movement": "scale+brightness about centre",
+      "direction": "outward",
+      "speed": "slow",
+      "durationMs": 3600,
+      "easing": "easeInOut",
+      "glowIntensity": 90,
+      "particleBehavior": "none",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    {
+      "note": "energy travels wing tops to star then plate rail; gems cascade star->joints->corners",
+      "element": "framePath+gems",
+      "movement": "light dash along measured geometry",
+      "direction": "inward then outward",
+      "speed": "slow",
+      "durationMs": 3600,
+      "easing": "linear",
+      "glowIntensity": 85,
+      "particleBehavior": "gem sparkles in sequence",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  ],
+  "reactions": {
+    "follow": {
+      "note": "real new follow: wings flap stronger, star flares, count counts up to the new real total, session +N chip pops",
+      "element": "leftWing+rightWing+starMedallion+count",
+      "movement": "flap+flare+count-up",
+      "direction": "mirrored",
+      "speed": "medium",
+      "durationMs": 1100,
+      "easing": "easeOut",
+      "glowIntensity": 100,
+      "particleBehavior": "star sparkle burst",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "like": {
+      "note": "soft gem shimmer only; likes never change the follower total",
+      "element": "gems",
+      "movement": "shimmer",
+      "direction": "left-to-right",
+      "speed": "medium",
+      "durationMs": 900,
+      "easing": "easeOut",
+      "glowIntensity": 60,
+      "particleBehavior": "few sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "subscription": {
+      "note": "premium shimmer; subscriptions do not change the follower total unless a real followerCount arrives",
+      "element": "starMedallion",
+      "movement": "pulse",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 1200,
+      "easing": "easeOut",
+      "glowIntensity": 90,
+      "particleBehavior": "sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "gift": {
+      "note": "sapphire gem shimmer scaled by real gift value only; gifts never change the follower total",
+      "element": "gems",
+      "movement": "shimmer",
+      "direction": "left-to-right",
+      "speed": "medium",
+      "durationMs": 1000,
+      "easing": "easeOut",
+      "glowIntensity": 70,
+      "particleBehavior": "sparkles scaled by level",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  },
+  "giftLevels": {
+    "applies": true,
+    "note": "shimmer amplitude only; gifts never add followers",
+    "levels": [
+      {
+        "level": 1,
+        "name": "small",
+        "minCoins": 0,
+        "amplitude": 0.7,
+        "durationMultiplier": 1,
+        "coinParticles": 4,
+        "waves": 1
+      },
+      {
+        "level": 2,
+        "name": "medium",
+        "minCoins": 10,
+        "amplitude": 0.85,
+        "durationMultiplier": 1.1,
+        "coinParticles": 6,
+        "waves": 1
+      },
+      {
+        "level": 3,
+        "name": "large",
+        "minCoins": 100,
+        "amplitude": 1,
+        "durationMultiplier": 1.25,
+        "coinParticles": 8,
+        "waves": 1
+      },
+      {
+        "level": 4,
+        "name": "premium",
+        "minCoins": 1000,
+        "amplitude": 1.15,
+        "durationMultiplier": 1.5,
+        "coinParticles": 12,
+        "waves": 2
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minCoins": 10000,
+        "amplitude": 1.3,
+        "durationMultiplier": 1.8,
+        "coinParticles": 16,
+        "waves": 2
+      }
+    ]
+  },
+  "leaderboardTransitions": {
+    "plan": "No leaderboard in DZ-09; session chip shows real new follows this session (+N) and pops on change.",
+    "enterRanking": {
+      "note": "session chip pop on new follow",
+      "element": "sessionChip",
+      "movement": "pop",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 550,
+      "easing": "easeOut",
+      "glowIntensity": 85,
+      "particleBehavior": "sparkle",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "champion": {
+      "note": "milestone crossing (every 1000) star burst",
+      "element": "starMedallion",
+      "movement": "burst",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 1300,
+      "easing": "easeOut",
+      "glowIntensity": 100,
+      "particleBehavior": "star sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  },
+  "premium": {
+    "note": "subscription star pulse",
+    "element": "starMedallion",
+    "movement": "pulse",
+    "direction": "outward",
+    "speed": "medium",
+    "durationMs": 1200,
+    "easing": "easeOut",
+    "glowIntensity": 90,
+    "particleBehavior": "sparkles",
+    "startState": "idle",
+    "endState": "idle"
+  },
+  "legendary": {
+    "note": "follower milestone crossed: wing flare + star burst + count-up",
+    "element": "leftWing+rightWing+starMedallion",
+    "movement": "flap+burst",
+    "direction": "mirrored",
+    "speed": "medium",
+    "durationMs": 1500,
+    "easing": "easeOut",
+    "glowIntensity": 100,
+    "particleBehavior": "star confetti",
+    "startState": "idle",
+    "endState": "idle"
+  },
+  "priority": [
+    "legendaryGift",
+    "premiumGift",
+    "subscription",
+    "gift",
+    "follow",
+    "like",
+    "idle"
+  ],
+  "requiredSeparatedAssets": [
+    "left diamond wing",
+    "right diamond wing",
+    "star medallion (masked duplicate layers substitute for flattened artwork)"
+  ],
+  "implementation": "Masked duplicate artwork layers clipped to measured polygons about joint origins; total = real followerCount when supplied (session follow count resets on authoritative update to avoid double counting) else settings.value (streamer-configured starting followers) + real new follows this session; non-live preview shows a labelled simulated baseline only when no starting value is configured; count-up on real total change; SVG energy path wing tops + plate rail; transform/opacity/filter only.",
+  "performance": "GPU transform/opacity/filter; cleanup on unmount; reduced-motion/idle=none/paused = still; target 60fps.",
+  "gems": [
+    {
+      "id": "starTopGem",
+      "xPct": 50,
+      "yPct": 7,
+      "sizeEm": 1.7,
+      "delaySec": 0
+    },
+    {
+      "id": "leftJointGem",
+      "xPct": 39.5,
+      "yPct": 28,
+      "sizeEm": 1.5,
+      "delaySec": 0.45
+    },
+    {
+      "id": "rightJointGem",
+      "xPct": 60.5,
+      "yPct": 28,
+      "sizeEm": 1.5,
+      "delaySec": 0.45
+    },
+    {
+      "id": "leftWingGem",
+      "xPct": 35,
+      "yPct": 38,
+      "sizeEm": 1.3,
+      "delaySec": 0.9
+    },
+    {
+      "id": "rightWingGem",
+      "xPct": 65,
+      "yPct": 38,
+      "sizeEm": 1.3,
+      "delaySec": 0.9
+    },
+    {
+      "id": "leftPlateGem",
+      "xPct": 5,
+      "yPct": 63,
+      "sizeEm": 1.5,
+      "delaySec": 1.35
+    },
+    {
+      "id": "rightPlateGem",
+      "xPct": 95,
+      "yPct": 63,
+      "sizeEm": 1.5,
+      "delaySec": 1.35
+    },
+    {
+      "id": "bottomRailGem",
+      "xPct": 50,
+      "yPct": 88,
+      "sizeEm": 1.4,
+      "delaySec": 1.8
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 38.63",
+    "description": "Energy circles the star medallion ring, then travels the plate bottom rail to the centre gem.",
+    "d": "M39.5,12.4 a10.5,10.5 0 1,1 21,0 a10.5,10.5 0 1,1 -21,0 M12,32.5 C30,34 70,34 88,32.5",
+    "idleDurationSec": 3.6,
+    "eventDurationSec": 1.1,
+    "strokeWidthEm": 0.3
+  },
+  "counterRhythm": {
+    "durationSec": 3.6,
+    "countUpSec": 0.9,
+    "note": "one harmonized 3.6s wing-breath rhythm: wings rotate about their star joints, star gems cascade outward, energy travels wing->star->plate rail; count-up only when the real follower total changes"
+  }
+}

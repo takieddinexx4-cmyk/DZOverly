@@ -9,6 +9,7 @@ export interface Translations {
     resetDone: string;
     test: string;
     testSent: string;
+    testLink: string;
     settings: string;
     save: string;
     saved: string;
@@ -20,9 +21,7 @@ export interface Translations {
     connected: string;
     disconnected: string;
     usernamePlaceholder: string;
-    newBadge: string;
     privacy: string;
-    terms: string;
     support: string;
     signInGoogle: string;
     localAccount: string;
@@ -44,6 +43,7 @@ export interface Translations {
     account: string;
     liveRoom: string;
     overlays: string;
+    widgetLibrary: string;
     latestEvents: string;
     statistics: string;
     top: string;
@@ -58,6 +58,7 @@ export interface Translations {
     socialMedia: string;
     challenges: string;
     linkScenes: string;
+    diagnostics: string;
   };
   widgetSettings: {
     title: string;
@@ -71,10 +72,10 @@ export interface Translations {
     autoSaved: string;
   };
   plans: {
-    free: { name: string; period: string; badge: string; desc: string };
-    monthly: { name: string; period: string; badge: string; desc: string };
-    quarterly: { name: string; period: string; badge: string; desc: string };
-    yearly: { name: string; period: string; badge: string; desc: string };
+    free: { name: string; period: string };
+    monthly: { name: string; period: string };
+    quarterly: { name: string; period: string };
+    yearly: { name: string; period: string };
   };
   pageDescriptions: {
     account: string;
@@ -94,5 +95,7 @@ export interface Translations {
     socialMedia: string;
     challenges: string;
     linkScenes: string;
+    widgetLibrary: string;
+    diagnostics: string;
   };
 }

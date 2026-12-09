@@ -26,3 +26,23 @@
 2. افتح مجلد `local-bridge/` داخل المشروع.
 3. انقر مرتين على ملف **`start-windows.bat`** (أو شغّل `npm install && node index.js`).
 4. سيعمل الجسر على المنفذ `http://localhost:4000` وسيرسل أحداث تيك توك الحية (`like`, `gift`, `follow`, `chat`, `share`, `roomUser`, `envelope`) مباشرة إلى موقعك وروابط OBS.
+
+---
+
+## Professional engine update (2026-12-09)
+
+- **Widget library rebuilt from zero (2026-12-09 purge):** all old generic
+  templates were deleted. Only finished artwork-first DZ-series widgets are
+  in `src/widget-library/registry.ts` (DZ-01…DZ-17, 17 designs — series
+  complete, roadmap empty) — see `docs/widgets/REBUILD-PLAN.md`. Every
+  library card has an explicit «تعديل / Edit» button opening that model
+  in the Studio.
+- **Real event engine** in `src/engine/`: normalized events, real viewer
+  avatars (`AvatarResolver`), dedupe/gift-streak/priority queue, leaderboards,
+  labelled simulator. The local bridge now forwards real
+  `userId`/`displayName`/`profilePictureUrl` and gift details.
+- **Backend** in `server/` (Socket.IO + REST, API-key auth, CORS allowlist).
+- Docs: `docs/AUDIT.md`, `docs/INTEGRATIONS.md` (honest capability matrix —
+  Twitch/YouTube/Kick need credentials and are not wired yet),
+  `docs/DEPLOYMENT.md`, `CHANGELOG.md`.
+- Tests: `npm test` and `cd server && npm test`.

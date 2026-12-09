@@ -1,51 +1,117 @@
-import { useEffect } from 'react';
-import { io, Socket } from 'socket.io-client';
-import { BroadcastEventPayload } from '../utils/broadcast';
+import { useEffect, useRef } from 'react';
+import { connectionManager } from '../connection/connectionManager';
+import {
+  isBusyState,
+  isTikTokConnected,
+  normalizeBridgeUrl,
+  type ConnectionSnapshot,
+  type ConnectionState,
+} from '../connection/connectionCore';
+import type { BroadcastEventPayload } from '../utils/broadcast';
+
+/**
+ * Live event source backed by the central Connection Manager: one shared
+ * bridge socket per tab, dedupe/coalescing in the EventManager, real and
+ * simulated events labelled and counted separately.
+ *
+ * `connected` is true ONLY in TIKTOK_CONNECTED (reported by the bridge's
+ * connection_status) — a reachable bridge/socket is not "connected".
+ * Auto-connection follows the bridge rules: an explicit bridge (OBS
+ * `bridge=` param, settings, VITE_BRIDGE_URL) or a local origin; a
+ * public page never auto-connects to localhost.
+ */
+export interface LiveBridgeStatus {
+  connected: boolean;
+  connecting: boolean;
+  state: ConnectionState;
+  bridgeUrl: string;
+  bridgeOnline: boolean;
+  socketConnected: boolean;
+  username: string;
+  isLive: boolean | null;
+  connectedAt: number | null;
+  lastEventType?: string;
+  lastEventAt?: number;
+  eventsReceived: number;
+  eventsProcessed: number;
+  simulatedEvents: number;
+  reconnectAttempts: number;
+  viewers: number | null;
+  totalLikes: number | null;
+  error?: string;
+  detail?: string | null;
+  snapshot: ConnectionSnapshot;
+}
+
+export function toLiveBridgeStatus(s: ConnectionSnapshot): LiveBridgeStatus {
+  return {
+    connected: isTikTokConnected(s),
+    connecting: isBusyState(s.state),
+    state: s.state,
+    bridgeUrl: s.bridgeUrl,
+    bridgeOnline: s.bridgeOnline,
+    socketConnected: s.socketConnected,
+    username: s.username,
+    isLive: s.isLive,
+    connectedAt: s.connectedAt,
+    lastEventType: s.lastEventType ?? undefined,
+    lastEventAt: s.lastEventAt ?? undefined,
+    eventsReceived: s.eventsReceived,
+    eventsProcessed: s.eventsProcessed,
+    simulatedEvents: s.simulatedEvents,
+    reconnectAttempts: s.reconnectAttempts,
+    viewers: s.viewers,
+    totalLikes: s.totalLikes,
+    error: s.errors.length ? s.errors[s.errors.length - 1].message : undefined,
+    detail: s.detail,
+    snapshot: s,
+  };
+}
+
+/** Explicit bridge carried in the OBS link hash query (`bridge=…`). */
+export function bridgeFromLocation(): string | null {
+  if (typeof window === 'undefined') return null;
+  const hash = window.location.hash;
+  const q = hash.indexOf('?');
+  if (q < 0) return null;
+  const params = new URLSearchParams(hash.slice(q + 1));
+  return normalizeBridgeUrl(params.get('bridge'));
+}
 
 export function useLiveBridge(
   tiktokUsername: string,
-  onEvent: (event: BroadcastEventPayload) => void
+  onEvent: (event: BroadcastEventPayload) => void,
+  onStatus?: (status: LiveBridgeStatus) => void,
+  enabled = true,
+  opts?: { bridgeUrl?: string | null; autoConnect?: boolean },
 ): void {
+  const cbRef = useRef(onEvent);
+  cbRef.current = onEvent;
+  const statusRef = useRef(onStatus);
+  statusRef.current = onStatus;
+  const bridgeOpt = opts?.bridgeUrl;
+  const autoConnect = opts?.autoConnect ?? true;
+
   useEffect(() => {
-    let channel: BroadcastChannel | null = null;
-    if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
-      channel = new BroadcastChannel('dzoverlay-events');
-      channel.onmessage = (msg) => {
-        if (msg.data) {
-          onEvent(msg.data as BroadcastEventPayload);
-        }
-      };
+    if (!enabled) {
+      statusRef.current?.(toLiveBridgeStatus(connectionManager.getSnapshot()));
+      return;
     }
-
-    const bridgeUrl = import.meta.env.VITE_BRIDGE_URL || 'http://localhost:4000';
-    let socket: Socket | null = null;
-    try {
-      socket = io(bridgeUrl, {
-        transports: ['websocket', 'polling'],
-        reconnectionAttempts: 5,
-        timeout: 4000,
+    const unsubEvents = connectionManager.onEvent((e) => cbRef.current(e.payload));
+    const unsubSnap = connectionManager.subscribe((s) => statusRef.current?.(toLiveBridgeStatus(s)));
+    let release: (() => void) | null = null;
+    if (autoConnect && tiktokUsername) {
+      const bridgeUrl = normalizeBridgeUrl(bridgeOpt) ?? bridgeFromLocation();
+      release = connectionManager.acquire(tiktokUsername, {
+        bridgeUrl,
+        bridgeSource: bridgeUrl ? 'obs-param' : undefined,
+        autoRetry: true,
       });
-
-      socket.on('connect', () => {
-        if (tiktokUsername) {
-          socket?.emit('connect_tiktok', { username: tiktokUsername });
-        }
-      });
-
-      socket.on('tiktok_event', (payload: BroadcastEventPayload) => {
-        onEvent(payload);
-      });
-
-      socket.on('trigger_test', (payload: BroadcastEventPayload) => {
-        onEvent(payload);
-      });
-    } catch {
-      // Local bridge optional when offline
     }
-
     return () => {
-      channel?.close();
-      socket?.disconnect();
+      unsubEvents();
+      unsubSnap();
+      release?.();
     };
-  }, [tiktokUsername, onEvent]);
+  }, [tiktokUsername, enabled, bridgeOpt, autoConnect]);
 }

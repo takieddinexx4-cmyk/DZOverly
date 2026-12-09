@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "widgetId": "dz11-live-timer",
+  "designName": "DZ-11 Live Timer",
+  "sourceArtwork": "src/assets/dz11-live-timer-frame.webp (1600x787 transparent WebP, flood-fill alpha from black bg; original generated ice-crystal clock ring left with empty dark glass face, snowflake sapphire gems, small empty red LIVE pill merged into the bottom of the circular ring, empty dark navy glass banner right; no text/numbers/hands/people baked in)",
+  "baseArtwork": "src/assets/dz11-live-timer-base.webp (snowflake gems + LIVE pill polygons erased; scripts/make-animation-layers.py)",
+  "visualAnalysis": {
+    "theme": "Ice crystal live timer: faceted crystal clock ring with snowflake gems, merged red LIVE pill, empty glass elapsed-time banner",
+    "materials": [
+      "faceted ice crystal",
+      "frosted silver filigree",
+      "sapphire snowflake gems",
+      "dark navy glass",
+      "glossy red enamel pill"
+    ],
+    "geometry": "Frame 1600x787 (aspect 2.03) rendered at 50% width centred = approx 1.16x DZ-01 height. Clock face centre 24.5%x47.5%, inner diameter 34% of frame width (x7.5%-41.5%, y13%-82%). Snowflake gems: top 24.5%x6%, left 3.5%x47%, junction 42%x47%, lower 40%x78%, banner 53.5%x35% / 53%x66% / 95%x36% / 95%x64%. Banner glass x48%-98.5%, y29%-69%, centre 73%x49%; text zone x53%-93%. LIVE pill x14.5%-34.5%, y83.5%-92.5%, centre 24.5%x88%, merged into the circular ring (not a separate oversized badge).",
+    "lighting": "Cyan energy born at the top snowflake gem, circuits the clock ring, then travels the banner edge; gems cascade top->left->junction->banner corners on the same 3.6s beat.",
+    "colors": {
+      "primary": "#38BDF8",
+      "deep": "#0B1E4B",
+      "accent": "#E0F2FE",
+      "liveRed": "#E50914"
+    },
+    "avatarSlot": {
+      "note": "none - timer has no avatar; clock face holds dynamic hands/second ring only"
+    },
+    "textZone": {
+      "bannerXPct": [
+        53,
+        93
+      ],
+      "bannerYPct": [
+        33,
+        65
+      ],
+      "labelYPct": 40,
+      "timeYPct": 55,
+      "livePillXPct": [
+        14.5,
+        34.5
+      ],
+      "livePillYPct": [
+        83.5,
+        92.5
+      ]
+    },
+    "decorativeElements": [
+      "ice crystal shards",
+      "snowflake sapphire gems",
+      "silver filigree",
+      "frost wisps"
+    ],
+    "stationaryElements": [
+      "clock ring",
+      "empty glass face (dynamic hands above)",
+      "glass banner (dynamic label/time above)"
+    ],
+    "movementOpportunities": [
+      "dynamic clock hands + second ring rotate with real elapsed time",
+      "snowflake gems breathe/cascade on one 3.6s beat",
+      "merged LIVE pill pulses on the same beat",
+      "energy circuits clock ring then banner edge"
+    ]
+  },
+  "animationPersonality": "One harmonized 3.6s frost-clock beat: snowflake gems breathe in cascade (top->left->junction->banner corners), the merged LIVE pill pulses once per beat, and cyan energy circuits the measured clock ring then the banner edge. The functional clock layer is real time, not decoration: hour/minute/second hands and the second-progress ring rotate from the actual elapsed seconds (mount + configured offset), stepping every second in phase with the beat. No competing decorative motions.",
+  "movableElements": [
+    {
+      "id": "topSnowflake",
+      "label": "Top snowflake sapphire gem",
+      "polygonPct": [
+        [
+          20.5,
+          10
+        ],
+        [
+          21.5,
+          4
+        ],
+        [
+          24.5,
+          0.5
+        ],
+        [
+          27.5,
+          4
+        ],
+        [
+          28.5,
+          10
+        ],
+        [
+          26,
+          13
+        ],
+        [
+          24.5,
+          11
+        ],
+        [
+          23,
+          13
+        ]
+      ],
+      "transformOriginPct": [
+        24.5,
+        7
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.7,
+        "scale": 1.03,
+        "durationSec": 3.6,
+        "delaySec": 0,
+        "brightnessPeak": 1.18
+      },
+      "event": {
+        "rotateDeg": 2,
+        "xPct": 0,
+        "yPct": -1.2,
+        "scale": 1.06,
+        "durationSec": 1.0,
+        "delaySec": 0,
+        "brightnessPeak": 1.4
+      }
+    },
+    {
+      "id": "leftSnowflake",
+      "label": "Left snowflake sapphire gem",
+      "polygonPct": [
+        [
+          0.5,
+          47
+        ],
+        [
+          2,
+          40
+        ],
+        [
+          5,
+          40.5
+        ],
+        [
+          7,
+          47
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          2,
+          54
+        ]
+      ],
+      "transformOriginPct": [
+        3.8,
+        47
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.5,
+        "scale": 1.03,
+        "durationSec": 3.6,
+        "delaySec": 0.45,
+        "brightnessPeak": 1.16
+      },
+      "event": {
+        "rotateDeg": -2,
+        "xPct": 0,
+        "yPct": -0.9,
+        "scale": 1.06,
+        "durationSec": 1.0,
+        "delaySec": 0.08,
+        "brightnessPeak": 1.38
+      }
+    },
+    {
+      "id": "junctionSnowflake",
+      "label": "Clock/banner junction snowflake gem",
+      "polygonPct": [
+        [
+          38.5,
+          47
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          44,
+          40.5
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          44,
+          54
+        ],
+        [
+          40,
+          54
+        ]
+      ],
+      "transformOriginPct": [
+        42.2,
+        47
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": -0.5,
+        "scale": 1.03,
+        "durationSec": 3.6,
+        "delaySec": 0.9,
+        "brightnessPeak": 1.16
+      },
+      "event": {
+        "rotateDeg": 2,
+        "xPct": 0,
+        "yPct": -0.9,
+        "scale": 1.06,
+        "durationSec": 1.0,
+        "delaySec": 0.16,
+        "brightnessPeak": 1.38
+      }
+    },
+    {
+      "id": "livePill",
+      "label": "Red LIVE pill merged into clock ring",
+      "polygonPct": [
+        [
+          14,
+          88
+        ],
+        [
+          15.5,
+          83.5
+        ],
+        [
+          33.5,
+          83.5
+        ],
+        [
+          35,
+          88
+        ],
+        [
+          33.5,
+          93
+        ],
+        [
+          15.5,
+          93
+        ]
+      ],
+      "transformOriginPct": [
+        24.5,
+        88
+      ],
+      "idle": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.018,
+        "durationSec": 3.6,
+        "delaySec": 0,
+        "brightnessPeak": 1.14
+      },
+      "event": {
+        "rotateDeg": 0,
+        "xPct": 0,
+        "yPct": 0,
+        "scale": 1.05,
+        "durationSec": 0.9,
+        "delaySec": 0,
+        "brightnessPeak": 1.42
+      }
+    }
+  ],
+  "idleAnimation": [
+    {
+      "note": "snowflake gems breathe in cascade + LIVE pill pulses, single 3.6s beat",
+      "element": "snowflakes+livePill",
+      "movement": "breathe+pulse",
+      "direction": "outward",
+      "speed": "slow",
+      "durationMs": 3600,
+      "easing": "easeInOut",
+      "glowIntensity": 86,
+      "particleBehavior": "frost sparkles when particles on",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    {
+      "note": "cyan energy circuits measured clock ring then banner edge, two beats per circuit",
+      "element": "framePath",
+      "movement": "light dash along clock+banner geometry",
+      "direction": "clockwise",
+      "speed": "slow",
+      "durationMs": 7200,
+      "easing": "easeInOut",
+      "glowIntensity": 86,
+      "particleBehavior": "none",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    {
+      "note": "functional real-time layer: second hand steps each real second, second ring fills each minute, minute/hour hands follow elapsed",
+      "element": "clockHands+secondRing",
+      "movement": "rotate",
+      "direction": "clockwise",
+      "speed": "real-time",
+      "durationMs": 1000,
+      "easing": "easeInOut",
+      "glowIntensity": 80,
+      "particleBehavior": "none",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  ],
+  "reactions": {
+    "follow": {
+      "note": "real new follow: snowflakes flare in cascade, LIVE pill brightens; timer unchanged",
+      "element": "snowflakes+livePill",
+      "movement": "flare",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 1000,
+      "easing": "easeInOut",
+      "glowIntensity": 100,
+      "particleBehavior": "frost sparkle burst",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "like": {
+      "note": "soft gem shimmer only",
+      "element": "gems",
+      "movement": "shimmer",
+      "direction": "clockwise",
+      "speed": "medium",
+      "durationMs": 900,
+      "easing": "easeInOut",
+      "glowIntensity": 60,
+      "particleBehavior": "few sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "subscription": {
+      "note": "premium snowflake pulse",
+      "element": "topSnowflake+livePill",
+      "movement": "pulse",
+      "direction": "outward",
+      "speed": "medium",
+      "durationMs": 1200,
+      "easing": "easeInOut",
+      "glowIntensity": 92,
+      "particleBehavior": "sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "gift": {
+      "note": "sapphire shimmer scaled by real gift value only; gifts never change elapsed time",
+      "element": "gems+livePill",
+      "movement": "shimmer",
+      "direction": "clockwise",
+      "speed": "medium",
+      "durationMs": 1000,
+      "easing": "easeInOut",
+      "glowIntensity": 75,
+      "particleBehavior": "sparkles scaled by level",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  },
+  "giftLevels": {
+    "applies": true,
+    "note": "shimmer amplitude only; gifts never change the displayed elapsed time",
+    "levels": [
+      {
+        "level": 1,
+        "name": "small",
+        "minCoins": 0,
+        "amplitude": 0.7,
+        "durationMultiplier": 1,
+        "coinParticles": 4,
+        "waves": 1
+      },
+      {
+        "level": 2,
+        "name": "medium",
+        "minCoins": 10,
+        "amplitude": 0.85,
+        "durationMultiplier": 1.1,
+        "coinParticles": 6,
+        "waves": 1
+      },
+      {
+        "level": 3,
+        "name": "large",
+        "minCoins": 100,
+        "amplitude": 1,
+        "durationMultiplier": 1.25,
+        "coinParticles": 8,
+        "waves": 1
+      },
+      {
+        "level": 4,
+        "name": "premium",
+        "minCoins": 1000,
+        "amplitude": 1.15,
+        "durationMultiplier": 1.5,
+        "coinParticles": 12,
+        "waves": 2
+      },
+      {
+        "level": 5,
+        "name": "legendary",
+        "minCoins": 10000,
+        "amplitude": 1.3,
+        "durationMultiplier": 1.8,
+        "coinParticles": 16,
+        "waves": 2
+      }
+    ]
+  },
+  "leaderboardTransitions": {
+    "plan": "No leaderboard; each real second tick is the transition (second hand step + LIVE dot blink).",
+    "enterRanking": {
+      "note": "second tick",
+      "element": "secondHand",
+      "movement": "step",
+      "direction": "clockwise",
+      "speed": "real-time",
+      "durationMs": 1000,
+      "easing": "easeInOut",
+      "glowIntensity": 80,
+      "particleBehavior": "none",
+      "startState": "idle",
+      "endState": "idle"
+    },
+    "champion": {
+      "note": "minute rollover: second ring completes, gems cascade once",
+      "element": "secondRing+gems",
+      "movement": "complete+cascade",
+      "direction": "clockwise",
+      "speed": "medium",
+      "durationMs": 1000,
+      "easing": "easeInOut",
+      "glowIntensity": 95,
+      "particleBehavior": "sparkles",
+      "startState": "idle",
+      "endState": "idle"
+    }
+  },
+  "premium": {
+    "note": "subscription snowflake pulse",
+    "element": "topSnowflake",
+    "movement": "pulse",
+    "direction": "outward",
+    "speed": "medium",
+    "durationMs": 1200,
+    "easing": "easeInOut",
+    "glowIntensity": 92,
+    "particleBehavior": "sparkles",
+    "startState": "idle",
+    "endState": "idle"
+  },
+  "legendary": {
+    "note": "legendary gift sapphire burst",
+    "element": "snowflakes+gems",
+    "movement": "burst",
+    "direction": "outward",
+    "speed": "medium",
+    "durationMs": 1500,
+    "easing": "easeInOut",
+    "glowIntensity": 100,
+    "particleBehavior": "sparkle confetti",
+    "startState": "idle",
+    "endState": "idle"
+  },
+  "priority": [
+    "legendaryGift",
+    "premiumGift",
+    "subscription",
+    "gift",
+    "follow",
+    "like",
+    "idle"
+  ],
+  "requiredSeparatedAssets": [
+    "snowflake sapphire gems",
+    "red LIVE pill (masked duplicate layers substitute for flattened artwork)",
+    "dynamic SVG clock hands/second ring (never baked in)"
+  ],
+  "implementation": "Masked duplicate artwork layers clipped to measured snowflake/pill polygons; elapsed = configured start offset settings.value seconds (travels as value= in OBS URL) + real seconds since mount; label from settings.subtitle and LIVE badge text from settings.title travel as label=/badge=; non-live preview with no offset shows labelled SIMULATED baseline 01:23:45 advancing in real time; live mode invents nothing (starts 00:00:00 + offset). Clock hands/second ring are dynamic SVG from blueprint clock geometry; transform/opacity/filter only.",
+  "performance": "GPU transform/opacity/filter; 200ms interval cleaned on unmount; paused freezes elapsed accumulation; reduced-motion/idle=none = decorative still (time still advances, it is functional); target 60fps.",
+  "gems": [
+    {
+      "id": "topSnow",
+      "xPct": 24.5,
+      "yPct": 6,
+      "sizeEm": 1.7,
+      "delaySec": 0
+    },
+    {
+      "id": "leftSnow",
+      "xPct": 3.8,
+      "yPct": 47,
+      "sizeEm": 1.4,
+      "delaySec": 0.45
+    },
+    {
+      "id": "junctionSnow",
+      "xPct": 42.2,
+      "yPct": 47,
+      "sizeEm": 1.4,
+      "delaySec": 0.9
+    },
+    {
+      "id": "lowerSnow",
+      "xPct": 40,
+      "yPct": 78,
+      "sizeEm": 1.3,
+      "delaySec": 1.35
+    },
+    {
+      "id": "bannerTopLeft",
+      "xPct": 53.5,
+      "yPct": 35,
+      "sizeEm": 1.2,
+      "delaySec": 1.8
+    },
+    {
+      "id": "bannerBottomLeft",
+      "xPct": 53,
+      "yPct": 66,
+      "sizeEm": 1.2,
+      "delaySec": 2.25
+    },
+    {
+      "id": "bannerTopRight",
+      "xPct": 95,
+      "yPct": 36,
+      "sizeEm": 1.2,
+      "delaySec": 2.7
+    },
+    {
+      "id": "bannerBottomRight",
+      "xPct": 95,
+      "yPct": 64,
+      "sizeEm": 1.2,
+      "delaySec": 3.15
+    }
+  ],
+  "framePath": {
+    "viewBox": "0 0 100 49.19",
+    "description": "Energy circuits the measured clock ring (centre 24.5,23.37 r17) clockwise from the top snowflake, then travels the banner edge.",
+    "d": "M24.5,6.37 A17,17 0 1,1 24.49,6.37 L42,14.3 H92 Q98,14.3 98,20 V28 Q98,34 92,34 H52",
+    "idleDurationSec": 7.2,
+    "eventDurationSec": 1.1,
+    "strokeWidthEm": 0.3
+  },
+  "timerRhythm": {
+    "durationSec": 3.6,
+    "tickSec": 1,
+    "simulatedBaselineSec": 5025,
+    "note": "one harmonized 3.6s beat: gem cascade + LIVE pill pulse; functional hands/second ring rotate with real elapsed seconds"
+  },
+  "clock": {
+    "centerPct": [
+      24.5,
+      47.5
+    ],
+    "diameterPctWidth": 34,
+    "badgeCenterPct": [
+      24.5,
+      88
+    ],
+    "bannerCenterPct": [
+      73,
+      49
+    ],
+    "note": "measured inner clock face; hands/second ring/badge text/banner text are dynamic layers"
+  }
+}
