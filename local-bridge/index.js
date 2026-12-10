@@ -153,16 +153,16 @@ class RateLimiter {
   }
 }
 
-let connectorClassPromise = null;
-function loadConnectorClass() {
-  if (!connectorClassPromise) {
-    connectorClassPromise = import('tiktok-live-connector').then((mod) => {
+let connectorModulePromise = null;
+function loadConnectorModule() {
+  if (!connectorModulePromise) {
+    connectorModulePromise = import('tiktok-live-connector').then((mod) => {
       const Cls = mod.TikTokLiveConnection || mod.WebcastPushConnection || mod.default;
       if (typeof Cls !== 'function') throw new Error('tiktok-live-connector: no connection class exported');
-      return Cls;
-    }).catch((err) => { connectorClassPromise = null; throw err; });
+      return { Cls, RoomIdRouteConfig: mod.RoomIdRouteConfig };
+    }).catch((err) => { connectorModulePromise = null; throw err; });
   }
-  return connectorClassPromise;
+  return connectorModulePromise;
 }
 
 function connectorVersion() {
@@ -171,13 +171,34 @@ function connectorVersion() {
 }
 
 function defaultConnectorFactory(env) {
-  const signApiKey = env.TIKTOK_SIGN_API_KEY || env.EULER_API_KEY || undefined;
+  // Optional Euler sign-service key (env only, never in code). The free
+  // anonymous signing path is per-IP rate-limited — on shared cPanel
+  // hosting that IP is shared with many tenants, so a personal key is
+  // the reliable fix when signing keeps failing. SIGN_API_URL (read by
+  // the connector itself at import) can point at another sign server.
+  const signApiKey = env.TIKTOK_SIGN_API_KEY || env.EULER_API_KEY
+    || env.SIGN_API_KEY || undefined;
   return async (username) => {
-    const TikTokLiveConnection = await loadConnectorClass();
+    const { Cls: TikTokLiveConnection, RoomIdRouteConfig } = await loadConnectorModule();
+    // Euler room-id fallback needs a paid key; without one it only adds
+    // a permission error that masks the real lookup failure.
+    if (RoomIdRouteConfig) {
+      RoomIdRouteConfig.skipFetchRoomIdFromEulerRoute =
+        env.TIKTOK_EULER_ROOM_ID_FALLBACK !== undefined
+          ? !boolEnv(env, 'TIKTOK_EULER_ROOM_ID_FALLBACK')
+          : !signApiKey;
+    }
     return new TikTokLiveConnection(username, {
-      enableExtendedGiftInfo: true,
+      // Extended gift info is an extra pre-connect fetch; if it fails the
+      // whole connect fails. Gift name/coins still come from the event
+      // itself when TikTok supplies them, so default OFF for reliability
+      // (TIKTOK_EXTENDED_GIFT_INFO=1 re-enables).
+      enableExtendedGiftInfo: boolEnv(env, 'TIKTOK_EXTENDED_GIFT_INFO'),
       processInitialData: false, // avoid replaying stale events as new
-      fetchRoomInfoOnConnect: true,
+      // Room-info fetch gives honest offline detection; can be disabled
+      // if TikTok blocks the hosting IP for that route.
+      fetchRoomInfoOnConnect: env.TIKTOK_FETCH_ROOM_INFO === undefined
+        ? true : boolEnv(env, 'TIKTOK_FETCH_ROOM_INFO'),
       ...(signApiKey ? { signApiKey } : {}),
     });
   };
@@ -252,6 +273,8 @@ function createBridgeServer({ env = process.env, connectorFactory, logger = cons
       reconnectMaxMs: intEnv(env, 'RECONNECT_MAX_MS', 60000),
       maxReconnectAttempts: intEnv(env, 'RECONNECT_MAX_ATTEMPTS', 10),
       offlineRetryMs: intEnv(env, 'OFFLINE_RETRY_MS', 30000),
+      signRetryMs: intEnv(env, 'SIGN_RETRY_MS', 60000),
+      signMaxAttempts: intEnv(env, 'SIGN_MAX_ATTEMPTS', 3),
       heartbeatMs: intEnv(env, 'HEARTBEAT_MS', 15000),
     },
     onStatus: (room, status) => {

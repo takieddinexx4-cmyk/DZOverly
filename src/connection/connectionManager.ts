@@ -328,8 +328,12 @@ class ConnectionManager {
     // Legacy bridge event name, mapped onto the contract states.
     socket.on('bridge_status', (payload: unknown) => {
       if (!payload || typeof payload !== 'object') return;
-      const p = payload as { status?: string; message?: string; error?: string; username?: string };
-      const state = p.status ? legacyStatusToState(p.status) : null;
+      const p = payload as { status?: string; state?: string; message?: string; error?: string; username?: string };
+      // Prefer the bridge's real contract state when present: the legacy
+      // status collapses RECONNECTING/CONNECTION_ERROR-pending into
+      // 'connecting', which made the UI show CONNECTING forever.
+      const state = (p.state ? legacyStatusToState(p.state) ?? (p.state as never) : null)
+        ?? (p.status ? legacyStatusToState(p.status) : null);
       if (state) {
         this.dispatch({
           type: 'connection_status',

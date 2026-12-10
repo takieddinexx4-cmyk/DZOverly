@@ -31,6 +31,10 @@ class Bridge {
     reconnectMaxMs = 60000,
     maxReconnectAttempts = 10,
     offlineRetryMs = 30000,
+    // Sign-server failures (e.g. Euler "open EEXIST"): surface
+    // CONNECTION_ERROR immediately, retry only a few times, slowly.
+    signRetryMs = 60000,
+    signMaxAttempts = 3,
     heartbeatMs = 15000,
     dedupeCapacity = 5000,
     supportersByStreamer = null,
@@ -45,6 +49,8 @@ class Bridge {
     this.reconnectMaxMs = reconnectMaxMs;
     this.maxReconnectAttempts = maxReconnectAttempts;
     this.offlineRetryMs = offlineRetryMs;
+    this.signRetryMs = signRetryMs;
+    this.signMaxAttempts = signMaxAttempts;
     this.heartbeatMs = heartbeatMs;
     this.dedupeCapacity = dedupeCapacity;
 
@@ -161,9 +167,17 @@ class Bridge {
 
   setState(state) { this.state = state; this.emitStatus(); }
 
-  recordError(code, message) {
+  recordError(code, message, detail) {
+    // The connector emits an 'error' event AND rejects connect() with
+    // the same failure; recording both tripled the user's error log.
+    const now = Date.now();
+    const prev = this.errorLog[this.errorLog.length - 1];
+    if (prev && prev.code === code && prev.detail === detail && now - prev.at < 5000) {
+      this.lastError = prev;
+      return prev;
+    }
     this.errors++;
-    this.lastError = { code, message, at: Date.now() };
+    this.lastError = { code, message, ...(detail ? { detail } : {}), at: now };
     this.errorLog.push(this.lastError);
     if (this.errorLog.length > 20) this.errorLog.splice(0, this.errorLog.length - 20);
   }
@@ -217,7 +231,10 @@ class Bridge {
     // repeated connect for the same account must never spawn a second
     // TikTok connection or reset the backoff. reconnect() forces fresh.
     if (username === this.username
-      && ['CONNECTING', 'TIKTOK_CONNECTED', 'RECONNECTING', 'TIKTOK_OFFLINE', 'RATE_LIMITED'].includes(this.state)) {
+      && (['CONNECTING', 'TIKTOK_CONNECTED', 'RECONNECTING', 'TIKTOK_OFFLINE', 'RATE_LIMITED'].includes(this.state)
+        // A bounded sign-server retry is already scheduled: a rejoin must
+        // not reset the attempt counter and hammer the sign service.
+        || (this.state === 'CONNECTION_ERROR' && this.nextReconnectAt))) {
       this.emitStatus();
       return this.getStatus();
     }
@@ -318,8 +335,8 @@ class Bridge {
   }
 
   handleConnectFailure(err, gen, username) {
-    const { code, message } = classifyError(err);
-    this.recordError(code, message);
+    const { code, message, detail } = classifyError(err);
+    this.recordError(code, message, detail);
     this.connectedAt = null;
     this.viewers = null;
     if (code === 'OFFLINE') {
@@ -330,6 +347,18 @@ class Bridge {
       // or account change). Offline is not an error storm: long floor.
       this.scheduleRetry(gen, this.backoffMs(this.reconnectAttempts, this.offlineRetryMs));
       this.emitStatus();
+      return;
+    }
+    if (code === 'SIGN_SERVER_ERROR') {
+      // Not a local file problem and not "connecting forever": show the
+      // error now, retry slowly a bounded number of times.
+      this.reconnectAttempts++;
+      this.setState('CONNECTION_ERROR');
+      this.logger.error?.(`[bridge] @${username} sign server error: ${detail}`);
+      if (this.reconnectAttempts <= this.signMaxAttempts) {
+        this.scheduleRetry(gen, this.backoffMs(this.reconnectAttempts, this.signRetryMs));
+        this.emitStatus();
+      }
       return;
     }
     if (code === 'AUTH') {
@@ -437,9 +466,9 @@ class Bridge {
     });
     on('error', (err) => {
       if (!current()) return;
-      const { code, message } = classifyError(err);
-      this.recordError(code, message);
-      this.logger.error?.(`[bridge] @${username} connector error (${code}): ${message}`);
+      const { code, message, detail } = classifyError(err);
+      this.recordError(code, message, detail);
+      this.logger.error?.(`[bridge] @${username} connector error (${code}): ${detail}`);
       this.emitStatus();
     });
   }

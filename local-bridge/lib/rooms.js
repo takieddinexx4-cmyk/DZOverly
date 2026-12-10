@@ -282,9 +282,12 @@ class RoomManager {
    */
   async ensureConnected(room, { force = false } = {}) {
     const b = room.bridge;
-    const active = b.username === room.username && [
+    const active = b.username === room.username && ([
       'CONNECTING', 'TIKTOK_CONNECTED', 'RECONNECTING', 'TIKTOK_OFFLINE', 'RATE_LIMITED',
-    ].includes(b.state);
+    ].includes(b.state)
+      // Bounded sign-server retry already scheduled (state surfaced as
+      // CONNECTION_ERROR): rejoins must not reset it / hammer signing.
+      || (b.state === 'CONNECTION_ERROR' && b.nextReconnectAt));
     if (active && !force) {
       this.onStatus(room, this.roomStatus(room));
       return this.roomStatus(room);

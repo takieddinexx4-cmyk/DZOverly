@@ -360,3 +360,83 @@ test('SYNTHETIC bridge BASE_PATH=/widget: prefixed and bare HTTP + Socket.IO pat
     await plain.app.close();
   }
 });
+
+test('SYNTHETIC sign-server EEXIST: Arabic CONNECTION_ERROR, deduped log, bounded slow retry', async () => {
+  // Classification: bare payload text, wrapped {exception,info}, and a
+  // Node-style fs error all map to SIGN_SERVER_ERROR with raw detail kept.
+  for (const err of [
+    new Error('open EEXIST'),
+    { info: 'Error while connecting', exception: new Error('open EEXIST') },
+    Object.assign(new Error("EEXIST: file already exists, open '/home/x/.tmp/lock'"),
+      { code: 'EEXIST', syscall: 'open', path: '/home/x/.tmp/lock' }),
+    Object.assign(new Error('[Sign Error] Unexpected sign server status 500. Payload:\nopen EEXIST'),
+      { name: 'SignAPIError', requestId: 'req-1', agentId: 'agent-1' }),
+  ]) {
+    const c = classifyError(err);
+    assert.equal(c.code, 'SIGN_SERVER_ERROR');
+    assert.match(c.message, /خادم توقيع TikTok/);
+    assert.match(c.detail, /EEXIST/);
+    assert.equal(c.detail.includes('/home/x'), false); // path reduced
+  }
+
+  // Fake connector that BOTH emits 'error' and rejects connect() with the
+  // same failure (what tiktok-live-connector does) must log it once,
+  // surface CONNECTION_ERROR immediately (not eternal CONNECTING), and
+  // stop after SIGN_MAX_ATTEMPTS retries.
+  const { Bridge } = require('../local-bridge/lib/bridge');
+  let attempts = 0;
+  const bridge = new Bridge({
+    logger: silent,
+    heartbeatMs: 0,
+    reconnectBaseMs: 10, reconnectMaxMs: 20,
+    signRetryMs: 15, signMaxAttempts: 2,
+    connectorFactory: () => {
+      const conn = new SyntheticFakeConnector('live_user', []);
+      conn.connect = async () => {
+        attempts++;
+        const err = new Error('open EEXIST');
+        conn.emit('error', { info: 'Error while connecting', exception: err });
+        throw err;
+      };
+      return conn;
+    },
+  });
+  try {
+    await bridge.connect('live_user');
+    assert.equal(await until(() => bridge.getStatus().state === 'CONNECTION_ERROR'), true);
+    assert.equal(bridge.getStatus().lastError.code, 'SIGN_SERVER_ERROR');
+    assert.match(bridge.getStatus().lastError.message, /Euler/);
+    assert.equal(bridge.errorLog.length, 1); // deduped error-event + rejection
+    // Bounded: initial attempt + 2 slow retries, then it stops.
+    assert.equal(await until(() => attempts >= 3 && !bridge.nextReconnectAt, 3000), true);
+    await wait(80);
+    assert.equal(attempts, 3);
+    assert.equal(bridge.getStatus().state, 'CONNECTION_ERROR');
+    assert.equal(bridge.getStatus().isLive, false);
+  } finally {
+    await bridge.close();
+  }
+});
+
+test('ensureTmpDir: EEXIST-safe, writable app-local dir', () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const { ensureTmpDir } = require('../local-bridge/lib/ensureTmpDir');
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'dz-bridge-test-'));
+  try {
+    const env = {};
+    const dir = ensureTmpDir(base, env);
+    assert.equal(dir, path.join(base, '.tmp'));
+    assert.equal(env.TMPDIR, dir);
+    // Second call (dir already exists) is fine, not an EEXIST crash.
+    assert.equal(ensureTmpDir(base, {}), dir);
+    // A stale regular file where the dir should be: null, no throw.
+    const base2 = fs.mkdtempSync(path.join(os.tmpdir(), 'dz-bridge-test2-'));
+    fs.writeFileSync(path.join(base2, '.tmp'), 'stale');
+    assert.equal(ensureTmpDir(base2, {}), null);
+    fs.rmSync(base2, { recursive: true, force: true });
+  } finally {
+    fs.rmSync(base, { recursive: true, force: true });
+  }
+});

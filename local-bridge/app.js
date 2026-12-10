@@ -12,4 +12,6 @@
  * limits, optional TIKTOK_SIGN_API_KEY) in the cPanel app environment
  * — never in code. See ../docs/BRIDGE-DEPLOY-AR.md.
  */
+// Writable app-local temp dir (EEXIST-safe) before anything starts.
+require('./lib/ensureTmpDir').ensureTmpDir(__dirname);
 require('./index.js').start();

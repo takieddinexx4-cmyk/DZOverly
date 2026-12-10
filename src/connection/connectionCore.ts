@@ -319,6 +319,8 @@ export interface ConnectionStatusPayload {
   totalLikes?: unknown;
   message?: unknown;
   error?: unknown;
+  lastError?: unknown;
+  nextReconnectAt?: unknown;
 }
 
 /** Map legacy bridge_status values onto contract states. */
@@ -433,6 +435,17 @@ export function reduceConnection(prev: ConnectionSnapshot, action: ConnectionAct
       const state = parseState(p.state) ?? s.state;
       const errs = parseErrors(p.errors, now);
       const singleErr = typeof p.error === 'string' && p.error ? [{ message: p.error, at: now }] : [];
+      // Bridge connection_status carries lastError {code,message,at}; the
+      // legacy bridge_status repeats the same message — dedupe identical
+      // messages inside a short window so the log shows it once.
+      const le = p.lastError && typeof p.lastError === 'object'
+        ? p.lastError as Record<string, unknown> : null;
+      const lastErr = le && typeof le.message === 'string' && le.message
+        ? [{ message: le.message, at: timeOrNull(le.at) ?? now,
+             code: typeof le.code === 'string' ? le.code : undefined }]
+        : [];
+      const freshErrs = [...errs, ...singleErr, ...lastErr].filter((e) =>
+        !s.errors.some((old) => old.message === e.message && Math.abs(old.at - e.at) < 5000));
       return {
         ...s,
         state,
@@ -447,8 +460,10 @@ export function reduceConnection(prev: ConnectionSnapshot, action: ConnectionAct
         reconnectAttempts: numOrNull(p.reconnectAttempts) ?? s.reconnectAttempts,
         viewers: numOrNull(p.viewers) ?? s.viewers,
         totalLikes: numOrNull(p.totalLikes) ?? s.totalLikes,
-        errors: errs.length || singleErr.length ? [...s.errors, ...errs, ...singleErr].slice(-10) : s.errors,
-        detail: typeof p.message === 'string' && p.message ? p.message : state === 'TIKTOK_CONNECTED' ? null : s.detail,
+        errors: freshErrs.length ? [...s.errors, ...freshErrs].slice(-10) : s.errors,
+        detail: typeof p.message === 'string' && p.message ? p.message
+          : lastErr.length && state !== 'TIKTOK_CONNECTED' ? lastErr[0].message
+          : state === 'TIKTOK_CONNECTED' ? null : s.detail,
       };
     }
     case 'event_received': {

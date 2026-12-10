@@ -211,3 +211,28 @@ test('bridge under a path (dzoverly.online/widget): socket target split, OBS lin
   assert.equal(validateObsUrl(url).ok, true);
   setExplicitBridgeUrlForLinks(null);
 });
+
+test('connection_status lastError surfaces once (legacy repeat deduped), error state not CONNECTING', () => {
+  const { reduceConnection, initialSnapshot } = require('../.test-build/connection/connectionCore.js');
+  let s = initialSnapshot('https://dzoverly.online/widget', 1000);
+  const msg = 'خادم توقيع TikTok (Euler) تعذّر عليه إنشاء الاتصال مؤقتًا.';
+  s = reduceConnection(s, {
+    type: 'connection_status', now: 2000,
+    payload: {
+      state: 'CONNECTION_ERROR', username: 'live_user', isLive: false,
+      lastError: { code: 'SIGN_SERVER_ERROR', message: msg, at: 2000 },
+      reconnectAttempts: 1,
+    },
+  });
+  assert.equal(s.state, 'CONNECTION_ERROR');
+  assert.equal(s.detail, msg);
+  assert.equal(s.errors.length, 1);
+  assert.equal(s.errors[0].code, 'SIGN_SERVER_ERROR');
+  // Legacy bridge_status repeat of the same message must not duplicate.
+  s = reduceConnection(s, {
+    type: 'connection_status', now: 2100,
+    payload: { state: 'CONNECTION_ERROR', username: 'live_user', message: msg, error: msg },
+  });
+  assert.equal(s.errors.length, 1);
+  assert.equal(s.state, 'CONNECTION_ERROR');
+});

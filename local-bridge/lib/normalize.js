@@ -182,25 +182,91 @@ function sanitizeMessage(err) {
     .slice(0, 300);
 }
 
+/** Unwrap connector error shapes: {exception, info}, cause chains. */
+function unwrapError(err) {
+  let cur = err;
+  for (let i = 0; i < 4 && cur && typeof cur === 'object'; i++) {
+    if (cur.exception && typeof cur.exception === 'object') { cur = cur.exception; continue; }
+    if (cur.cause && typeof cur.cause === 'object' && cur.cause !== cur) { cur = cur.cause; continue; }
+    break;
+  }
+  return cur;
+}
+
+/**
+ * Raw diagnostic detail for logs/diagnostics (never the user-facing
+ * message): sanitized original text plus the structured fields that
+ * identify WHERE it came from (error name/code/syscall/status, sign
+ * request/agent ids, route id). Local paths are reduced to basenames.
+ */
+function errorDetail(err) {
+  const root = unwrapError(err);
+  // Reduce any local filesystem path in the raw text to its basename.
+  const stripPaths = (t) => t.replace(/(?:\/[\w.@-]+)+\/?/g, (p) => p.split('/').filter(Boolean).pop() || p);
+  const parts = [stripPaths(sanitizeMessage(root))];
+  const fields = [];
+  const name = root?.name || root?.constructor?.name;
+  if (name && name !== 'Error') fields.push(`name=${name}`);
+  for (const k of ['code', 'syscall', 'status', 'statusCode', 'reason', 'requestId', 'agentId']) {
+    if (root?.[k] !== undefined && root?.[k] !== null && root?.[k] !== '') fields.push(`${k}=${root[k]}`);
+  }
+  if (root?.config?.routeId) fields.push(`route=${root.config.routeId}`);
+  if (typeof root?.path === 'string' && root.path) {
+    fields.push(`path=${root.path.split(/[\\/]/).pop()}`);
+  }
+  // Composite route errors carry each source's own error.
+  const sub = root?.config?.requestErrs;
+  if (Array.isArray(sub) && sub.length) {
+    parts.push(sub.map((e) => stripPaths(sanitizeMessage(unwrapError(e)))).join(' | '));
+  }
+  if (fields.length) parts.push(`[${fields.join(' ')}]`);
+  return parts.join(' ').slice(0, 500);
+}
+
+const USER_MESSAGES = {
+  OFFLINE: 'الحساب ليس في بث مباشر الآن.',
+  RATE_LIMITED: 'خادم توقيع TikTok حدّد المعدل مؤقتًا (طلبات كثيرة). انتظر قليلًا ثم أعد المحاولة.',
+  INVALID_USERNAME: 'اسم مستخدم TikTok غير صالح أو الحساب غير موجود.',
+  SIGN_SERVER_ERROR: 'خادم توقيع TikTok (Euler) تعذّر عليه إنشاء الاتصال مؤقتًا. انتظر ثم أعد المحاولة؛ وإن تكرر، أضف مفتاح Euler خاصًا بك في إعدادات الجسر (TIKTOK_SIGN_API_KEY).',
+  AUTH: 'رفض خادم التوقيع الطلب (صلاحيات/مفتاح). أضف مفتاح Euler صالحًا في إعدادات الجسر (TIKTOK_SIGN_API_KEY).',
+  CONNECTION_ERROR: 'تعذّر الاتصال بغرفة TikTok. تحقق أن البث يعمل ثم أعد المحاولة.',
+};
+
 /**
  * Classify a connector error. Codes:
- * OFFLINE | AUTH | RATE_LIMITED | INVALID_USERNAME | CONNECTION_ERROR
+ * OFFLINE | AUTH | RATE_LIMITED | INVALID_USERNAME | SIGN_SERVER_ERROR |
+ * CONNECTION_ERROR
+ *
+ * EEXIST note (live incident 2026-12-10, "open EEXIST" while live):
+ * neither this bridge nor tiktok-live-connector 2.5.0 / its dependency
+ * tree writes any file (cookie jar is in-memory; no fs/mkdir/wx anywhere
+ * in the installed tree — verified by grep), so an EEXIST reaching us is
+ * the sign server's own payload text, not a local cPanel path/permission
+ * problem. It is classified as a sign-server failure: clear Arabic
+ * message, bounded slow retries, raw detail kept for diagnostics.
  */
 function classifyError(err) {
-  const name = err?.name || err?.constructor?.name || '';
-  const message = sanitizeMessage(err?.exception || err?.info || err);
-  const hay = `${name} ${message}`;
+  const root = unwrapError(err);
+  const name = root?.name || root?.constructor?.name || '';
+  const detail = errorDetail(err);
+  const hay = `${name} ${root?.code || ''} ${root?.syscall || ''} ${detail}`;
   let code = 'CONNECTION_ERROR';
   if (/UserOffline|offline|not live|isn'?t live|no live|user.*not.*live/i.test(hay)) code = 'OFFLINE';
   else if (/RateLimit|rate.?limit|too many requests|\b429\b/i.test(hay)) code = 'RATE_LIMITED';
   else if (/InvalidUniqueId|invalid.*(username|unique ?id)|user not found|account.*not.*found/i.test(hay)) code = 'INVALID_USERNAME';
-  else if (/AuthenticatedWebSocket|SignAPI|SignatureMissingTokens|PremiumFeature|unauthorized|forbidden|\b401\b|\b403\b|auth/i.test(hay)) code = 'AUTH';
+  else if (/AuthenticatedWebSocket|SignatureMissingTokens|PremiumFeature|unauthorized|forbidden|\b401\b|\b402\b|\b403\b/i.test(hay)) code = 'AUTH';
+  else if (/EEXIST|SignAPI|sign server|euler/i.test(hay)) code = 'SIGN_SERVER_ERROR';
+  else if (/auth/i.test(hay)) code = 'AUTH';
   return {
     code,
-    message,
+    // User-facing message is always the clear Arabic explanation; the
+    // raw upstream text lives in `detail` for logs/diagnostics only.
+    message: USER_MESSAGES[code],
+    detail,
     // AUTH / INVALID_USERNAME need a config or input fix; retrying blindly
-    // only hammers the sign service.
-    retryable: code === 'OFFLINE' || code === 'RATE_LIMITED' || code === 'CONNECTION_ERROR',
+    // only hammers the sign service. SIGN_SERVER_ERROR retries are
+    // bounded and slow (see bridge.js), never a blind loop.
+    retryable: ['OFFLINE', 'RATE_LIMITED', 'SIGN_SERVER_ERROR', 'CONNECTION_ERROR'].includes(code),
   };
 }
 
